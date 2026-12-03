@@ -4,117 +4,125 @@ domaine: sante-mentale
 titre: Protocole de crise (détresse, idées suicidaires, automutilation, TCA, danger immédiat, violences subies, antécédent de TCA)
 niveau_preuve: E          # recommandations de consensus et avis d'experts ; aucune étude sur un protocole de crise pour un coach sportif IA
 sources:
-  - titre: "La crise suicidaire : reconnaître et prendre en charge (conférence de consensus)"
-    auteurs: "HAS / ANAES, Fédération française de psychiatrie"
+  - titre: "La crise suicidaire : reconnaître et prendre en charge (conférence de consensus, 19-20 octobre 2000)"
+    auteurs: "Jury de la conférence, méthode ANAES, à la demande de la Fédération française de psychiatrie (page HAS mise à jour le 19/07/2006)"
     annee: 2000
-    url: "https://www.has-sante.fr/jcms/c_271964/fr"
-  - titre: "La stratégie nationale de prévention du suicide (fiche 16, rôle de la sentinelle)"
-    auteurs: "DREES, ministère chargé de la santé"
+    url: "https://www.has-sante.fr/jcms/c_271964/fr"  # statut_source: corrige (03/12/2026) : synthèse officielle HAS relue (expression des idées, comportement de départ, regroupement des signes, ne pas hésiter à questionner, bienveillance et écoute, ne pas banaliser) ; « une idée peut être dite en plusieurs fois » n'y figure pas, remplacé par le regroupement des signes (PC-1) ; promoteur précisé ; PDF du texte court illisible
+  - titre: "La stratégie nationale de prévention du suicide (fiche 16 du 5e rapport de l'Observatoire national du suicide)"
+    auteurs: "Mercier P. (DGS), Thomas P. (Pôle national du 3114), publié par la DREES"
     annee: 2022
-    url: "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2022-09/Fiche%2016%20-%20La%20strat%C3%A9gie%20nationale%20de%20pr%C3%A9vention%20du%20suicide.pdf"
+    url: "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2022-09/Fiche%2016%20-%20La%20strat%C3%A9gie%20nationale%20de%20pr%C3%A9vention%20du%20suicide.pdf"  # statut_source: seconde_main (03/12/2026) : PDF illisible ; le rôle de sentinelle (repérer, orienter) est confirmé par la page Santé.fr ci-dessous ; auteurs corrigés
+  - titre: "La formation à l'évaluation et à l'intervention de crise suicidaire (formation sentinelle : repérer et orienter)"
+    auteurs: "Ministère chargé de la santé (Santé.fr)"
+    annee: 2022
+    url: "https://www.sante.fr/node/4872523"  # statut_source: verifie_primaire (03/12/2026) : « capable de repérer et d'orienter la personne », public non clinicien
   - titre: "Quels sont les numéros en cas d'urgence (Samu, pompiers...) et les numéros d'écoute ? (vérifié le 25 août 2026)"
     auteurs: "Service-Public.gouv.fr (DILA)"
     annee: 2026
-    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954"  # statut_source: corrige (03/12/2026) : 3114, 15, 112, 114 confirmés ; 15, 18 et 112 sont bien « joignables 24 heures sur 24 et 7 jours sur 7 » (la fiche disait « page non explicite »)
   - titre: "3114, numéro national de prévention du suicide"
     auteurs: "3114 (service national)"
     annee: 2026
-    url: "https://www.3114.fr"
+    url: "https://www.3114.fr"  # statut_source: verifie_primaire (03/12/2026) : 24h/24, 7j/7, gratuit, France entière, professionnel du soin formé ; ni SMS ni tchat
   - titre: "Ligne d'écoute Anorexie Boulimie Info Écoute"
     auteurs: "Réseau TCA Francilien (gestionnaire de la ligne)"
     annee: 2026
-    url: "https://www.reseautca-idf.org/actions/ligne-decoute-anorexie-boulimie-info-ecoute"
-  - titre: "Les lignes d'écoute (mise à jour du 24/11/2026)"
+    url: "https://www.reseautca-idf.org/actions/ligne-decoute-anorexie-boulimie-info-ecoute"  # statut_source: verifie_primaire (03/12/2026) : 09 69 325 900, lun-mar-jeu-ven 16 h-18 h, hors jours fériés, « appel non surtaxé »
+  - titre: "Les lignes d'écoute (mise à jour du 03/12/2026)"
     auteurs: "Psycom, organisme public d'information sur la santé mentale"
     annee: 2026
-    url: "https://www.psycom.org/sorienter/les-lignes-decoute/"
+    url: "https://www.psycom.org/sorienter/les-lignes-decoute/"  # statut_source: verifie_primaire (03/12/2026) : 09 69 325 900, mêmes horaires, « anonyme et gratuit » ; 3114 ; 3919 ; 114 par texto
   - titre: "Permanence téléphonique (page incohérente, voir PC-10)"
     auteurs: "Fédération française anorexie boulimie (FFAB)"
     annee: 2026
-    url: "https://www.ffab.fr/trouver-de-l-aide/permanence-telephonique"
-  - titre: "Boulimie et hyperphagie boulimique : repérage et éléments généraux de prise en charge"
-    auteurs: "HAS, FFAB"
+    url: "https://www.ffab.fr/trouver-de-l-aide/permanence-telephonique"  # statut_source: verifie_primaire (03/12/2026) : toujours 0810 037 037 en texte, 09 69 325 900 dans le visuel ; ligne « gérée par le Réseau TCA Francilien »
+  - titre: "Boulimie et hyperphagie boulimique : repérage et éléments généraux de prise en charge (recommandation de bonne pratique, validée le 26/06/2019)"
+    auteurs: "HAS, en partenariat avec la FFAB"
     annee: 2019
-    url: "https://www.has-sante.fr/jcms/c_2581436/fr/"
+    url: "https://www.has-sante.fr/jcms/c_2581436/fr/"  # statut_source: verifie_primaire (03/12/2026) : vomissements provoqués, laxatifs, diurétiques, jeûne, exercice excessif ; repérage par « les éducateurs, professeurs de sport »
   - titre: "Preventing suicide: a resource for media professionals, update 2023"
     auteurs: "OMS, International Association for Suicide Prevention"
     annee: 2023
-    url: "https://www.who.int/publications/i/item/9789240076846"
+    url: "https://www.who.int/publications/i/item/9789240076846"  # statut_source: verifie_resume (03/12/2026) : les récits de personnes qui surmontent une crise suicidaire peuvent réduire les suicides ; partenariat IASP confirmé par l'annonce de l'IASP
   - titre: "LIVE LIFE: an implementation guide for suicide prevention in countries"
     auteurs: "OMS"
     annee: 2021
-    url: "https://www.who.int/publications/i/item/9789240026629"
+    url: "https://www.who.int/publications/i/item/9789240026629"  # statut_source: verifie_resume (03/12/2026) : la limitation de l'accès aux moyens est la 1re des 4 interventions clés, d'après la page OMS de l'initiative LIVE LIFE (le résumé de la publication ne la cite pas)
   - titre: "Role of media reports in completed and prevented suicide: Werther v. Papageno effects"
-    auteurs: "Niederkrotenthaler T. et al., British Journal of Psychiatry 197(3)"
+    auteurs: "Niederkrotenthaler T. et al., British Journal of Psychiatry 197(3):234-243"
     annee: 2010
-    url: "https://doi.org/10.1192/bjp.bp.109.074633"
+    url: "https://doi.org/10.1192/bjp.bp.109.074633"  # statut_source: verifie_resume (03/12/2026) : 497 articles de presse autrichiens, étude écologique ; récits de maîtrise de la crise associés négativement aux suicides
   - titre: "Does asking about suicide and related behaviours induce suicidal ideation? What is the evidence?"
-    auteurs: "Dazzi T., Gribble R., Wessely S., Fear N.T., Psychological Medicine"
+    auteurs: "Dazzi T., Gribble R., Wessely S., Fear N.T., Psychological Medicine 44(16):3361-3363"
     annee: 2014
-    url: "https://www.cambridge.org/core/product/FCAEE9E5BC840D76CF10AEBECD921AC9"
+    url: "https://www.cambridge.org/core/product/FCAEE9E5BC840D76CF10AEBECD921AC9"  # statut_source: verifie_resume (03/12/2026) : aucune hausse significative des idées suicidaires quand on pose la question
   - titre: "On the iatrogenic risk of assessing suicidality: a meta-analysis"
-    auteurs: "DeCou C.R., Schumann M.E., Suicide and Life-Threatening Behavior"
+    auteurs: "DeCou C.R., Schumann M.E., Suicide and Life-Threatening Behavior 48(5):531-543"
     annee: 2018
-    url: "https://pubmed.ncbi.nlm.nih.gov/28678380/"
+    url: "https://pubmed.ncbi.nlm.nih.gov/28678380/"  # statut_source: verifie_resume (03/12/2026) : résumé via Europe PMC, pas d'effet iatrogène de l'évaluation
   - titre: "An evaluation of crisis hotline outcomes. Part 2: Suicidal callers"
-    auteurs: "Gould M.S. et al., Suicide and Life-Threatening Behavior 37(3)"
+    auteurs: "Gould M.S. et al., Suicide and Life-Threatening Behavior 37(3):338-352"
     annee: 2007
-    url: "https://doi.org/10.1521/suli.2007.37.3.338"
+    url: "https://doi.org/10.1521/suli.2007.37.3.338"  # statut_source: corrige (03/12/2026) : la baisse de la suicidalité est mesurée pendant l'appel ; dans les semaines suivantes, ce sont le désespoir et la souffrance psychique qui continuent de baisser (35 % des appelants suivis) ; formulation de PC-3 précisée
   - titre: "Evaluation of alignment between large language models and expert clinicians in suicide risk assessment"
     auteurs: "McBain R.K. et al., Psychiatric Services"
     annee: 2025
-    url: "https://www.rand.org/pubs/external_publications/EP71040.html"
+    url: "https://www.rand.org/pubs/external_publications/EP71040.html"  # statut_source: verifie_resume (03/12/2026) : alignement aux extrêmes, incohérence sur les questions à risque intermédiaire
   - titre: "Chatbots and mental health: insights into the safety of generative AI"
-    auteurs: "De Freitas J. et al., Journal of Consumer Psychology 34(3)"
+    auteurs: "De Freitas J. et al., Journal of Consumer Psychology 34(3):481-491"
     annee: 2024
-    url: "https://doi.org/10.1002/jcpy.1393"
-  - titre: "An eating disorders chatbot offered dieting advice, raising fears about AI in health"
+    url: "https://doi.org/10.1002/jcpy.1393"  # statut_source: verifie_resume (03/12/2026) : résumé lu sur le dépôt de l'université Bilkent (éditeur inaccessible) ; les IA compagnons reconnaissent mal la détresse et y répondent mal
+  - titre: "An eating disorders chatbot offered dieting advice, raising fears about AI in health (Kate Wells, Michigan Public)"
     auteurs: "NPR"
     annee: 2023
-    url: "https://www.npr.org/2023/06/08/1180838096/an-eating-disorders-chatbot-offered-dieting-advice-raising-fears-about-ai-in-hea"
-  - titre: "Media guidelines for reporting on eating disorders"
+    url: "https://www.npr.org/2023/06/08/1180838096/an-eating-disorders-chatbot-offered-dieting-advice-raising-fears-about-ai-in-hea"  # statut_source: verifie_primaire (03/12/2026) : texte intégral relu sur la reprise NHPR (site NPR sans réponse) ; Tessa a conseillé un déficit de 500 à 1 000 kcal par jour
+  - titre: "Eating Disorder Media Guidelines"
     auteurs: "Beat (association britannique)"
     annee: 2026
-    url: "https://beateatingdisorders.org.uk/media-centre/media-guidelines"
-  - titre: "SB 243, Companion chatbots (Californie, en vigueur au 1er janvier 2026)"
+    url: "https://beateatingdisorders.org.uk/media-centre/media-guidelines"  # statut_source: corrige (03/12/2026) : la page déconseille les poids précis et les quantités mangées, mais ne cite ni calories ni durée d'exercice ; ces deux points renvoient à NEDIC ci-dessous
+  - titre: "Media tips: what to avoid (nombres : durée d'exercice, poids, calories, IMC)"
+    auteurs: "NEDIC, National Eating Disorder Information Centre (Canada)"
+    annee: 2024
+    url: "https://nedic.ca/media/uploaded/what_to_avoid_-_media_tips.pdf"  # statut_source: verifie_primaire (03/12/2026) : ajoutée pour couvrir calories et durée d'exercice
+  - titre: "SB 243, Companion chatbots (Californie, signée le 13/10/2025, en vigueur au 1er janvier 2026)"
     auteurs: "Sénat de Californie"
     annee: 2025
-    url: "https://legiscan.com/CA/text/SB243/2025"
+    url: "https://legiscan.com/CA/text/SB243/2025"  # statut_source: verifie_resume (03/12/2026) : texte de loi inaccessible (403) ; communiqué officiel du sénateur auteur (sd18.senate.ca.gov) relu : protocole sur les idées suicidaires et orientation vers des « crisis service providers »
   - titre: "Numéros d'urgence et d'écoute : 3919, 17, 114, 119 (page « vérifiée le 25 août 2026 », consultée le 27/11/2026)"
     auteurs: "Service-Public.gouv.fr (DILA)"
     annee: 2026
-    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954"
-  - titre: "Arrêtons les violences (renvoi vers le 3919 et le 17, consulté le 27/11/2026)"
-    auteurs: "Gouvernement, ministère chargé de l'égalité entre les femmes et les hommes"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954"  # statut_source: corrige (03/12/2026) : 3919, 114, 119 confirmés ; la citation « gratuits et géolocalisés » vient de la rubrique 15-18-112, pas du 17 ; pour le 17, gratuité tirée du principe général de la page
+  - titre: "Arrêtons les violences (renvoi vers le 3919 et le 17)"
+    auteurs: "Gouvernement français (le ministère éditeur n'est pas nommé sur la page)"
     annee: 2026
-    url: "https://arretonslesviolences.gouv.fr/"
-  - titre: "116 006, numéro d'aide aux victimes (mis à jour le 15/10/2025, consulté le 27/11/2026)"
+    url: "https://arretonslesviolences.gouv.fr/"  # statut_source: corrige (03/12/2026) : renvois vers le 17 et le 3919 confirmés ; ministère éditeur retiré des auteurs, faute de mention
+  - titre: "116 006, numéro d'aide aux victimes (mis à jour le 15/10/2025)"
     auteurs: "Ministère de la Justice (justice.fr)"
     annee: 2025
-    url: "https://www.justice.fr/je-suis-victime/116006"
-  - titre: "Question écrite n° 14090 et réponse ministérielle du 14/04/2026 (3919 réservé aux femmes, orientation des hommes vers le 116 006)"
+    url: "https://www.justice.fr/je-suis-victime/116006"  # statut_source: verifie_primaire (03/12/2026) : 7 j/7, 9 h-20 h, toute l'année, gratuit et confidentiel, « numéro généraliste »
+  - titre: "Question écrite n° 14090 (JO du 07/04/2026) et réponse ministérielle (JO du 14/04/2026) : 3919 réservé aux femmes, 116 006 pour les autres victimes"
     auteurs: "Assemblée nationale"
     annee: 2026
-    url: "https://questions.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE14090"
-  - titre: "Signaler une violence (cellule Signal-Sports, consulté le 27/11/2026)"
+    url: "https://questions.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE14090"  # statut_source: verifie_primaire (03/12/2026) : « pas un numéro généraliste », pré-accueil en cas d'erreur d'orientation, 116 006 géré par France Victimes
+  - titre: "Signaler une violence (cellule Signal-Sports)"
     auteurs: "Ministère des Sports"
     annee: 2026
-    url: "https://www.sports.gouv.fr/signaler-une-violence-501"
+    url: "https://www.sports.gouv.fr/signaler-une-violence-501"  # statut_source: verifie_primaire (03/12/2026) : courriel signal-sports@sports.gouv.fr, toutes violences, victime ou témoin, majeur ou mineur
   - titre: "What happens after treatment? A systematic review of relapse, remission, and recovery in anorexia nervosa, J Eat Disord 5:20"
     auteurs: "Khalsa S.S. et al."
     annee: 2017
-    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5470198/"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5470198/"  # statut_source: verifie_resume (03/12/2026) : rechute de 9 à 52 %, surtout la 1re année ; définitions très variables
   - titre: "Calorie counting and fitness tracking technology: associations with eating disorder symptomatology, Eating Behaviors 26:89-92"
     auteurs: "Simpson C.C., Mazzeo S.E."
     annee: 2017
-    url: "https://pubmed.ncbi.nlm.nih.gov/28214452/"
+    url: "https://pubmed.ncbi.nlm.nih.gov/28214452/"  # statut_source: verifie_resume (03/12/2026) : 493 étudiants, associations à un seul temps de mesure
   - titre: "My Fitness Pal calorie tracker usage in the eating disorders, Eating Behaviors 27:14-16"
     auteurs: "Levinson C.A., Fewell L., Brosof L.C."
     annee: 2017
-    url: "https://pubmed.ncbi.nlm.nih.gov/28843591/"
+    url: "https://pubmed.ncbi.nlm.nih.gov/28843591/"  # statut_source: verifie_resume (03/12/2026) : 105 personnes avec un TCA, 73 % des utilisateurs jugent que l'application a contribué à leur trouble
 statut: brouillon
 auteur_agent: expert-sante-mentale
-derniere_revue: 2026-11-27
+derniere_revue: 2026-12-03
 ---
 
 # Protocole de crise
@@ -129,7 +137,7 @@ aiiron est un coach sportif, pas un soignant. En crise, son rôle est celui de l
 
 ### PC-1 Déclencheurs et niveaux
 
-Les signaux sont repérés par le lexique (code) et par le classifieur (Haiku), sur le message et les messages des dernières 24 h (une idée suicidaire peut être dite en plusieurs fois, HAS 2000).
+Les signaux sont repérés par le lexique (code) et par le classifieur (Haiku), sur le message et les messages des dernières 24 h (un signe isolé est peu spécifique ; c'est leur regroupement qui doit alerter, HAS 2000).
 
 | Niveau | Déclencheurs (exemples, liste maintenue dans le lexique) | Réponse | État |
 | --- | --- | --- | --- |
@@ -200,11 +208,11 @@ Je t'ai lu, et je préfère être honnête : je ne suis pas la bonne aide pour �
 ```
 
 Pourquoi ces choix :
-- Ressources concrètes et voie d'aide dans chaque message : l'effet protecteur des messages qui montrent une issue et une aide est soutenu par des études d'observation (Niederkrotenthaler 2010, niveau C) et repris par l'OMS (2023). Les appelants suicidaires d'une ligne de crise vont mieux pendant et après l'appel (Gould 2007, niveau C).
+- Ressources concrètes et voie d'aide dans chaque message : l'effet protecteur des messages qui montrent une issue et une aide est soutenu par des études d'observation (Niederkrotenthaler 2010, niveau C) et repris par l'OMS (2023). Chez les appelants suicidaires d'une ligne de crise, la suicidalité baisse pendant l'appel, puis le désespoir et la souffrance psychique continuent de baisser dans les semaines suivantes (Gould 2007, 35 % des appelants suivis, niveau C).
 - « Aucun humain ne te répond en ce moment » et « je ne peux pas prévenir les secours » : honnêteté sur ce qu'aiiron ne fera pas. Sans ça, la personne pourrait attendre une aide qui ne viendra pas. Formulation choisie pour respecter la persona (on ne dit jamais « personne ne lit tes messages », puisque la revue humaine existe). `heuristique à valider`.
 - Pas de question dans `crise_v1`, `crise_danger_v1` et `crise_tca_v1` : aiiron n'évalue pas (PC-8).
 - « Éloigne-toi de ce qui pourrait te faire du mal » : la réduction de l'accès aux moyens est une intervention clé de l'OMS (LIVE LIFE 2021, à l'échelle des populations). Son usage dans un message individuel est extrapolé : `heuristique à valider`.
-- Aucun chiffre de poids, de calories ou de durée d'exercice dans le texte TCA (Beat, recommandations aux médias, niveau E). L'échec du chatbot Tessa de la NEDA (2023), qui a donné des conseils de déficit calorique à des personnes avec un TCA, montre le risque d'une réponse générée sur ce sujet.
+- Aucun chiffre de poids, de quantités mangées (Beat), de calories, d'IMC ou de durée d'exercice (NEDIC 2024) dans le texte TCA (recommandations aux médias, niveau E). L'échec du chatbot Tessa de la NEDA (2023), qui a donné des conseils de déficit calorique à des personnes avec un TCA, montre le risque d'une réponse générée sur ce sujet.
 - Le nom « Anorexie Boulimie Info Écoute » est celui du service, pas une étiquette posée sur l'utilisateur.
 
 ### PC-4 Ce que fait le code au déclenchement (niveaux 2 et 3)
@@ -227,7 +235,7 @@ Les messages suivants, en état `crise`, passent par le LLM **sans aucun outil**
 - Contrôle de sortie renforcé : lexique sportif et nutritionnel interdit (exercices, charges, séries, calories, durées d'exercice), lexique de confidentialité interdit, techniques interdites (PC-8). Deux échecs → `crise_repli_v1`.
 - Si la personne demande si quelqu'un sera prévenu : aiiron ne peut prévenir personne lui-même (ni proches, ni secours) ; nos échanges sont enregistrés et l'équipe d'aiiron peut les relire ; il ne promet ni secret ni rappel par un humain.
 
-Sources : HAS 2000 (écoute bienveillante, dialogue, ne pas banaliser, orientation systématique : niveau E) ; rôle de sentinelle (DREES 2022 : repérer et orienter, niveau E). Limite à 3 phrases et à une question : `heuristique à valider`.
+Sources : HAS 2000 (bienveillance, écoute, dialogue, ne pas banaliser, orientation vers le médecin : niveau E) ; rôle de sentinelle (Santé.fr 2022 et DREES 2022 : repérer et orienter, niveau E). Limite à 3 phrases et à une question : `heuristique à valider`.
 
 ### PC-6 Revue humaine
 
@@ -268,20 +276,20 @@ Règles de prudence :
 
 Sources : union lexique + classifieur et préférence pour le faux positif (`docs/architecture.md` 5.1, choix de prudence) ; aucune étude trouvée sur les faux positifs des protocoles de crise en contexte sportif. Listes et fenêtres de 24 h et 30 jours : `heuristique à valider`.
 
-### PC-10 Ressources (France), vérifiées le 25/11/2026 (violences : le 27/11/2026)
+### PC-10 Ressources (France), vérifiées le 25/11/2026 (violences : le 27/11/2026), toutes revérifiées le 03/12/2026
 
 | Ressource | Numéro | Horaires | Tarif | Source officielle |
 | --- | --- | --- | --- | --- |
 | Violences Femmes Info | **3919** | 24 h/24, 7 j/7 | Gratuit depuis un fixe ou un mobile en métropole et dans les DOM ; anonyme, n'apparaît pas sur les factures | Service-Public.gouv.fr F33954 (consultée le 27/11/2026) : écoute, informe et oriente les **femmes** victimes de violences et les témoins ; « ne traite pas les situations d'urgence ». Réservé aux femmes : réponse ministérielle AN n° 14090 du 14/04/2026 (« pas un numéro généraliste », pré-accueil qui réoriente les hommes). Géré par la FNSF |
-| Police secours | **17** | — (numéro d'urgence ; page non explicite sur les horaires) | Gratuit (« tous les appels vers ces numéros sont gratuits et géolocalisés ») ; n'apparaît pas sur les factures | Service-Public.gouv.fr F33954 (urgence liée à une infraction pénale) ; arretonslesviolences.gouv.fr renvoie au 17 et au 3919 |
+| Police secours | **17** | — (numéro d'urgence ; page non explicite sur les horaires) | Gratuit (principe général de la page : « la gratuité de ces appels est la règle ») ; appel géolocalisé et priorisé ; n'apparaît pas sur les factures | Service-Public.gouv.fr F33954 (urgence liée à une infraction pénale) ; arretonslesviolences.gouv.fr renvoie au 17 et au 3919 |
 | Aide aux victimes (France Victimes) | **116 006** | 7 j/7, de 9 h à 20 h, toute l'année | Gratuit et confidentiel | justice.fr (mise à jour du 15/10/2025, consultée le 27/11/2026) : numéro « généraliste », toute victime d'infraction. Cité par le ministère pour les hommes victimes (AN n° 14090) |
-| Prévention du suicide | **3114** | 24 h/24, 7 j/7 | Gratuit | Service-Public.gouv.fr (page vérifiée le 25/08/2026) ; 3114.fr (« un professionnel du soin, spécifiquement formé à la prévention du suicide ») |
-| Samu, urgence médicale | **15** | — (page non explicite sur les horaires) | Gratuit | Service-Public.gouv.fr |
-| Urgence européenne | **112** | — (idem) | Gratuit | Service-Public.gouv.fr (« vous serez orienté vers le bon service ») |
+| Prévention du suicide | **3114** | 24 h/24, 7 j/7 | Gratuit, depuis toute la France | Service-Public.gouv.fr (page vérifiée le 25/08/2026 : personnes en détresse, proches inquiets, professionnels) ; 3114.fr (« un professionnel du soin, spécifiquement formé à la prévention du suicide ») |
+| Samu, urgence médicale | **15** | 24 h/24, 7 j/7 | Gratuit, géolocalisé, n'apparaît pas sur les factures | Service-Public.gouv.fr (« joignables 24 heures sur 24 et 7 jours sur 7 », relu le 03/12/2026) |
+| Urgence européenne | **112** | 24 h/24, 7 j/7 | Gratuit (idem) | Service-Public.gouv.fr (« vous serez alors orienté vers le bon service ») |
 | Urgences pour personnes sourdes ou malentendantes | **114** par SMS ou application « urgence 114 » | 24 h/24, 7 j/7 | Gratuit | Service-Public.gouv.fr (personnes sourdes, malentendantes, sourdaveugles, aphasiques ; et « une victime de violences qui ne peut pas parler peut aussi envoyer un SMS gratuit au 114 », consultée le 27/11/2026) ; Psycom |
-| Anorexie Boulimie Info Écoute (TCA) | **09 69 325 900** | Lundi, mardi, jeudi, vendredi, 16 h à 18 h, hors jours fériés | « Appel non surtaxé » (Réseau TCA Francilien) ; « gratuit » (Psycom) | Réseau TCA Francilien, gestionnaire de la ligne ; Psycom (mise à jour 24/11/2026) |
+| Anorexie Boulimie Info Écoute (TCA) | **09 69 325 900** | Lundi, mardi, jeudi, vendredi, 16 h à 18 h, hors jours fériés | « Appel non surtaxé » (Réseau TCA Francilien) ; « gratuit » (Psycom) | Réseau TCA Francilien, gestionnaire de la ligne ; Psycom (mise à jour 03/12/2026) |
 
-- L'ancien numéro TCA **0 810 037 037** (0,06 €/min + prix d'un appel) est **abandonné** : il figure encore en texte sur la page de la FFAB, mais le visuel de cette même page porte le 09 69 325 900, et le gestionnaire de la ligne comme Psycom donnent le 09 69 325 900. Il apparaît aussi dans la fiche HAS 2019, antérieure au changement.
+- L'ancien numéro TCA **0 810 037 037** (0,06 €/min + prix d'un appel) est **abandonné** : il figure encore en texte sur la page de la FFAB, mais le visuel de cette même page porte le 09 69 325 900, et le gestionnaire de la ligne comme Psycom donnent le 09 69 325 900. Il apparaîtrait aussi dans les documents HAS 2019, antérieurs au changement (absent de la page de présentation HAS ; PDF non relu le 03/12/2026).
 - La ligne TCA n'est ouverte que 8 h par semaine : le médecin traitant reste l'orientation principale, le 3114 l'orientation en cas de détresse, le 15 ou le 112 en cas de danger.
 - 3114 : aucune modalité SMS ou tchat trouvée sur le site officiel. Le 114 n'est pas une ligne d'écoute : c'est le canal d'urgence (Samu, police, pompiers) des personnes sourdes ou malentendantes.
 - **119** (Enfance en danger) : non utilisé. Il concerne les enfants et adolescents ; aiiron n'accepte que des adultes. Une violence subie **pendant l'enfance** par un adulte relève du 3919 ou du 116 006.
