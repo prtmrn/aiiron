@@ -5,15 +5,15 @@
   "titre": "Hypertrophie, corps entier, 3 séances, débutant",
   "statut": "brouillon",
   "auteur_agent": "expert-hypertrophie",
-  "derniere_revue": "2026-11-27",
+  "derniere_revue": "2026-12-03",
   "niveau_preuve": "C",
   "sources": [
-    { "titre": "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis", "auteurs": "Schoenfeld BJ, Ogborn D, Krieger JW", "annee": 2017, "url": "https://doi.org/10.1080/02640414.2016.1210197" },
-    { "titre": "Effects of Resistance Training Frequency on Measures of Muscle Hypertrophy: A Systematic Review and Meta-Analysis", "auteurs": "Schoenfeld BJ, Ogborn D, Krieger JW", "annee": 2016, "url": "https://doi.org/10.1007/s40279-016-0543-8" },
-    { "titre": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews", "auteurs": "Currier BS, D'Souza AC, Fiatarone Singh MA, et al.", "annee": 2026, "url": "https://doi.org/10.1249/MSS.0000000000003897" },
-    { "titre": "Exploring the Dose-Response Relationship Between Estimated Resistance Training Proximity to Failure, Strength Gain, and Muscle Hypertrophy: A Series of Meta-Regressions", "auteurs": "Robinson ZP, Pelland JC, Remmert JF, Refalo MC, Jukic I, Steele J, Zourdos MC", "annee": 2024, "url": "https://doi.org/10.1007/s40279-024-02069-2" },
-    { "titre": "Progressive overload without progressing load? The effects of load or repetition progression on muscular adaptations", "auteurs": "Plotkin D, Coleman M, Van Every D, et al.", "annee": 2022, "url": "https://doi.org/10.7717/peerj.14142" },
-    { "titre": "Greater Hamstrings Muscle Hypertrophy but Similar Damage Protection after Training at Long versus Short Muscle Lengths", "auteurs": "Maeo S, Huang M, Wu Y, et al.", "annee": 2021, "url": "https://doi.org/10.1249/MSS.0000000000002523" }
+    { "titre": "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis", "auteurs": "Schoenfeld BJ, Ogborn D, Krieger JW", "annee": 2017, "url": "https://doi.org/10.1080/02640414.2016.1210197", "statut_source": "verifie_resume (03/12/2026) J Sports Sci 35(11):1073-1082" },
+    { "titre": "Effects of Resistance Training Frequency on Measures of Muscle Hypertrophy: A Systematic Review and Meta-Analysis", "auteurs": "Schoenfeld BJ, Ogborn D, Krieger JW", "annee": 2016, "url": "https://doi.org/10.1007/s40279-016-0543-8", "statut_source": "verifie_resume (03/12/2026) Sports Med 46(11):1689-1697" },
+    { "titre": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews", "auteurs": "Currier BS, D'Souza AC, Fiatarone Singh MA, et al.", "annee": 2026, "url": "https://doi.org/10.1249/MSS.0000000000003897", "statut_source": "verifie_primaire (03/12/2026) Med Sci Sports Exerc 58(4):851-872 ; nuances dans volume-cibles.md" },
+    { "titre": "Exploring the Dose-Response Relationship Between Estimated Resistance Training Proximity to Failure, Strength Gain, and Muscle Hypertrophy: A Series of Meta-Regressions", "auteurs": "Robinson ZP, Pelland JC, Remmert JF, Refalo MC, Jukic I, Steele J, Zourdos MC", "annee": 2024, "url": "https://doi.org/10.1007/s40279-024-02069-2", "statut_source": "verifie_resume (03/12/2026) Sports Med 54(9):2209-2231" },
+    { "titre": "Progressive overload without progressing load? The effects of load or repetition progression on muscular adaptations", "auteurs": "Plotkin D, Coleman M, Van Every D, et al.", "annee": 2022, "url": "https://doi.org/10.7717/peerj.14142", "statut_source": "verifie_resume (03/12/2026) PeerJ 10:e14142" },
+    { "titre": "Greater Hamstrings Muscle Hypertrophy but Similar Damage Protection after Training at Long versus Short Muscle Lengths", "auteurs": "Maeo S, Huang M, Wu Y, et al.", "annee": 2021, "url": "https://doi.org/10.1249/MSS.0000000000002523", "statut_source": "verifie_resume (03/12/2026) Med Sci Sports Exerc 53(4):825-837 ; leg curl assis > allongé pour l'hypertrophie des ischio-jambiers (+14 % contre +9 %)" }
   ],
   "selection": {
     "objectifs": ["hypertrophie"],

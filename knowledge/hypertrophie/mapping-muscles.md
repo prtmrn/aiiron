@@ -4,69 +4,70 @@ domaine: hypertrophie
 titre: Muscles aiiron, correspondance avec le dataset d'exercices et règle de comptage des séries
 niveau_preuve: C
 sources:
+  # Vérification bloc 6 (03/12/2026) : notices et résumés via Europe PMC (PubMed bloqué), texte intégral quand il est en accès libre.
   - titre: "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis"
     auteurs: "Schoenfeld BJ, Ogborn D, Krieger JW."
     annee: 2017
-    url: "https://doi.org/10.1080/02640414.2016.1210197"
-  - titre: "The Resistance Training Dose-Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gain (préprint SportRxiv)"
+    url: "https://doi.org/10.1080/02640414.2016.1210197" # statut_source: verifie_resume (03/12/2026) J Sports Sci 35(11):1073-1082 ; hypertrophie mesurée et analysée par muscle, relation dose-réponse graduée
+  - titre: "The Resistance Training Dose Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gains"
     auteurs: "Pelland JC, Remmert JF, Robinson ZP, Hinson SR, Zourdos MC."
-    annee: 2024
-    url: "https://sportrxiv.org/index.php/server/preprint/view/460"
+    annee: 2026
+    url: "https://doi.org/10.1007/s40279-025-02344-w" # statut_source: corrige (03/12/2026) le préprint SportRxiv 460 (2024) est publié : Sports Med 56(2):481-505, PMID 41343037 ; référence remplacée ; 67 études, 2 058 participants, comptages 0 / 0,5 / 1 comparés, 0,5 le mieux soutenu (résumé relu)
   - titre: "Is There Too Much of a Good Thing? Meta-Regressions of the Effect of Per-Session Volume on Hypertrophy and Strength (préprint SportRxiv)"
-    auteurs: "Remmert J, Pelland J, Robinson Z, Hinson S, Zourdos M."
+    auteurs: "Remmert JF, Pelland JC, Robinson ZP, Hinson SR, Zourdos MC."
     annee: 2025
-    url: "https://sportrxiv.org/index.php/server/preprint/view/537"
+    url: "https://sportrxiv.org/index.php/server/preprint/view/537" # statut_source: seconde_main (03/12/2026) page SportRxiv en 403 ; « fractionnaire = meilleur comptage pour l'hypertrophie » lu dans l'extrait du résumé indexé et le communiqué de l'université (EurekAlert, 10/06/2025) ; toujours préprint
   - titre: "Different Shoulder Exercises Affect the Activation of Deltoid Portions in Resistance-Trained Individuals"
     auteurs: "Campos YAC, Vianna JM, Guimarães MP, Oliveira JLD, Hernández-Mosqueira C, da Silva SF, Marchetti PH."
     annee: 2020
-    url: "https://doi.org/10.2478/hukin-2020-0033"
+    url: "https://doi.org/10.2478/hukin-2020-0033" # statut_source: verifie_resume (03/12/2026) J Hum Kinet 75:5-14, PMID 33312291 ; moyennes : antérieur le plus haut au couché et au développé vertical (latéral proche), latéral le plus haut à l'élévation latérale ; comparaison entre portions non testée statistiquement : MAP-7 et MAP-13 précisés
   - titre: "No Time to Lift? Designing Time-Efficient Training Programs for Strength and Hypertrophy: A Narrative Review"
     auteurs: "Iversen VM, Norum M, Schoenfeld BJ, Fimland MS."
     annee: 2021
-    url: "https://doi.org/10.1007/s40279-021-01490-1"
+    url: "https://doi.org/10.1007/s40279-021-01490-1" # statut_source: verifie_primaire (03/12/2026) Sports Med 51(10):2079-2095, PMC8449772 ; la conclusion propose de limiter l'échauffement spécifique au premier exercice de chaque groupe musculaire (la section échauffement parle, elle, d'un échauffement par exercice)
   - titre: "Effects of squat training with different depths on lower limb muscle volumes"
     auteurs: "Kubo K, Ikebukuro T, Yata H."
     annee: 2019
-    url: "https://doi.org/10.1007/s00421-019-04181-y"
+    url: "https://doi.org/10.1007/s00421-019-04181-y" # statut_source: verifie_resume (03/12/2026) Eur J Appl Physiol 119(9):1933-1942, PMID 31230110 ; squat complet : quadriceps (sauf droit fémoral), adducteurs, grand fessier grossissent ; ischio-jambiers inchangés
   - titre: "Hip thrust and back squat training elicit similar gluteus muscle hypertrophy and transfer similarly to the deadlift"
     auteurs: "Plotkin DL, Rodas MA, Vigotsky AD, et al."
     annee: 2023
-    url: "https://doi.org/10.3389/fphys.2023.1279170"
+    url: "https://doi.org/10.3389/fphys.2023.1279170" # statut_source: verifie_resume (03/12/2026) Front Physiol 14:1279170, PMID 37877099 ; fessiers comparables, quadriceps et adducteurs plus au squat, ischio-jambiers peu ou pas
   - titre: "Impact of the Nordic hamstring and hip extension exercises on hamstring architecture and morphology: implications for injury prevention"
     auteurs: "Bourne MN, Duhig SJ, Timmins RG, et al."
     annee: 2017
-    url: "https://doi.org/10.1136/bjsports-2016-096130"
+    url: "https://doi.org/10.1136/bjsports-2016-096130" # statut_source: verifie_resume (03/12/2026) Br J Sports Med 51(5):469-477, PMID 27660368 ; extension de hanche : biceps fémoral long chef et semi-tendineux grossissent ; angle de 45° lu dans le manuscrit accepté, pas dans le résumé
   - titre: "Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load, and stiffness"
     auteurs: "Fenwick CMJ, Brown SHM, McGill SM."
     annee: 2009
-    url: "https://pubmed.ncbi.nlm.nih.gov/19197209/"
+    url: "https://doi.org/10.1519/JSC.0b013e3181942019" # statut_source: corrige (03/12/2026) J Strength Cond Res 23(2):350-358 ; le résumé désigne seulement le rowing inversé comme le plus activant des dorsaux (7 sujets), pas « fortement activés dans les rowings » en général : MAP-12 reformulé ; URL PubMed remplacée par le DOI
   - titre: "Variations in muscle activation levels during traditional latissimus dorsi weight training exercises: An experimental study"
     auteurs: "Lehman GJ, Buchan DD, Lundy A, Myers N, Nalborczyk A."
     annee: 2004
-    url: "https://doi.org/10.1186/1476-5918-3-4"
+    url: "https://doi.org/10.1186/1476-5918-3-4" # statut_source: verifie_resume (03/12/2026) Dyn Med 3(1):4, PMID 15228624 ; meilleurs rapports dorsaux / biceps au tirage prise large et au rowing assis
   - titre: "An electromyography analysis of 3 muscles surrounding the shoulder joint during the performance of a chest press exercise at several angles"
     auteurs: "Trebs AA, Brandenburg JP, Pitney WA."
     annee: 2010
-    url: "https://pesquisa.bvsalud.org/bvsiec/resource/pt/mdl-20512064"
+    url: "https://doi.org/10.1519/JSC.0b013e3181ddfae7" # statut_source: corrige (03/12/2026) URL d'un miroir (bvsalud) remplacée par le DOI ; J Strength Cond Res 24(7):1925-1930, PMID 20512064 ; deltoïde antérieur plus actif à 28°, 44° et 56° qu'à plat (résumé relu)
   - titre: "Effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise"
     auteurs: "Schoenfeld BJ, Sonmez RGT, Kolber MJ, Contreras B, Harris R, Ozen S."
     annee: 2013
-    url: "https://doi.org/10.1519/JSC.0b013e318281e1e9"
+    url: "https://doi.org/10.1519/JSC.0b013e318281e1e9" # statut_source: verifie_resume (03/12/2026) J Strength Cond Res 27(10):2644-2649, PMID 23302754 ; deltoïde postérieur actif à l'oiseau machine, plus en prise neutre
   - titre: "Unique activation of the quadriceps femoris during single- and multi-joint exercises"
     auteurs: "Ema R, Sakaguchi M, Akagi R, Kawakami Y."
     annee: 2016
-    url: "https://doi.org/10.1007/s00421-016-3363-5"
+    url: "https://doi.org/10.1007/s00421-016-3363-5" # statut_source: verifie_resume (03/12/2026) Eur J Appl Physiol 116(5):1031-1041, PMID 27032805 ; droit fémoral plus activé à l'extension de genou qu'à la presse, vastes identiques
   - titre: "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position"
     auteurs: "Maeo S, Wu Y, Huang M, et al."
     annee: 2023
-    url: "https://doi.org/10.1080/17461391.2022.2100279"
+    url: "https://doi.org/10.1080/17461391.2022.2100279" # statut_source: verifie_resume (03/12/2026) Eur J Sport Sci 23(7):1240-1250, PMID 35819335 ; extensions du coude à la poulie, bras au-dessus de la tête contre bras le long du corps
   - titre: "exercises-dataset (données MIT), version épinglée dans data/exercises/exercises.json"
     auteurs: "hasaneyldrm"
     annee: 2025
-    url: "https://github.com/hasaneyldrm/exercises-dataset"
+    url: "https://github.com/hasaneyldrm/exercises-dataset" # statut_source: verifie_primaire (03/12/2026) README relu : données et code sous MIT, médias © Gym visual sous leur propre licence, 1 324 exercices ; année de la version épinglée non vérifiable sur la page
 statut: brouillon
 auteur_agent: expert-hypertrophie
-derniere_revue: 2026-11-27
+derniere_revue: 2026-12-03
 ---
 
 # Muscles aiiron et mapping du dataset
@@ -75,7 +76,7 @@ Données : `mapping-muscles.json` (même dossier, version 4 : règles MAP-12 à 
 
 ## Principe
 
-Le volume hebdomadaire se pilote muscle par muscle : les études dose-réponse mesurent l'hypertrophie par muscle (Schoenfeld 2017). On garde donc une liste fermée de muscles, assez fine pour orienter le choix d'exercices (têtes du deltoïde, tirage vertical contre horizontal), mais pas plus fine que ce que le dataset et la littérature permettent (pas de chefs du quadriceps ni de faisceaux du pectoral). Les libellés anglais du dataset sont traduits vers ces identifiants par une table à clé exacte. Quand le dataset se trompe sur un exercice courant, une surcharge par identifiant d'exercice le corrige. Les exercices qui ne font pas travailler un muscle contre une charge (étirements, mobilité, sauts, gammes de course) sont listés à part et ne comptent jamais. Une série indirecte compte pour une demi-série : c'est la méthode qui décrit le mieux les données dans la méta-régression de Pelland 2024 (67 études, 2 058 participants ; trois comptages comparés : 0, 0,5 ou 1 par série indirecte), confirmée pour l'hypertrophie par Remmert 2025 (volume par séance). Les deux sont des préprints non relus par les pairs, d'où le niveau C ; 0,5 est une convention testée parmi trois, pas un poids mesuré.
+Le volume hebdomadaire se pilote muscle par muscle : les études dose-réponse mesurent l'hypertrophie par muscle (Schoenfeld 2017). On garde donc une liste fermée de muscles, assez fine pour orienter le choix d'exercices (têtes du deltoïde, tirage vertical contre horizontal), mais pas plus fine que ce que le dataset et la littérature permettent (pas de chefs du quadriceps ni de faisceaux du pectoral). Les libellés anglais du dataset sont traduits vers ces identifiants par une table à clé exacte. Quand le dataset se trompe sur un exercice courant, une surcharge par identifiant d'exercice le corrige. Les exercices qui ne font pas travailler un muscle contre une charge (étirements, mobilité, sauts, gammes de course) sont listés à part et ne comptent jamais. Une série indirecte compte pour une demi-série : c'est la méthode qui décrit le mieux les données dans la méta-régression de Pelland 2026 (Sports Medicine, publiée après un préprint de 2024 ; 67 études, 2 058 participants ; trois comptages comparés : 0, 0,5 ou 1 par série indirecte), confirmée pour l'hypertrophie par Remmert 2025 (volume par séance, préprint non relu par les pairs). 0,5 est une convention testée parmi trois, pas un poids mesuré. Le reste de la fiche (surcharges par exercice) repose surtout sur de l'EMG et des choix de conception, d'où le niveau C.
 
 ## Règles pour aiiron
 
@@ -84,17 +85,17 @@ Le volume hebdomadaire se pilote muscle par muscle : les études dose-réponse m
 | MAP-1 | 21 muscles suivis en volume (dont `haut_du_dos` séparé de `trapezes`, et `cou`), plus un agrégat provisoire `deltoides` et 3 muscles hors volume (`core`, `coiffe_rotateurs`, `dentele_anterieur`, voir MAP-9). Identifiants en `snake_case`, comme dans `knowledge/etirements/`. | Validé par Pierrot le 25/11/2026. Liste : taxonomie de Pierrot, choix de conception ; aucune source trouvée pour une liste de référence. Suivi par muscle : Schoenfeld 2017 (l'hypertrophie se mesure muscle par muscle) |
 | MAP-2 | Une seule table pour les trois champs du dataset. Clé = libellé entier, comparaison exacte. Les 50 libellés distincts du dataset sont tous dans la table : 44 associés, 6 à `null` avec motif (plus `diaphragm`, venu de `exercices-aiiron.json`, à `null`). Libellé hors table : avertissement `LIBELLE_INCONNU`, jamais de rapprochement ; ce libellé est ignoré et les autres muscles de l'exercice comptent (décision de Pierrot du 25/11/2026). Si c'est la cible qui est hors table, les secondaires connus comptent et l'exercice n'a pas de groupe pour les séries d'approche ; un exercice cardio (cible connue à `null`) ne compte toujours rien. | Choix de conception |
 | MAP-3 | Résolution d'un exercice, dans l'ordre : 1) identifiant dans `exercices_hors_volume` → rien n'est compté (MAP-11) ; 2) surcharge par identifiant (elle remplace les trois champs, et garde `core` quand le dataset le liste) ; 3) sinon principaux = `muscle_cible`, secondaires = `groupe_musculaire` + `muscles_secondaires`. Exercice inconnu : `EXERCICE_SANS_MAPPING`. Principaux vides (cardio) : aucune série comptée, même sur les secondaires. Les identifiants `mq-…` de `exercices-aiiron.json` se résolvent de la même façon. | Choix de conception |
-| MAP-4 | Poids : principal 1, secondaire 0,5. | Pelland 2024 (préprint, comptage « fractionnaire » = meilleur ajustement) et Remmert 2025 (préprint, idem pour l'hypertrophie), niveau de preuve C ; validé par Pierrot le 25/11/2026 |
+| MAP-4 | Poids : principal 1, secondaire 0,5. | Pelland 2026 (publié, Sports Medicine ; comptage « fractionnaire » = meilleur ajustement) et Remmert 2025 (préprint, idem pour l'hypertrophie), niveau de preuve B ; validé par Pierrot le 25/11/2026 |
 | MAP-5 | Dédoublonnage : par exercice, chaque muscle aiiron n'apparaît qu'une fois, avec son poids le plus élevé. `compte(m) = Σ séries × poids(ex, m)`. Seules les séries de travail comptent, jamais les séries d'approche. | Corrige T4 de `force/cas-de-test.md` |
 | MAP-6 | Groupe pour les séries d'approche = premier muscle de `principaux` qui compte en volume (`compte_volume: true`). Aucun (exercice hors volume, ou seul principal `core` comme `0624` et `0551`) → pas de groupe. Pour tous les exercices des cas de test, c'est `principaux[0]`. | Validé par Pierrot le 25/11/2026 (nécessaire pour T17). Notion de « premier exercice de chaque groupe musculaire » : Iversen 2021 (revue narrative, niveau E). Règle du premier principal : choix de conception, aucune source trouvée |
-| MAP-7 | Séries sur `deltoides` (tête non précisée) : compteur à part et avertissement `TETE_DELTOIDE_NON_PRECISEE`. Jamais réparties sur les trois têtes. | Validé par Pierrot le 25/11/2026. Pas de répartition fixe : la part de chaque tête change selon l'exercice (Campos 2020, EMG, niveau C : antérieur dominant au couché, latéral à l'élévation latérale). Agrégat : choix de conception imposé par le dataset |
+| MAP-7 | Séries sur `deltoides` (tête non précisée) : compteur à part et avertissement `TETE_DELTOIDE_NON_PRECISEE`. Jamais réparties sur les trois têtes. | Validé par Pierrot le 25/11/2026. Pas de répartition fixe : la part de chaque tête change selon l'exercice (Campos 2020, EMG, niveau C : d'après les moyennes, antérieur le plus actif au couché, latéral à l'élévation latérale ; les portions ne sont pas comparées statistiquement entre elles). Agrégat : choix de conception imposé par le dataset |
 | MAP-8 | Exercices du dataset en cible `glutes` : mouvement **dominante genou** (le genou s'étend sous charge en même temps que la hanche) → squats, fentes, step-ups, pistols : principaux `quadriceps` puis `fessiers`, secondaire `adducteurs` ; **presses et hack squats** : `quadriceps` principal, `fessiers` et `adducteurs` secondaires. Ischio-jambiers et mollets retirés dans les deux cas. Les charnières suivent MAP-10. | Kubo 2019 (IRM, niveau B) porte sur le **squat profond** à la barre : quadriceps, adducteurs et grand fessier grossissent, pas les ischio-jambiers ; il ne dit rien de la presse ni du hack squat. Plotkin 2023 (IRM, niveau B) : le squat fait grossir quadriceps et adducteurs plus que le hip thrust. Fessiers secondaire sur presse et hack : décision de Pierrot du 25/11/2026, sans étude d'hypertrophie par exercice. Extension aux fentes, step-ups et pistols : extrapolation, choix de conception |
 | MAP-9 | `compte_volume: false` : le muscle n'entre jamais dans le volume hypertrophie (totaux, fourchettes, groupe des séries d'approche). `compteur_separe: true` : il est compté avec les mêmes poids et le même dédoublonnage dans un compteur affiché à part. Seul `core` est dans ce cas ; `coiffe_rotateurs` et `dentele_anterieur` ont `compteur_separe: false` (listés pour la sélection d'exercices, pas de compteur). | Validé par Pierrot le 25/11/2026 (core compté à part ; coiffe et dentelé sans compteur). Choix de conception : aucune source trouvée (les méta-analyses de volume ne mesurent pas un « core ») |
 | MAP-10 | **Charnières** (la hanche s'étend, le genou reste à angle fixe ou presque). Jambes tendues ou presque, debout ou au banc à lombaires (soulevés de terre roumains et jambes tendues, soulevés sur une jambe, good mornings debout, hyperextensions dos droit) → principaux `ischio_jambiers`, `fessiers` ; secondaire `lombaires`. Genou fléchi fixe, dos au sol ou sur banc (ponts, hip thrusts) → `fessiers` principal ; ischio-jambiers, quadriceps et lombaires retirés (`core` gardé si le dataset le liste). Le reste garde le dataset (voir ci-dessous). | Ponts : Plotkin 2023 (ECR, IRM, niveau B) : hip thrust → grand fessier comme le squat, ischio-jambiers « peu ou pas » de croissance. Jambes tendues : Bourne 2017 (ECR, IRM, niveau B) : l'extension de hanche à 45° fait grossir les ischio-jambiers (biceps fémoral long chef, semi-tendineux) ; extension au soulevé roumain : extrapolation, précédent `0085` validé. Classement par nom et étapes : choix de conception |
 | MAP-11 | **Exercices hors volume** : étirements, mobilité, sauts et gammes de course sont listés par identifiant dans `exercices_hors_volume`. Ils ne comptent nulle part : ni volume, ni compteur séparé, ni groupe de séries d'approche. Leurs muscles restent résolus (MAP-3, étapes 2 et 3) pour la sélection d'exercices (« étirement des fessiers »). | Étirements à zéro et sauts hors volume : validés par Pierrot le 25/11/2026 (pas de compteur `pliometrie` pour l'instant, à revoir avec le moteur course). Mobilité et gammes : choix prudent de l'expert. Critères de repérage : choix de conception |
 
-| MAP-12 | **Rowings** (tirage horizontal, cible `upper back`) : principal `haut_du_dos` ; secondaires `dorsaux`, `biceps`, `avant_bras` (ou `dorsaux`, `biceps`, `deltoides_posterieurs` quand le dataset donne `rear deltoids`). 52 surcharges. Exclus, non revus : tirages hauts (`0167`, `0193`, `0208`, `0581`, `1356`, `1324`), rowings à secondaire `shoulders` (`0988`, `0990`, `3168`, `3167`, `3166`, `3165`, `0234`, `0236`, `0239`, `0327`, `1322`, `1330`, `3144`, `0808`), `1348`, `1328`, `0521`, rowings d'épaule (cible `delts`) et tirages menton. Le groupe des séries d'approche reste `haut_du_dos`. | Dorsaux fortement activés dans les rowings (Fenwick 2009, EMG : rowing inversé, buste penché, poulie à un bras) ; rowing assis parmi les meilleurs rapports dorsaux / biceps (Lehman 2004, EMG). Niveau C : activation, aucune étude d'hypertrophie des dorsaux par rowing trouvée (un essai IRM enregistré, pas encore de résultats). Demi-série : MAP-4. Prises larges (`0159`, `0160`, `0218`) : dorsaux sans doute moins sollicités, gardés par cohérence. Brouillon, à valider par Pierrot |
-| MAP-13 | **Tête du deltoïde précisée** (supprime `TETE_DELTOIDE_NON_PRECISEE` pour ces exercices). Développés couchés, inclinés, prise serrée et écartés → `deltoides_anterieurs` ; développés verticaux → principal `deltoides_anterieurs`, secondaires `deltoides_lateraux`, `triceps` (comme `0091`, `upper back` retiré) ; élévations latérales → principal `deltoides_lateraux`, secondaire `trapezes` (comme `0334`) ; oiseaux → principal `deltoides_posterieurs`, secondaires `haut_du_dos`, `trapezes` (comme `0075`) ; extensions de triceps au-dessus de la tête → `shoulders` retiré, aucune tête ; tirage bras tendus `0238` → `deltoides_posterieurs`. 28 surcharges. | Couché et développé vertical : antérieur dominant, latéral à l'élévation latérale (Campos 2020, EMG, niveau C) ; incliné : antérieur plus actif qu'à plat (Trebs 2010, EMG) ; oiseau : deltoïde postérieur sollicité à l'abduction horizontale (Schoenfeld 2013, EMG) ; extension au-dessus de la tête : seul le coude bouge, l'épaule tient la position (Maeo 2023, protocole) ; `0238` : extension d'épaule, anatomie fonctionnelle, aucune étude. Triceps gardé du dataset sur `0188`, `0227` (discutable, coude presque fixe). Brouillon, à valider par Pierrot |
+| MAP-12 | **Rowings** (tirage horizontal, cible `upper back`) : principal `haut_du_dos` ; secondaires `dorsaux`, `biceps`, `avant_bras` (ou `dorsaux`, `biceps`, `deltoides_posterieurs` quand le dataset donne `rear deltoids`). 52 surcharges. Exclus, non revus : tirages hauts (`0167`, `0193`, `0208`, `0581`, `1356`, `1324`), rowings à secondaire `shoulders` (`0988`, `0990`, `3168`, `3167`, `3166`, `3165`, `0234`, `0236`, `0239`, `0327`, `1322`, `1330`, `3144`, `0808`), `1348`, `1328`, `0521`, rowings d'épaule (cible `delts`) et tirages menton. Le groupe des séries d'approche reste `haut_du_dos`. | Dorsaux activés dans les rowings : Fenwick 2009 (EMG, 7 sujets, trois rowings comparés) trouve l'activation des dorsaux la plus haute au rowing inversé, sans dire qu'elle est faible sur les deux autres ; rowing assis parmi les meilleurs rapports dorsaux / biceps (Lehman 2004, EMG). Niveau C : activation, aucune étude d'hypertrophie des dorsaux par rowing trouvée (un essai IRM enregistré, pas encore de résultats). Demi-série : MAP-4. Prises larges (`0159`, `0160`, `0218`) : dorsaux sans doute moins sollicités, gardés par cohérence. Brouillon, à valider par Pierrot |
+| MAP-13 | **Tête du deltoïde précisée** (supprime `TETE_DELTOIDE_NON_PRECISEE` pour ces exercices). Développés couchés, inclinés, prise serrée et écartés → `deltoides_anterieurs` ; développés verticaux → principal `deltoides_anterieurs`, secondaires `deltoides_lateraux`, `triceps` (comme `0091`, `upper back` retiré) ; élévations latérales → principal `deltoides_lateraux`, secondaire `trapezes` (comme `0334`) ; oiseaux → principal `deltoides_posterieurs`, secondaires `haut_du_dos`, `trapezes` (comme `0075`) ; extensions de triceps au-dessus de la tête → `shoulders` retiré, aucune tête ; tirage bras tendus `0238` → `deltoides_posterieurs`. 28 surcharges. | Couché et développé vertical : antérieur le plus actif en moyenne (latéral proche au développé vertical), latéral à l'élévation latérale (Campos 2020, EMG, niveau C, portions non comparées statistiquement) ; incliné : antérieur plus actif qu'à plat (Trebs 2010, EMG) ; oiseau : deltoïde postérieur sollicité à l'abduction horizontale (Schoenfeld 2013, EMG) ; extension au-dessus de la tête : seul le coude bouge, l'épaule tient la position (Maeo 2023, protocole) ; `0238` : extension d'épaule, anatomie fonctionnelle, aucune étude. Triceps gardé du dataset sur `0188`, `0227` (discutable, coude presque fixe). Brouillon, à valider par Pierrot |
 | MAP-14 | **Extension de genou** (`0585`, `3007`) : `quadriceps` seul, ischio-jambiers retirés. | Mouvement mono-articulaire d'extension du genou : les ischio-jambiers sont antagonistes ; l'extension de genou sollicite les quadriceps, le droit fémoral plus qu'à la presse (Ema 2016, EMG). Défaut du dataset déjà relevé en v3. Brouillon, à valider par Pierrot |
 
 ### Muscles
@@ -183,7 +184,7 @@ Avant la v3, `1709` et `1710` (étirements) comptaient 1 série de fessiers et 0
 ## Limites et contre-indications
 
 - Le mapping compte des séries, il ne juge pas la qualité d'un exercice ni sa tolérance : douleur ou gêne → on arrête de prescrire sur ce point et on oriente (voir `expert-sante-physique`).
-- Le poids 0,5 vient d'un préprint et sert de moyenne : un secondaire peut travailler beaucoup (triceps au couché) ou presque pas.
+- Le poids 0,5 vient d'une méta-régression (Pelland 2026) et sert de moyenne : un secondaire peut travailler beaucoup (triceps au couché) ou presque pas.
 - Les sauts ne comptent pas en volume, mais ils fatiguent : leur charge devra être suivie par le moteur course ou un futur compteur, pas ignorée dans la planification.
 - Restent sans surcharge : les exercices d'épaule hors MAP-13 (séries affichées sous `deltoides`), les rowings exclus de MAP-12, les soulevés de terre depuis le sol, les kickbacks, et les rotations d'épaule (`0216`, `0235`, `0863`, `0864`, `mq-rotation-externe-elastique`), à revoir vers `coiffe_rotateurs` (hors volume).
 - Non classés : `3639` (torsion allongé genoux fléchis, cible `glutes` peu plausible), courses et sprints du dataset (`run`, `wind sprints`, `short stride run`), lancers de médecine-ball.

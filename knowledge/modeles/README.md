@@ -26,7 +26,7 @@ Format commun à `expert-force` et `expert-hypertrophie`. Version du format : 1 
   "auteur_agent": "expert-force",
   "derniere_revue": "2026-11-27",
   "niveau_preuve": "E",
-  "sources": [ { "titre": "…", "auteurs": "…", "annee": 2026, "url": "https://…" } ],
+  "sources": [ { "titre": "…", "auteurs": "…", "annee": 2026, "url": "https://…", "statut_source": "verifie_resume (JJ/MM/AAAA)" } ],
   "selection": {
     "objectifs": ["force_generale", "powerlifting"],
     "niveaux": ["debutant", "intermediaire"],

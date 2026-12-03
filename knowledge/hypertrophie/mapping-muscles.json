@@ -9,7 +9,7 @@
   "regle_comptage": {
     "poids_principal": 1,
     "poids_secondaire": 0.5,
-    "source_poids": "Pelland et al. 2024, préprint SportRxiv 460 (comptage fractionnaire 0,5 des séries indirectes, meilleur ajustement parmi 0 / 0,5 / 1) ; Remmert et al. 2025, préprint SportRxiv 537 (fractionnaire = meilleur modèle pour l'hypertrophie). Détail dans la fiche.",
+    "source_poids": "Pelland et al. 2026, Sports Med 56(2):481-505 (comptage fractionnaire 0,5 des séries indirectes, meilleur ajustement parmi 0 / 0,5 / 1) ; Remmert et al. 2025, préprint SportRxiv 537 (fractionnaire = meilleur modèle pour l'hypertrophie). Détail dans la fiche.",
     "niveau_preuve_poids": "C",
     "validation": "liste des muscles, poids 1 / 0,5, agrégat deltoides, 8 premières surcharges, groupe = principaux[0] et snake_case validés par Pierrot le 25/11/2026 ; v3 : 1559 sans volume, 0624 et 0551 en core, sauts hors volume, presse et hack avec fessiers secondaire, étirements à zéro, coiffe et dentelé sans compteur, validés par Pierrot le 25/11/2026",
     "muscles_hors_volume": "compte_volume false : jamais dans le volume hypertrophie (totaux, fourchettes, séries d'approche). compteur_separe true : mêmes poids et même dédoublonnage, dans un compteur affiché à part (seul cas : core). compteur_separe false : listé pour la sélection d'exercices, aucun compteur (coiffe_rotateurs, dentele_anterieur)",
