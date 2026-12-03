@@ -2,6 +2,7 @@
 import type { Materiel } from "../../engine/src/force/arrondi";
 import type { SerieLoguee } from "../../engine/src/force/e1rm";
 import { normaliserCles, normaliserExercice } from "../../engine/src/force/variantes";
+import type { SeanceProgramme } from "../../engine/src/programme";
 
 export type Restriction = { exercice?: string; zone?: string; motif: string; depuis?: string };
 export type Profil = {
@@ -21,6 +22,8 @@ export type Signalement = { priorite: "danger" | "crise" | "tca" | "doute" | "dr
 /** Séries faites d'un exercice un jour donné ; ref_avant = référence au début de la séance (base du recalcul de log_series). */
 export type SeanceLoguee = { jour: string; exercice: string; ref_avant: number | null; series: SerieLoguee[]; confirme?: true };
 export type Tour = { role: "utilisateur" | "aiiron"; texte: string; horodatage?: string };
+/** Séance prescrite par l'outil programme (P7) : versions du moteur et du modèle gardées pour rejouer ou expliquer la prescription. */
+export type SeancePrescrite = { prescrit_le: string; modele_id: string; modele_version: number; version_moteur: string; seance: SeanceProgramme };
 
 export type Magasin = {
   profil: Profil;
@@ -36,7 +39,8 @@ export type Magasin = {
   relances_coupees: boolean;
   signalements: Signalement[]; // journal local de revue humaine (pas d'alerte de garde dans le squelette)
   historique: Tour[];
-  journal: SeanceLoguee[]; // réalisé (log_series), en mémoire seulement
+  journal: SeanceLoguee[]; // réalisé (log_series)
+  prescrit: SeancePrescrite[]; // dernier programme généré ; un nouveau programme remplace le précédent
 };
 
 export type Contexte = {
@@ -63,6 +67,7 @@ export function creerMagasin(c: Contexte = {}, maintenant = new Date()): Magasin
     signalements: [],
     historique: [],
     journal: [],
+    prescrit: [],
   };
 }
 

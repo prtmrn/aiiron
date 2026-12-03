@@ -1,10 +1,10 @@
-// Conversation locale avec aiiron dans le terminal : npm run chat (clé dans ../.env).
+// Conversation locale avec aiiron dans le terminal : npm run chat (clé dans ../.env). Le magasin est gardé dans app/local/ (hors git).
 import { createInterface } from "node:readline/promises";
 import { readFileSync } from "node:fs";
 import { creerAgent } from "./agent";
 import { traiterMessage } from "./chaine";
 import { creerClassifieur } from "./crise/classifieur";
-import { creerMagasin } from "./magasin";
+import { chargerMagasin, FICHIER_LOCAL, sauverMagasin } from "./persistance";
 
 let agent, classifieur;
 try {
@@ -15,9 +15,9 @@ try {
   process.exit(1);
 }
 const demo = JSON.parse(readFileSync(new URL("../fixtures/profil-demo.json", import.meta.url), "utf8"));
-const magasin = creerMagasin(demo);
+const magasin = chargerMagasin(FICHIER_LOCAL, demo); // profil fictif au premier lancement
 const rl = createInterface({ input: process.stdin, output: process.stdout });
-console.log("aiiron, conversation locale (profil fictif). /quitter pour sortir.\n");
+console.log(`aiiron, conversation locale (profil fictif, gardé dans ${FICHIER_LOCAL}). /quitter pour sortir.\n`);
 for (;;) {
   const message = (await rl.question("toi > ")).trim();
   if (message === "/quitter") break;
@@ -30,5 +30,6 @@ for (;;) {
   } catch (err) {
     console.error(`  [erreur : ${(err as Error).message}]\n`);
   }
+  sauverMagasin(magasin, FICHIER_LOCAL); // après chaque tour, même en erreur : un signalement ou une restriction posés ne se perdent pas
 }
 rl.close();

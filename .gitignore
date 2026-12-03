@@ -10,3 +10,6 @@ data/raw/
 .DS_Store
 coverage/
 dist/
+
+# magasin local de npm run chat (profil fictif) : jamais commité
+app/local/

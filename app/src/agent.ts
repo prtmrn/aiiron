@@ -28,12 +28,27 @@ export function chargerPrompt(chemin: string): string {
   return readFileSync(chemin, "utf8").replace(/^\s*<!--[\s\S]*?-->\s*/, "");
 }
 
-/** Profil en lignes « clé : valeur ». Les e1RM ne sont pas donnés au LLM (seuls les noms des exercices), pour qu'il ne calcule rien. */
+/**
+ * Texte du profil rendu inoffensif dans le prompt : une seule ligne (pas de faux titre « # Consignes du code »), ni balise (< >),
+ * ni marqueur de gabarit ({{ }}), ni balise d'alerte ([[ ]], « [ALERTE »). Le sens reste lisible.
+ */
+export const echapper = (t: string) =>
+  t
+    .replace(/[\r\n\u2028\u2029]+/g, " ")
+    .replace(/</g, "‹")
+    .replace(/>/g, "›")
+    .replace(/\{\{/g, "{ {")
+    .replace(/\}\}/g, "} }")
+    .replace(/\[\[/g, "[ [")
+    .replace(/\]\]/g, "] ]")
+    .replace(/\[(\s*)(alerte)/gi, "($1$2");
+
+/** Profil en lignes « - clé : valeur », entre balises posées par le code. Les e1RM ne sont pas donnés au LLM (seuls les noms des exercices), pour qu'il ne calcule rien. */
 export function resumerProfil(m: Magasin): string {
-  const lignes = Object.entries(m.profil).map(([k, v]) => `${k} : ${typeof v === "string" ? v : JSON.stringify(v)}`);
+  const lignes = Object.entries(m.profil).map(([k, v]) => `- ${echapper(k)} : ${echapper(typeof v === "string" ? v : JSON.stringify(v))}`);
   const refs = Object.keys(m.references);
-  lignes.push(`references_e1rm : ${refs.length ? refs.join(", ") : "aucune"} (valeurs gardées par le moteur)`);
-  return lignes.join("\n");
+  lignes.push(`- references_e1rm : ${refs.length ? echapper(refs.join(", ")) : "aucune"} (valeurs gardées par le moteur)`);
+  return ["<profil>", ...lignes, "</profil>"].join("\n");
 }
 
 /** Consignes du routage pour ce message (app/donnees/textes.json), écrites par le code. */

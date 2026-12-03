@@ -125,6 +125,8 @@ export function programme(e: ProgrammeEntree, m: Magasin): Retour<ProgrammeResul
     guidance.push(G.materiel);
     still_to_ask.push({ cle: "materiel", question: "Tu t'entraînes avec quelle barre, et quel est ton plus petit disque ?" });
   }
+  const prescrit_le = new Date().toISOString();
+  m.prescrit = sorties.flatMap((x) => x.seances.map((seance) => ({ prescrit_le, modele_id: r.modele!.id, modele_version: r.modele!.version, version_moteur: r.version_moteur, seance })));
   return {
     statut: "ok",
     resultat: {

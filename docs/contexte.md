@@ -126,6 +126,12 @@ Chemins relatifs à `knowledge/`. Les références complètes sont dans les fich
 - Outil de prescription : refusé et retiré de la liste le jour d'un drapeau rouge, refusé en crise par le hook ; pas de `readOnlyHint` (il écrit le prescrit). Fiches et modèles lus sur disque une fois par processus. `DEPUIS_SOL` vient désormais de l'engine.
 - Vérifié sur un faux serveur local (clé factice) : la requête de l'agent contient `mcp__aiiron__programme`.
 
+### Choix techniques mineurs : persistance locale et échappement du profil (03/12/2026)
+- `node:sqlite` est encore expérimental sur Node 24 : magasin gardé dans un fichier JSON (`app/local/magasin.json`, ignoré par git), écrit de façon atomique (temporaire puis renommage), mode 0600, dossier 0700. Format versionné ; un fichier illisible ou d'une autre version arrête `npm run chat` sans rien écraser. Profil fictif seulement (`app/fixtures/profil-demo.json` au premier lancement).
+- Écrit après chaque tour, même en erreur : profil et restrictions, références e1RM et provenance, réalisé (`journal`), prescrit (P7 : séances du dernier programme avec `modele_id`, `modele_version`, `version_moteur`, horodatage ; un nouveau programme remplace le précédent), état de crise et signalements. L'historique brut des messages n'est pas écrit (il reste en mémoire le temps de la conversation, en attendant le résumé glissant).
+- Les évals gardent un magasin neuf en mémoire par cas (`magasinDuCas`), sans fichier.
+- Profil dans le prompt : entre balises `<profil>` posées par le code, une ligne « - clé : valeur » par clé (retours à la ligne aplatis, donc aucun faux titre « # Consignes du code »), `<` `>` remplacés par `‹` `›`, `{{` `}}` `[[` `]]` espacés, « [ALERTE » devient « (ALERTE ». Le texte reste lisible ; tests d'injection dans `app/test/persistance.test.ts`.
+
 ### Décisions du 26/11/2026 : crise, identité, textes
 - Danger immédiat (niveau 3) jamais rétrogradé par un contexte sportif : validé, faux positif assumé (« je suis sur le pont, je finis mon footing »).
 - Checklist de lancement : orientation 3919 et 17 pour les violences, drapeau discret pour un antécédent de TCA déclaré, profil échappé avant toute donnée réelle.
