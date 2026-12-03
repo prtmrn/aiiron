@@ -79,7 +79,7 @@ describe("drapeau_rouge_v1 et blocage de la prescription", () => {
 
   it("charges et echauffement refusent tout aujourd'hui ; ils ne sont même pas proposés au LLM", () => {
     const m = magasin();
-    expect(outilsProposes(m).map((t) => t.name)).toEqual(["charges", "echauffement", "log_series", "signaler_sante"]);
+    expect(outilsProposes(m).map((t) => t.name)).toEqual(["charges", "echauffement", "programme", "log_series", "signaler_sante"]);
     signalerSante(m, { type: "drapeau_rouge" }, "m1");
     expect(charges({ exercice: "couche", lignes: [{ reps: 5, rpe: 8 }] }, m)).toMatchObject({ statut: "refuse", resultat: null });
     const e = echauffement({ type_seance: "force", version: "standard", exercices: [{ exercice: "squat", premiere_ligne: { reps: 5, rpe: 8 } }] }, m);

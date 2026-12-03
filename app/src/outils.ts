@@ -5,7 +5,7 @@ import { ajusterSeance, type SeriePrevue } from "../../engine/src/force/ajusteme
 import type { Materiel } from "../../engine/src/force/arrondi";
 import { chargeCible, chargeLigne, type Resultat } from "../../engine/src/force/charge";
 import { mettreAJourReference, referenceInitiale, rpeRetenu, type SerieLoguee } from "../../engine/src/force/e1rm";
-import { echauffementSeance, type Echelle } from "../../engine/src/force/paliers";
+import { DEPUIS_SOL, echauffementSeance, type Echelle } from "../../engine/src/force/paliers";
 import type { Drapeau, Phase } from "../../engine/src/force/types";
 import { COEFS_VARIANTES, e1rmEffectif, e1rmExercice, normaliserExercice } from "../../engine/src/force/variantes";
 import { restrictionDouleur, type Magasin } from "./magasin";
@@ -72,8 +72,6 @@ const NOMS: Record<string, string> = {
   developpe_militaire: "développé militaire",
 };
 const nom = (ex: string) => NOMS[ex] ?? ex.replace(/_/g, " ");
-// paliers-montee-en-charge.md : barre vide en roumain pour le soulevé de terre et ses variantes depuis le sol
-const DEPUIS_SOL = new Set(["souleve_de_terre", "sdt_deficit_5cm", "sdt_pause_genou", "sdt_tempo", "souleve_de_terre_autre_style"]);
 // e1rm.md R5 : écart de plus de 10 % avec une référence existante → confirmation
 const ECART_CONFIRMATION = 0.1;
 

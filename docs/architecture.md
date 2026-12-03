@@ -186,7 +186,7 @@ Fonctions appelées :
 
 `still_to_ask` : charge de travail impossible à calculer (voir `charges`), matériel d'échauffement inconnu (`equipements`), mouvement non reconnu (« C'est quel exercice exactement ? »).
 
-### 4.4 `programme` (contrat seulement : rien n'existe encore pour l'implémenter)
+### 4.4 `programme` (implémenté : `engine/src/programme/`, outil `app/src/programme.ts` ; résultat réel décrit par `ProgrammeResultat` dans ce fichier)
 
 Semaine type + contraintes → séances complètes. Mécanique centrale de `CLAUDE.md`.
 

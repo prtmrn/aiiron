@@ -120,6 +120,12 @@ Chemins relatifs à `knowledge/`. Les références complètes sont dans les fich
 - Charges : `corrigerDeload` appelé avec un e1RM et un matériel neutres (le deload ne dépend que des RPE) ; sans e1RM d'un principal → étalonnage au ressenti et `manque.e1rm` ; e1RM sans matériel → aucune charge en kg et `manque.materiel`.
 - Séance complète : retour au calme RAC-F3 en fusion alternée, RAC-M2 par volume (alias `dos` pour dorsaux et haut du dos) ; substitutions d'équipement de l'échauffement non appliquées (noms français manquants) ; mobilité après séance non gérée ; VOL-9 (volume d'un bloc à l'autre) non implémenté, il demande l'historique.
 
+### Choix techniques mineurs : outil `programme` (`app/src/programme.ts`, 03/12/2026)
+- Entrée du moteur lue dans le profil : `objectif`, `niveau` (vocabulaires fermés, sinon redemandés), `creneaux` (`{ jour, duree_min, lieu }`), `equipements` (jetons du README des modèles), `restrictions` (zone dite convertie par `jetonZone`, zone non convertible laissée au prompt), `exercices_exclus`, `materiel` (arrondi du moteur force) ; surcharges de l'entrée pour cette demande seulement. Le même matériel vaut pour tous les lieux.
+- `still_to_ask` : objectif, niveau, créneaux, matériel (statut `incomplet`), puis données de charge des principaux et matériel d'arrondi (statut `ok`, séances au ressenti). Aucun modèle → `indisponible` avec une guidance. `semaines` : 1 à 6, le bloc commence toujours en semaine 1 (la semaine en cours viendra du prescrit stocké).
+- Outil de prescription : refusé et retiré de la liste le jour d'un drapeau rouge, refusé en crise par le hook ; pas de `readOnlyHint` (il écrit le prescrit). Fiches et modèles lus sur disque une fois par processus. `DEPUIS_SOL` vient désormais de l'engine.
+- Vérifié sur un faux serveur local (clé factice) : la requête de l'agent contient `mcp__aiiron__programme`.
+
 ### Décisions du 26/11/2026 : crise, identité, textes
 - Danger immédiat (niveau 3) jamais rétrogradé par un contexte sportif : validé, faux positif assumé (« je suis sur le pont, je finis mon footing »).
 - Checklist de lancement : orientation 3919 et 17 pour les violences, drapeau discret pour un antécédent de TCA déclaré, profil échappé avant toute donnée réelle.

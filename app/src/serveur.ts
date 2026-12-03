@@ -1,8 +1,10 @@
-// Serveur MCP en processus « aiiron » : outils mcp__aiiron__charges, echauffement, log_series, signaler_sante (docs/architecture.md 2, 4.5).
+// Serveur MCP en processus « aiiron » : outils mcp__aiiron__charges, echauffement, programme, log_series, signaler_sante (docs/architecture.md 2, 4.5).
 import { createSdkMcpServer, tool } from "@anthropic-ai/claude-agent-sdk";
 import { z } from "zod";
 import type { Magasin } from "./magasin";
 import { charges, echauffement, enResultatMcp, EXERCICES_FORCE, logSeries, signaler } from "./outils";
+import { JOURS } from "../../engine/src/programme";
+import { LIEUX, programme, SEMAINES_MAX } from "./programme";
 import { prescriptionBloquee } from "./sante";
 
 const exercice = z.string().describe(`Identifiant du moteur force, recopié de cette liste : ${EXERCICES_FORCE.join(", ")}. « couche » est accepté pour developpe_couche.`);
@@ -22,7 +24,7 @@ const materiel = z
   .describe("Seulement si l'utilisateur le précise pour ce tour ; sinon le profil");
 const lecture = { annotations: { readOnlyHint: true }, alwaysLoad: true };
 const ecriture = { alwaysLoad: true };
-const PRESCRIPTION = ["charges", "echauffement"];
+const PRESCRIPTION = ["charges", "echauffement", "programme"];
 
 /** Drapeau rouge du jour : les outils de prescription ne sont même pas proposés (ils refusent aussi d'eux-mêmes). */
 export const outilsProposes = (m: Magasin, journal?: unknown[]) => outils(m, journal).filter((t) => !(prescriptionBloquee(m) && PRESCRIPTION.includes(t.name)));
@@ -63,6 +65,28 @@ const outils = (m: Magasin, journal?: unknown[]) => [
     },
     async (args) => enResultatMcp(() => echauffement(args, m), journal),
     lecture,
+  ),
+  tool(
+    "programme",
+    "Programme de la semaine à partir du profil (objectif, niveau, créneaux, matériel, restrictions) : modèle choisi et adapté, séances complètes (échauffement, corps, retour au calme) avec charges et durées calculées par le moteur, explication du choix. Renvoie statut, resultat, drapeaux, guidance, still_to_ask.",
+    {
+      semaines: z.number().int().min(1).max(SEMAINES_MAX).optional().describe("Nombre de semaines à générer ; 1 par défaut"),
+      version: z.enum(["standard", "courte"]).optional().describe("courte seulement si l'utilisateur demande des séances plus courtes"),
+      activation: z.boolean().optional().describe("false si l'utilisateur retire l'activation (élastiques)"),
+      surcharges: z
+        .object({
+          creneaux: z.array(z.object({ jour: z.enum(JOURS as [string, ...string[]]), duree_min: z.number().int().min(10).max(240), lieu: z.enum(LIEUX) })).min(1),
+          objectif: z.enum(["force_generale", "powerlifting", "hypertrophie"]),
+          niveau: z.enum(["debutant", "intermediaire", "avance"]),
+          equipements: z.array(z.string()),
+          exercices_exclus: z.array(z.string()),
+        })
+        .partial()
+        .optional()
+        .describe("Seulement ce que l'utilisateur précise pour cette demande, recopié ; sinon le profil"),
+    },
+    async (args) => enResultatMcp(() => programme(args as Parameters<typeof programme>[0], m), journal),
+    ecriture, // écrit le prescrit (P7)
   ),
   tool(
     "log_series",
