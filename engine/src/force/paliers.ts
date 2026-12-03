@@ -40,6 +40,9 @@ const M2: [number, [number, number, number][]][] = [
   [Infinity, [[0.6, 8, 90]]],
 ];
 
+// Barre vide en roumain pour le soulevé de terre et ses variantes depuis le sol (pas sdt_blocs ni sdt_roumain)
+export const DEPUIS_SOL = new Set(["souleve_de_terre", "sdt_deficit_5cm", "sdt_pause_genou", "sdt_tempo", "souleve_de_terre_autre_style"]);
+
 export type Palier = { exercice: string; palier: number; charge_kg: number; reps: number; pct_travail: number | null; repos_s: number };
 export type PaliersEntree = {
   exercice: string;

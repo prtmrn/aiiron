@@ -1,0 +1,197 @@
+// Cas T-M1 à T-M14 de knowledge/modeles/selection-et-adaptation.md (Exemples). Profils fictifs.
+import { describe, expect, it } from "vitest";
+import { adapter, dureeSeance, jetonZone, programme, type SeanceAdaptee } from "../../src/programme";
+import { contraintes, M1, M2, M3, modele, modeles, protos, semaine } from "./commun";
+
+const forces = modeles.filter((m) => m.domaine === "force");
+const lancer = (...a: Parameters<typeof programme> extends [infer S, infer C, ...unknown[]] ? [S, C] : never) => programme(a[0], a[1], forces, {}, protos);
+const note = (r: ReturnType<typeof programme>, id: string) => r.candidats.find((c) => c.id === id)!;
+const codes = (r: ReturnType<typeof programme>) => r.adaptations.map((a) => a.code);
+const placement = (r: ReturnType<typeof programme>) => r.seances.map((s) => `${s.seance_id} ${s.jour}`);
+const duree = (id: string, seance: string) => {
+  const m = modele(id);
+  const s = m.seances.find((x) => x.id === seance)!;
+  return dureeSeance({ ...s, version: "standard", slots: s.slots.map((sl) => ({ ...sl, nom: "" })) } as SeanceAdaptee, protos);
+};
+
+describe("durées standard de la fiche (convention du README)", () => {
+  it("M1 A 4414, B 4040, C 4214 ; M2 J1 4060, J2 4570, J4 3864, J5 4082 ; M3 J1 4406, J2 4304, J3 4174, J5 4186, J6 4168", () => {
+    expect(["A", "B", "C"].map((s) => duree(M1, s))).toEqual([4414, 4040, 4214]);
+    expect(["J1", "J2", "J4", "J5"].map((s) => duree(M2, s))).toEqual([4060, 4570, 3864, 4082]);
+    expect(["J1", "J2", "J3", "J5", "J6"].map((s) => duree(M3, s))).toEqual([4406, 4304, 4174, 4186, 4168]);
+  });
+});
+
+describe("T-M1 à T-M12", () => {
+  it("T-M1 cas nominal débutant : M1, note 0, A lun B mer C ven, standard, aucune adaptation", () => {
+    const r = lancer(semaine(["lun", "mer", "ven"], 75), contraintes("debutant", "force_generale"));
+    expect(note(r, M2).elimine).toBe("E2");
+    expect(note(r, M3).elimine).toBe("E2");
+    expect(r.modele!.id).toBe(M1);
+    expect(note(r, M1).note).toBe(0);
+    expect(placement(r)).toEqual(["A lun", "B mer", "C ven"]);
+    expect(r.seances.every((s) => s.version === "standard")).toBe(true);
+    expect(r.adaptations).toEqual([]);
+  });
+
+  it("T-M2 intermédiaire powerlifting, 4 × 80 min : M2 0, M1 10, M3 30", () => {
+    const r = lancer(semaine(["lun", "mar", "jeu", "ven"], 80), contraintes("intermediaire", "powerlifting"));
+    expect([M2, M1, M3].map((id) => note(r, id).note)).toEqual([0, 10, 30]);
+    expect(r.modele!.id).toBe(M2);
+    expect(placement(r)).toEqual(["J1 lun", "J2 mar", "J4 jeu", "J5 ven"]);
+  });
+
+  it("T-M3 objectif et créneau en trop : M3 15, M1 20, M2 11 (mer libre, J2 raccourcie)", () => {
+    const r = lancer(semaine(["lun", "mar", "mer", "jeu", "ven"], 75), contraintes("intermediaire", "force_generale"));
+    expect([M3, M1, M2].map((id) => note(r, id).note)).toEqual([15, 20, 11]);
+    expect(r.modele!.id).toBe(M2);
+    expect(placement(r)).toEqual(["J1 lun", "J2 mar", "J4 jeu", "J5 ven"]);
+    expect(r.adaptations.filter((a) => a.points > 0).map((a) => [a.code, a.jour])).toEqual([["CRENEAU_LIBRE", "mer"], ["SEANCE_RACCOURCIE", "mar"]]);
+  });
+
+  it("T-M4 repli de niveau : M3 E4, M2 30 (J5 retirée), M1 25 ; plafond avancé 9, deload après 4 semaines", () => {
+    const r = lancer(semaine(["lun", "mer", "ven"], 90), contraintes("avance", "powerlifting"));
+    expect(note(r, M3).elimine).toBe("E4");
+    expect(note(r, M2).note).toBe(30);
+    expect(adapter(modele(M2), semaine(["lun", "mer", "ven"], 90), contraintes("avance", "powerlifting"), protos).adaptations.find((a) => a.code === "SEANCE_RETIREE")!.seance).toBe("J5");
+    expect(note(r, M1).note).toBe(25);
+    expect(r.modele!.id).toBe(M1);
+    expect(codes(r)).toContain("REPLI_NIVEAU");
+    // semaine 5 : RPE 7 + 1,5 = 8,5 sous le plafond avancé de 9 ; semaine 5 = deload (4 semaines de charge)
+    const s4 = programme(semaine(["lun", "mer", "ven"], 90), contraintes("avance", "powerlifting"), forces, {}, protos, { semaine: 4 });
+    expect(s4.seances[0].deload).toBe(false);
+    const s5 = programme(semaine(["lun", "mer", "ven"], 90), contraintes("avance", "powerlifting"), forces, {}, protos, { semaine: 5 });
+    expect(s5.seances.every((s) => s.deload)).toBe(true);
+  });
+
+  it("T-M5 créneaux courts (4 × 50 min) : M2 26, M1 29, M3 ≥ 30", () => {
+    const sem = semaine(["lun", "mar", "jeu", "ven"], 50);
+    const r = lancer(sem, contraintes("intermediaire", "powerlifting"));
+    expect(note(r, M2).note).toBe(26);
+    expect(note(r, M1).note).toBe(29);
+    expect(note(r, M3).note).toBeGreaterThanOrEqual(30);
+    expect(r.modele!.id).toBe(M2);
+    // points par séance de M2 : J1 5, J2 9, J4 7, J5 5
+    const a = adapter(modele(M2), sem, contraintes("intermediaire", "powerlifting"), protos);
+    expect(a.adaptations.map((x) => [x.seance, x.points])).toEqual([["J1", 5], ["J2", 9], ["J4", 7], ["J5", 5]]);
+    expect(a.seances.map((s) => dureeSeance(s, protos))).toEqual([2966, 2868, 2828, 2920]);
+  });
+
+  it("T-M6 matériel (sans barre de traction, poulie ni machines) : M1 5, tractions → rowing inversé, B garde 4040 s", () => {
+    const sem = semaine(["lun", "mer", "ven"], 75, ["barre", "disques", "rack", "banc", "halteres"]);
+    const r = lancer(sem, contraintes("intermediaire", "force_generale"));
+    expect(r.modele!.id).toBe(M1);
+    expect(note(r, M1).note).toBe(5);
+    for (const id of [M2, M3]) expect(note(r, id).elimine !== null || note(r, id).note! >= 30).toBe(true);
+    const b = adapter(modele(M1), sem, contraintes("intermediaire", "force_generale"), protos).seances[1];
+    expect(b.slots.map((s) => s.exercice)).toEqual(["0032", "1457", "0499", "0276"]);
+    expect(dureeSeance(b, protos)).toBe(4040);
+    expect(codes(r)).toEqual(["REMPLACE_MATERIEL"]);
+  });
+
+  it("T-M7 restriction de zone épaule : M1 80, M2 170, M3 140", () => {
+    const r = lancer(semaine(["lun", "mar", "jeu", "ven"], 80), contraintes("intermediaire", "powerlifting", { restrictions: [{ zone: "epaule" }] }));
+    expect([M1, M2, M3].map((id) => note(r, id).note)).toEqual([80, 170, 140]);
+    expect(r.modele!.id).toBe(M1);
+    expect(r.adaptations.filter((a) => a.code === "RESTRICTION_RETIRE").map((a) => a.exercice)).toEqual(["Développé couché barre", "Développé militaire debout barre", "Développé couché barre"]);
+  });
+
+  it("T-M8 restriction d'exercice squat et de zone genou : M1 50, M2 90, M3 100", () => {
+    const r = lancer(semaine(["lun", "mar", "jeu", "ven"], 80), contraintes("intermediaire", "powerlifting", { restrictions: [{ exercice: "squat" }, { zone: "genou" }] }));
+    expect([M1, M2, M3].map((id) => note(r, id).note)).toEqual([50, 90, 100]);
+    const m3 = adapter(modele(M3), semaine(["lun", "mar", "jeu", "ven"], 80), contraintes("intermediaire", "powerlifting", { restrictions: [{ exercice: "squat" }, { zone: "genou" }] }), protos);
+    expect(m3.adaptations.find((a) => a.code === "SEANCE_RETIREE")!.seance).toBe("J6");
+  });
+
+  it("T-M9 débutant, deux créneaux de 60 min : M1 36, C retirée, A mar B jeu, FREQUENCE_REDUITE", () => {
+    const r = lancer(semaine(["mar", "jeu"], 60), contraintes("debutant", "force_generale"));
+    expect(note(r, M1).note).toBe(36);
+    expect(placement(r)).toEqual(["A mar", "B jeu"]);
+    expect(r.adaptations.find((a) => a.code === "FREQUENCE_REDUITE")!.mouvements!.sort()).toEqual(["developpe_couche", "developpe_militaire", "souleve_de_terre", "squat"]);
+    expect(r.explication).toContain("j'ai retiré la séance");
+  });
+
+  it("T-M10 créneau trop court et rotation : M1 1, C lun A ven B sam ; M2 30 au moins", () => {
+    const sem = semaine([["lun", 75], ["mer", 35], ["ven", 75], ["sam", 60]], 0);
+    const r = lancer(sem, contraintes("intermediaire", "force_generale"));
+    expect(note(r, M1).note).toBe(1);
+    expect(placement(r)).toEqual(["C lun", "A ven", "B sam"]);
+    expect(codes(r)).toContain("CRENEAU_TROP_COURT");
+    expect(note(r, M2).note).toBeGreaterThanOrEqual(30);
+  });
+
+  it("T-M11 exclusion de préférence (souleve_de_terre) : M1 10, soulevé roumain en B", () => {
+    const r = lancer(semaine(["lun", "mer", "ven"], 75), contraintes("intermediaire", "force_generale", { exercices_exclus: ["souleve_de_terre"] }));
+    expect(note(r, M1).note).toBe(10);
+    const b = r.seances.find((s) => s.seance_id === "B")!.blocs[2].items[0];
+    expect([b.exercice, b.id_moteur_force, b.remplace]).toEqual(["0085", "sdt_roumain", "0032"]);
+    expect(b.lignes.map((l) => [l.series, l.reps, l.rpe])).toEqual([[3, 4, 7]]);
+    // charge initialisée par souleve_de_terre × 0,70 si une référence existe, sinon étalonnage
+    expect(b.etalonnage).toBe(true);
+    const avec = programme(semaine(["lun", "mer", "ven"], 75), contraintes("intermediaire", "force_generale", { exercices_exclus: ["souleve_de_terre"] }), forces, { souleve_de_terre: 170 }, protos, {
+      materiel: { type: "barre", barre_kg: 20, increment_kg: 2.5 },
+    });
+    expect(avec.seances.find((s) => s.seance_id === "B")!.blocs[2].items[0].lignes[0].charge_kg).not.toBeNull();
+  });
+
+  it("T-M12 débutant, cinq créneaux de 60 min : M1 28, lun mer ven, mar et jeu libres", () => {
+    const r = lancer(semaine(["lun", "mar", "mer", "jeu", "ven"], 60), contraintes("debutant", "force_generale"));
+    expect(note(r, M1).note).toBe(28);
+    expect(placement(r)).toEqual(["A lun", "B mer", "C ven"]);
+    expect(r.adaptations.filter((a) => a.code === "CRENEAU_LIBRE").map((a) => a.jour)).toEqual(["mar", "jeu"]);
+  });
+});
+
+describe("T-M13 deload construit (intermédiaire, M1)", () => {
+  const sem = semaine(["lun", "mer", "ven"], 75);
+  const lignes = (r: ReturnType<typeof programme>) => r.seances.map((s) => s.blocs[2].items.map((x) => `${x.exercice} ${x.lignes.map((l) => `${l.series}×${l.reps}@${l.rpe}`).join("+")}`));
+
+  it("semaine 5 de charge (delta RPE +1,5, reps −1), assistance inchangée", () => {
+    expect(lignes(lancerSemaine(sem, "intermediaire", 5))).toEqual([
+      ["0043 3×4@8.5", "0025 3×4@8.5", "0027 3×8@7", "0276 2×10@7"],
+      ["0032 3×3@8.5", "1457 3×5@8.5", "0652 3×6@7", "0276 2×10@7"],
+      ["0043 3×3@8.5", "0025 3×5@8.5", "0085 3×8@7"],
+    ]);
+  });
+
+  it("semaine 6 = deload : corrigerDeload, validerDeload sans violation", () => {
+    const r = lancerSemaine(sem, "intermediaire", 6);
+    expect(lignes(r)).toEqual([
+      ["0043 2×4@6", "0025 2×4@6", "0027 2×8@7", "0276 1×10@7"],
+      ["0032 2×4@6", "1457 2×5@7", "0652 2×6@7", "0276 1×10@7"],
+      ["0043 2×4@6", "0025 2×5@7", "0085 2×8@7"],
+    ]);
+    expect(r.deload_valide).toBe(true);
+  });
+
+  it("débutant : même deload en semaine 7 (semaine 6 = semaine 5, plafond 8,5)", () => {
+    expect(lignes(lancerSemaine(sem, "debutant", 6))).toEqual(lignes(lancerSemaine(sem, "debutant", 5)));
+    expect(lignes(lancerSemaine(sem, "debutant", 7))).toEqual(lignes(lancerSemaine(sem, "intermediaire", 6)));
+  });
+});
+
+function lancerSemaine(sem: ReturnType<typeof semaine>, niveau: "debutant" | "intermediaire", w: number) {
+  return programme(sem, contraintes(niveau, "force_generale"), [modele(M1)], {}, protos, { semaine: w });
+}
+
+describe("T-M14 explication (cas T-M7)", () => {
+  const r = lancer(semaine(["lun", "mar", "jeu", "ven"], 80), contraintes("intermediaire", "powerlifting", { restrictions: [{ zone: "epaule" }] }));
+
+  it("raison_choix puis la restriction, zone seulement, orientation vers un professionnel, aucun chiffre", () => {
+    expect(r.explication!.startsWith(modele(M1).raison_choix)).toBe(true);
+    expect(r.explication).toContain("Tant que ton épaule te gêne, j'ai retiré");
+    expect(r.explication).toContain("montre-la à un professionnel de santé");
+    expect(r.explication).not.toMatch(/[0-9]/);
+  });
+
+  // Plusieurs variantes de la même famille retirées : « les développés » (premier mot commun, au pluriel).
+  it("texte exact de la fiche (« j'ai retiré les développés »)", () => {
+    expect(r.explication).toBe(`${modele(M1).raison_choix} Tant que ton épaule te gêne, j'ai retiré les développés ; si ça persiste, montre-la à un professionnel de santé.`);
+  });
+});
+
+describe("zones dites → jetons du README", () => {
+  it("mot entier, accents retirés ; sinon null (restriction gérée par le prompt seul)", () => {
+    expect(["genou droit", "Épaule gauche", "bas du dos", "les poignets", "coude", "dos", "mollet"].map(jetonZone)).toEqual(["genou", "epaule", "bas_du_dos", "poignet", "coude", null, null]);
+  });
+});
