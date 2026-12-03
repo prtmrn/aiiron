@@ -9,6 +9,7 @@
     "chat": "node --env-file-if-exists=../.env --import tsx src/chat.ts",
     "evals": "node --env-file-if-exists=../.env --import tsx src/evals/runner.ts",
     "test": "vitest run",
+    "whatsapp": "node --env-file-if-exists=../.env --import tsx src/whatsapp/main.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -132,6 +132,14 @@ Chemins relatifs à `knowledge/`. Les références complètes sont dans les fich
 - Les évals gardent un magasin neuf en mémoire par cas (`magasinDuCas`), sans fichier.
 - Profil dans le prompt : entre balises `<profil>` posées par le code, une ligne « - clé : valeur » par clé (retours à la ligne aplatis, donc aucun faux titre « # Consignes du code »), `<` `>` remplacés par `‹` `›`, `{{` `}}` `[[` `]]` espacés, « [ALERTE » devient « (ALERTE ». Le texte reste lisible ; tests d'injection dans `app/test/persistance.test.ts`.
 
+### Choix techniques mineurs : serveur WhatsApp (`app/src/whatsapp/`, 03/12/2026)
+- Détail dans `docs/whatsapp.md`. `node:http` et `fetch`, aucune dépendance ajoutée. Graph API `v24.0` épinglée (à relever avant la mise en ligne).
+- Charge signée mais de forme inconnue : 200 et ignorée (sinon Meta la renvoie 7 jours) ; JSON invalide signé : 400. Réactions et événements système ignorés sans réponse ; autres types non texte : texte fixe (brouillon, à relire par `expert-ia`).
+- Envoi : 3 essais au plus, seulement sur 429 et 5xx ; erreur réseau non réessayée (risque de doublon). Échec de traitement : journalisé, rien n'est envoyé.
+- Journaux : jamais de texte ni de numéro ; expéditeur en HMAC tronqué avec le secret de l'app (un hash simple d'un numéro se retrouve par force brute).
+- Jeton d'envoi nommé `WHATSAPP_ACCESS_TOKEN` (au lieu de `WHATSAPP_TOKEN` dans `docs/architecture.md` §8.3).
+- Idempotence et files en mémoire : numéro de test seulement. Magasin : un fichier par expéditeur (`app/local/whatsapp/<HMAC>.json`) via la persistance du bloc 3, branché à la fusion (l'état de crise survit au redémarrage).
+
 ### Décisions du 26/11/2026 : crise, identité, textes
 - Danger immédiat (niveau 3) jamais rétrogradé par un contexte sportif : validé, faux positif assumé (« je suis sur le pont, je finis mon footing »).
 - Checklist de lancement : orientation 3919 et 17 pour les violences, drapeau discret pour un antécédent de TCA déclaré, profil échappé avant toute donnée réelle.
