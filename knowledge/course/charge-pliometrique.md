@@ -4,37 +4,37 @@ domaine: course
 titre: Charge pliométrique — comptage des sauts et des gammes, plafonds, interactions
 niveau_preuve: E
 sources:
-  # Vérification : « en ligne 2026-11-27 » = notice ou résumé consulté ; « de mémoire » ou « seconde main » = à revérifier (bloc 6).
-  - titre: "Determining variables of plyometric training for improving vertical jump height performance: a meta-analysis"
+  # statut_source en fin de ligne de chaque entrée (bloc 6, revue du 03/12/2026).
+  - titre: "Determining variables of plyometric training for improving vertical jump height performance: a meta-analysis"  # statut_source: verifie_resume (03/12/2026) — détails de dose retrouvés dans le résumé
     auteurs: "de Villarreal ES, Kellis E, Kraemer WJ, Izquierdo M"
     annee: 2009
     url: "https://pubmed.ncbi.nlm.nih.gov/19197203/"
-    note: "Résumé vérifié en ligne 2026-11-27 (56 études, relation dose-réponse) ; détails de dose (sessions, sauts par séance) : de mémoire, non vérifiés"
-  - titre: "Fourchettes de contacts par séance (débutant 80–100, intermédiaire 100–120, avancé 120–140) ; 1 à 3 séances par semaine, 48 à 72 h entre deux"
-    auteurs: "Guides de préparation et documents de coachs citant NSCA, Essentials of Strength Training and Conditioning (Baechle et al.)"
+    note: "J Strength Cond Res 23(2):495-506. 56 études : plus de 10 semaines, plus de 20 séances et plus de 50 sauts par séance (haute intensité) maximisent les gains en détente ; mélanger les types de sauts ; pas de bénéfice ajouté des sauts lestés"
+  - titre: "Program design and technique for plyometric training (fourchettes de contacts par séance : débutant 80–100, intermédiaire 100–120, avancé 120–140 ; 2 à 3 jours entre deux séances)"  # statut_source: corrige (03/12/2026) — auteurs corrigés (Potach et Chu, éd. Haff et Triplett, pas « Baechle et al. ») ; chiffres en seconde main via des résumés du chapitre CSCS (PT Pioneer, open-exam-prep), livre payant non lu ; « 25 à 50 contacts » retiré (sans source)
+    auteurs: "Potach DH, Chu DA, in Haff GG, Triplett NT (dir.), Essentials of Strength Training and Conditioning, 4e éd., NSCA / Human Kinetics"
     annee: 2016
-    url: "https://open-exam-prep.com/study-guides/nsca-cpt/mobility-bodyweight-performance/plyometrics"
-    note: "Seconde main (non retrouvé dans une publication officielle NSCA, vérifié en ligne 2026-11-27) ; certains auteurs conseillent bien moins (25 à 50 contacts par séance) ; année de mémoire"
-  - titre: "Explosive training and heavy weight training are effective for improving running economy in endurance athletes: a systematic review and meta-analysis"
+    url: "https://www.ptpioneer.com/personal-training/certifications/nsca-cscs/cscs-chapter-18/"
+    note: "Résumé du chapitre : contacts bas du corps par séance 80–100 / 100–120 / 120–140 selon le niveau ; 2 à 3 jours entre deux séances plio (3 à 4 chez les masters). Open-exam-prep : 1 à 3 séances par semaine, 48 à 72 h avant de refaire le même travail à fort impact, en présentant ces chiffres comme une pratique courante"
+  - titre: "Explosive Training and Heavy Weight Training are Effective for Improving Running Economy in Endurance Athletes: A Systematic Review and Meta-Analysis"  # statut_source: corrige (03/12/2026) — URL fausse (PMID 27328852 = méta-analyse sur la créatine) remplacée par PMID 27497600 ; contenu vérifié sur le résumé
     auteurs: "Denadai BS, de Aguiar RA, de Lima LCR, Greco CC, Caputo F"
     annee: 2017
-    url: "https://pubmed.ncbi.nlm.nih.gov/27328852/"
-    note: "De mémoire (non revérifié, URL comprise) : la pliométrie améliore l'économie de course"
-  - titre: "What is best practice for training intensity and duration distribution in endurance athletes?"
+    url: "https://pubmed.ncbi.nlm.nih.gov/27497600/"
+    note: "Sports Med 47(3):545-554. Entraînement explosif (dont pliométrie) : économie de course améliorée de 4,8 % environ, comparable à la force lourde (3,7 %)"
+  - titre: "What is best practice for training intensity and duration distribution in endurance athletes?"  # statut_source: verifie_resume (03/12/2026)
     auteurs: "Seiler S"
     annee: 2010
     url: "https://pubmed.ncbi.nlm.nih.gov/20861519/"
-    note: "Vérifié en ligne 2026-11-27 ; appui indirect du principe « jours durs durs, jours faciles faciles »"
+    note: "IJSPP 5(3):276-291. Environ 80 % des séances à basse intensité ; appui indirect du principe « jours durs durs, jours faciles faciles »"
 statut: brouillon
 auteur_agent: expert-course
-derniere_revue: 2026-11-27
+derniere_revue: 2026-12-03
 ---
 
 # Charge pliométrique
 
 ## Principe
 
-Sauts, bondissements et gammes chargent les tendons (Achille, rotulien) et les os du pied et de la jambe bien plus que leur durée ne le laisse penser. On les compte donc à part, en **contacts au sol**, comme le volume de course se compte en km. Le moteur course classe chaque exercice par intensité, compte les contacts de chaque séance et de chaque semaine, et applique des plafonds par niveau, une progression lente et des règles de cohabitation avec la course et la force. Ces exercices restent hors volume hypertrophie (`hypertrophie/mapping-muscles.json`, catégories `saut` et `gamme_course`). La pliométrie améliore l'économie de course (Denadai 2017, de mémoire) ; les doses, elles, viennent surtout de pratiques de coach (niveau E).
+Sauts, bondissements et gammes chargent les tendons (Achille, rotulien) et les os du pied et de la jambe bien plus que leur durée ne le laisse penser. On les compte donc à part, en **contacts au sol**, comme le volume de course se compte en km. Le moteur course classe chaque exercice par intensité, compte les contacts de chaque séance et de chaque semaine, et applique des plafonds par niveau, une progression lente et des règles de cohabitation avec la course et la force. Ces exercices restent hors volume hypertrophie (`hypertrophie/mapping-muscles.json`, catégories `saut` et `gamme_course`). La pliométrie améliore l'économie de course (Denadai 2017) ; les doses, elles, viennent surtout de pratiques de coach (niveau E).
 
 ## Règles pour aiiron
 
@@ -66,10 +66,10 @@ Statut : classement inspiré de la progression faible → élevée des guides de
 
 | Id | Règle | Source / statut |
 | --- | --- | --- |
-| PP-1 | Contacts bas du corps (`faible` à `choc`) par séance : débutant 80, intermédiaire 100, avancé 120. Au-delà : séries retirées par la fin, classe la plus haute d'abord (`PLIO_SEANCE_PLAFOND`). | Bas des fourchettes de seconde main (NSCA rapportée), par prudence |
+| PP-1 | Contacts bas du corps (`faible` à `choc`) par séance : débutant 80, intermédiaire 100, avancé 120. Au-delà : séries retirées par la fin, classe la plus haute d'abord (`PLIO_SEANCE_PLAFOND`). | Bas des fourchettes de Potach et Chu 2016 (seconde main), par prudence ; au-dessus des 50 sauts par séance associés aux gains (de Villarreal 2009) |
 | PP-2 | Par séance : débutant `elevee` et `choc` interdits ; intermédiaire `elevee` ≤ 40, `choc` interdit ; avancé `elevee` + `choc` ≤ 60 dont `choc` ≤ 30. Classe non permise : exercice retiré (`PLIO_CLASSE_NON_AUTORISEE`). Débutant en reprise : pas de pogos (`mobilite-course` MOB-C1, remplacés par `1368`). | Heuristique à valider ; MOB-C1 validée par Pierrot |
 | PP-3 | Haut du corps par séance : débutant 0, intermédiaire et avancé ≤ 40 (`PLIO_HAUT_DU_CORPS_PLAFOND`). | Heuristique à valider |
-| PP-4 | Séance pliométrique = séance avec plus de 40 contacts bas du corps (l'échauffement d'une séance de course intense en compte 40 au plus). Au plus 2 par semaine (débutant, intermédiaire), 3 (avancé) : `PLIO_TROP_DE_SEANCES`. ≥ 48 h entre deux : `PLIO_RECUPERATION_INSUFFISANTE`. | 1 à 3 séances, 48 à 72 h : seconde main ; seuil de 40 : choix de conception |
+| PP-4 | Séance pliométrique = séance avec plus de 40 contacts bas du corps (l'échauffement d'une séance de course intense en compte 40 au plus). Au plus 2 par semaine (débutant, intermédiaire), 3 (avancé) : `PLIO_TROP_DE_SEANCES`. ≥ 48 h entre deux : `PLIO_RECUPERATION_INSUFFISANTE`. | 1 à 3 séances, 48 à 72 h : seconde main (Potach et Chu 2016 via résumés du chapitre) ; seuil de 40 : choix de conception |
 | PP-5 | Contacts bas du corps par semaine : débutant 200, intermédiaire 320, avancé 480 (`PLIO_SEMAINE_PLAFOND`). Calcul : séances plio max × plafond de séance + échauffements de course (débutant 2 × 20, intermédiaire et avancé 3 × 40). | Heuristique à valider |
 | PP-6 | Progression : contacts de la semaine ≤ `max(⌈1,10 × C⌉, C + 20)`, C = contacts bas du corps de la semaine précédente, sans dépasser PP-5 (`PLIO_PROGRESSION_EXCESSIVE`). Sans historique : ≤ 50 % du plafond PP-5. | Heuristique à valider (même logique que PV-1) |
 | PP-7 | Semaine allégée (PV-3) : plafond = `⌊0,70 × C⌋`. Reprise (PV-4) : aucun contact `moderee` ou plus. Retour de blessure sans consigne (PV-5) : 0 contact bas du corps pendant 2 semaines. | Heuristique à valider |

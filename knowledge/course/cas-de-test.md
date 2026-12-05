@@ -4,14 +4,14 @@ domaine: course
 titre: Cas de test du moteur course (zones, allures, charge, volume, contacts, cas limites)
 niveau_preuve: E
 sources:
-  - titre: "Spécification du moteur course (moteur-course.md, charge-pliometrique.md)"
+  - titre: "Spécification du moteur course (moteur-course.md, charge-pliometrique.md)"  # statut_source: verifie_primaire (03/12/2026) — document interne relu ; cas alignés sur la revue des sources (TC13 : seuil ACWR ≥ 1,5)
     auteurs: "expert-course (aiiron)"
     annee: 2026
     url: ""
     note: "Profils fictifs ; les sources des règles sont dans les deux fiches"
 statut: brouillon
 auteur_agent: expert-course
-derniere_revue: 2026-11-27
+derniere_revue: 2026-12-03
 ---
 
 # Cas de test du moteur course
@@ -128,6 +128,7 @@ Charges hebdomadaires : J−27 à J−21 = 1000 ; J−20 à J−14 = 1100 ; J−
 Chronique = 3300 / 3 = 1100 ; ACWR = 1,63636 → **1,64**, `ACWR_ELEVE`. Aucune correction automatique, plafonds PV inchangés (CH-4).
 Comportement fautif (couplé) : chronique 1275, ACWR 1,41, pas de drapeau.
 Variante : première séance à J−20 → ACWR **`null`**, `HISTORIQUE_INSUFFISANT`.
+Cas limite (seuil ≥ 1,5, Gabbett 2016) : J−6 à J = 1650 → ACWR = 1650 / 1100 = **1,50** exactement → `ACWR_ELEVE`. Comportement fautif (comparaison stricte > 1,5) : pas de drapeau.
 
 ### TC14 — Progression du volume
 
