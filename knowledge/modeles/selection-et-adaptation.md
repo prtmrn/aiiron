@@ -4,44 +4,44 @@ domaine: force
 titre: Choisir le modèle le plus proche d'une semaine type et l'adapter
 niveau_preuve: E
 sources:
-  - titre: "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews (Med Sci Sports Exerc 58(4):851-872)"
+  - titre: "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews (Med Sci Sports Exerc 58(4):851-872)" # statut_source: verifie_primaire (03/12/2026) — force : charges ≥ 80 %, 2 à 3 séries par exercice, ≥ 2 séances par semaine ; repos courts (< 1 min) ou longs : pas de différence de force (2 revues) ; hypertrophie : ≥ 10 séries par semaine
     auteurs: "Currier BS, D'Souza AC, Fiatarone Singh MA et al."
     annee: 2026
     url: "https://doi.org/10.1249/MSS.0000000000003897"
-  - titre: "American College of Sports Medicine position stand. Progression models in resistance training for healthy adults (Med Sci Sports Exerc 41(3):687-708)"
+  - titre: "American College of Sports Medicine position stand. Progression models in resistance training for healthy adults (Med Sci Sports Exerc 41(3):687-708)" # statut_source: verifie_resume (03/12/2026) — 2 à 3 séances par semaine (novice), 3 à 4 (intermédiaire), 4 à 5 (avancé)
     auteurs: "Ratamess NA, Alvar BA, Evetoch TK et al."
     annee: 2009
-    url: "https://pubmed.ncbi.nlm.nih.gov/19204579/"
-  - titre: "Effect of Resistance Training Frequency on Gains in Muscular Strength: A Systematic Review and Meta-Analysis (Sports Med 48(5):1207-1220)"
+    url: "https://doi.org/10.1249/MSS.0b013e3181915670"
+  - titre: "Effect of Resistance Training Frequency on Gains in Muscular Strength: A Systematic Review and Meta-Analysis (Sports Med 48(5):1207-1220)" # statut_source: verifie_resume (03/12/2026) — effet de la fréquence non significatif à volume égal
     auteurs: "Grgic J, Schoenfeld BJ, Davies TB, Lazinica B, Krieger JW, Pedisic Z"
     annee: 2018
-    url: "https://pubmed.ncbi.nlm.nih.gov/29470825/"
-  - titre: "The minimum effective training dose required to increase 1RM strength in resistance-trained men: a systematic review and meta-analysis (Sports Med 50(4):751-765)"
+    url: "https://doi.org/10.1007/s40279-018-0872-x"
+  - titre: "The minimum effective training dose required to increase 1RM strength in resistance-trained men: a systematic review and meta-analysis (Sports Med 50(4):751-765)" # statut_source: verifie_resume (03/12/2026) — une série de 6 à 12 reps à 70-85 %, 2 à 3 fois par semaine, fait progresser squat et couché ; ne parle pas de maintien (attribution corrigée dans le corps)
     auteurs: "Androulakis-Korakakis P, Fisher JP, Steele J"
     annee: 2020
     url: "https://doi.org/10.1007/s40279-019-01236-0"
-  - titre: "The Minimum Effective Training Dose Required for 1RM Strength in Powerlifters (Front Sports Act Living 3:713655)"
+  - titre: "The Minimum Effective Training Dose Required for 1RM Strength in Powerlifters (Front Sports Act Living 3:713655)" # statut_source: verifie_resume (03/12/2026) — 3 à 6 séries de 1 à 5 reps par semaine et par mouvement, > 80 %, RPE 7,5 à 9,5
     auteurs: "Androulakis-Korakakis P, Michalopoulos N, Fisher JP et al."
     annee: 2021
     url: "https://doi.org/10.3389/fspor.2021.713655"
-  - titre: "No Time to Lift? Designing Time-Efficient Training Programs for Strength and Hypertrophy: A Narrative Review (Sports Med 51(10):2079-2095)"
+  - titre: "No Time to Lift? Designing Time-Efficient Training Programs for Strength and Hypertrophy: A Narrative Review (Sports Med 51(10):2079-2095)" # statut_source: verifie_primaire (03/12/2026) — repos < 1 min : gains de force robustes mais plus faibles ; ≥ 2 min conseillées aux entraînés (attribution nuancée dans A6)
     auteurs: "Iversen VM, Norum M, Schoenfeld BJ, Fimland MS"
     annee: 2021
     url: "https://doi.org/10.1007/s40279-021-01490-1"
-  - titre: "Longer Interset Rest Periods Enhance Muscle Strength and Hypertrophy in Resistance-Trained Men (JSCR 30(7):1805-1812)"
+  - titre: "Longer Interset Rest Periods Enhance Muscle Strength and Hypertrophy in Resistance-Trained Men (JSCR 30(7):1805-1812)" # statut_source: verifie_resume (03/12/2026) — 3 min > 1 min pour le 1RM squat et couché
     auteurs: "Schoenfeld BJ, Pope ZK, Benik FM et al."
     annee: 2016
-    url: "https://pubmed.ncbi.nlm.nih.gov/26605807/"
+    url: "https://doi.org/10.1519/JSC.0000000000001272"
 statut: brouillon
 auteur_agent: expert-force
-derniere_revue: 2026-11-27
+derniere_revue: 2026-12-03
 ---
 
 # Sélection et adaptation des modèles
 
 ## Principe
 
-L'utilisateur donne sa semaine type (créneaux, durée, lieu, matériel) et ses contraintes (objectif, niveau, restrictions). Le moteur ne fabrique pas un programme : il prend le modèle écrit par un expert qui demande le moins de changements, puis applique des règles fixes pour l'ajuster. Chaque modèle candidat est **adapté d'abord, noté ensuite** : la note compte ce que l'adaptation a dû retirer ou remplacer. Le moins abîmé gagne. Les règles d'adaptation suivent deux priorités publiques : les mouvements de force passent en premier dans la séance et gardent quelques séries lourdes (ACSM 2026 : charges ≥ 80 %, 2 à 3 séries par exercice, au moins 2 séances par semaine ; Androulakis-Korakakis 2020 et 2021 : une petite dose de séries lourdes par mouvement maintient et fait progresser le 1RM), et l'assistance se coupe avant eux (Iversen 2021). Les poids de la note sont des choix produit, sans source.
+L'utilisateur donne sa semaine type (créneaux, durée, lieu, matériel) et ses contraintes (objectif, niveau, restrictions). Le moteur ne fabrique pas un programme : il prend le modèle écrit par un expert qui demande le moins de changements, puis applique des règles fixes pour l'ajuster. Chaque modèle candidat est **adapté d'abord, noté ensuite** : la note compte ce que l'adaptation a dû retirer ou remplacer. Le moins abîmé gagne. Les règles d'adaptation suivent deux priorités publiques : les mouvements de force passent en premier dans la séance et gardent quelques séries lourdes (ACSM 2026 : charges ≥ 80 %, 2 à 3 séries par exercice, au moins 2 séances par semaine ; Androulakis-Korakakis 2020 et 2021 : une petite dose de séries lourdes par mouvement suffit à faire progresser le 1RM), et l'assistance se coupe avant eux (Iversen 2021). Les poids de la note sont des choix produit, sans source.
 
 Format des modèles et convention de durée : `knowledge/modeles/README.md`. Bornes de volume par muscle : `knowledge/hypertrophie/volume-cibles.md` (expert-hypertrophie).
 
@@ -106,7 +106,7 @@ Slot touché → première alternative de la liste qui : a son matériel, n'est 
 | 6 | Retirer le dernier slot principal de la séance (séries, paliers, ECH-F5) s'il n'est pas le seul de la séance et que son mouvement est principal dans une autre séance | 10 |
 | 7 | Toujours trop long : `CRENEAU_INSUFFISANT`, séance gardée en l'état ; aiiron propose un créneau plus long ou un modèle à plus de séances | 30 |
 
-Sources : version courte d'abord et paliers jamais réduits (skill `seance-complete`, décision du 24/11/2026) ; repos des principaux gardés (Schoenfeld 2016 : 3 min font mieux qu'1 min pour la force) ; repos de l'assistance réductibles (ACSM 2026 : pas de différence de force entre repos courts et longs dans l'ensemble des revues ; Iversen 2021) ; assistance coupée avant les mouvements principaux et plancher de 2 séries lourdes (ACSM 2026 ; Androulakis-Korakakis 2021 : de 3 à 6 séries lourdes par mouvement et par semaine suffisent à progresser chez des powerlifters). Ordre exact, seuil de 2 séries et points : heuristiques de coach à valider.
+Sources : version courte d'abord et paliers jamais réduits (skill `seance-complete`, décision du 24/11/2026) ; repos des principaux gardés (Schoenfeld 2016 : 3 min font mieux qu'1 min pour la force) ; repos de l'assistance réductibles (ACSM 2026 : pas de différence de force entre repos courts et longs dans les deux revues retenues ; Iversen 2021 : des repos courts donnent encore des gains de force, un peu plus faibles, et la revue conseille au moins 2 min aux pratiquants entraînés, d'où la réduction réservée à l'assistance) ; assistance coupée avant les mouvements principaux et plancher de 2 séries lourdes (ACSM 2026 ; Androulakis-Korakakis 2021 : de 3 à 6 séries lourdes par mouvement et par semaine suffisent à progresser chez des powerlifters). Ordre exact, seuil de 2 séries et points : heuristiques de coach à valider.
 
 **A7 — Niveau.** `plafond_rpe` et `planifie_apres_semaines_de_charge` du niveau de l'utilisateur, même en repli (les modèles force ont les trois niveaux). Débutant : aucune hausse de charge en séance (`force-ajustement-rpe` R7). Pas d'e1RM : séance d'étalonnage, échelle de paliers « Lourd » (`force-paliers-montee-en-charge` R2.4).
 

@@ -4,41 +4,41 @@ domaine: force
 titre: Table RPE — reps × RPE → % e1RM
 niveau_preuve: C
 sources:
-  - titre: "Novel Resistance Training-Specific Rating of Perceived Exertion Scale Measuring Repetitions in Reserve"
+  - titre: "Novel Resistance Training-Specific Rating of Perceived Exertion Scale Measuring Repetitions in Reserve (JSCR 30(1):267-275)" # statut_source: verifie_resume (03/12/2026) — RPE 10 = 0 RIR, 9 = 1 RIR dans la notice ; demi-points en seconde_main via topendsports.com (« Resistance Training RPE »)
     auteurs: "Zourdos MC, Klemp A, Dolan C et al."
     annee: 2016
     url: "https://openrepository.aut.ac.nz/items/efef3b25-6701-4fb5-bb82-55fcd2a26027/full"
-  - titre: "Application of the Repetitions in Reserve-Based Rating of Perceived Exertion Scale for Resistance Training"
+  - titre: "Application of the Repetitions in Reserve-Based Rating of Perceived Exertion Scale for Resistance Training (Strength Cond J 38(4):42-49)" # statut_source: verifie_resume (03/12/2026)
     auteurs: "Helms ER, Cronin J, Storey A, Zourdos MC"
     annee: 2016
     url: "https://openrepository.aut.ac.nz/items/92cefeac-7c32-44f1-bfbc-f48f4a5dd8cf/full"
-  - titre: "Strength Testing — Predicting a One-Rep Max from Reps-to-Fatigue (JOPERD 64(1):88-90)"
+  - titre: "Strength Testing — Predicting a One-Rep Max from Reps-to-Fatigue (JOPERD 64(1):88-90)" # statut_source: seconde_main (03/12/2026) — page Princeton inaccessible (403) ; formule 1RM = w / (1,0278 − 0,0278 r) = w × 36 / (37 − r) et limite ≤ 10 reps relues dans Reynolds 2006 (tableau 5) et Mayhew 2008 (JSCR 22(5):1570-1577)
     auteurs: "Brzycki M"
     annee: 1993
     url: "https://brzycki.scholar.princeton.edu/publications/strength-testing-%E2%80%93-predicting-one-rep-max-reps-fatigue"
-  - titre: "Poundage Chart. Boyd Epley Workout. Lincoln, NE: Body Enterprises"
+  - titre: "Poundage Chart. In: Boyd Epley Workout. Lincoln, NE: Body Enterprises, p. 86" # statut_source: seconde_main (03/12/2026) — ouvrage introuvable en ligne ; référence et formule 1RM = w + 0,033 × r × w (≈ w × (1 + r/30)) relues dans Reynolds 2006 (réf. 11, tableau 5)
     auteurs: "Epley B"
     annee: 1985
     url: ""
-  - titre: "Prediction of One Repetition Maximum Strength from Multiple Repetition Maximum Testing and Anthropometry (JSCR 20(3):584-592)"
+  - titre: "Prediction of One Repetition Maximum Strength from Multiple Repetition Maximum Testing and Anthropometry (JSCR 20(3):584-592)" # statut_source: verifie_primaire (03/12/2026) — texte intégral : pas plus de 10 reps dans les équations linéaires
     auteurs: "Reynolds JM, Gordon TJ, Robergs RA"
     annee: 2006
     url: "https://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf"
-  - titre: "Accuracy in Predicting Repetitions to Task Failure in Resistance Exercise: A Scoping Review and Exploratory Meta-analysis (Sports Med 52(2):377-390)"
+  - titre: "Accuracy in Predicting Repetitions to Task Failure in Resistance Exercise: A Scoping Review and Exploratory Meta-analysis (Sports Med 52(2):377-390)" # statut_source: verifie_resume (03/12/2026) — sous-estimation de 0,95 rep (IC 0,17 à 1,73), pas d'effet du niveau d'entraînement
     auteurs: "Halperin I, Malleron T, Har-Nir I et al."
     annee: 2022
-    url: "https://pubmed.ncbi.nlm.nih.gov/34542869/"
-  - titre: "Self-rated Accuracy of Rating of Perceived Exertion-based Load Prescription in Powerlifters (JSCR 31(10):2938-2943)"
+    url: "https://doi.org/10.1007/s40279-021-01559-x"
+  - titre: "Self-rated Accuracy of Rating of Perceived Exertion-based Load Prescription in Powerlifters (JSCR 31(10):2938-2943)" # statut_source: verifie_resume (03/12/2026) — erreur absolue moyenne 0,33 ± 0,28 point de RPE
     auteurs: "Helms ER, Brown SR, Cross MR, Storey A, Cronin J, Zourdos MC"
     annee: 2017
     url: "https://openrepository.aut.ac.nz/items/9d066ef2-8ebc-490b-af31-31b0fa9aca61/full"
-  - titre: "The Reactive Training Manual (principe de la table RPE en powerlifting ; valeurs non reprises)"
+  - titre: "The Reactive Training Manual, chapitre 2 « Rate of Perceived Exertion » (principe de la table RPE en powerlifting ; valeurs non reprises)" # statut_source: verifie_primaire (03/12/2026) — chapitre 2 reproduit par EliteFTS (article de 12/2009) ; année du livre 2008 non confirmée par cette page ; l'auteur déconseille d'utiliser sa table pour estimer un maximum
     auteurs: "Tuchscherer M"
     annee: 2008
-    url: ""
+    url: "https://elitefts.com/blogs/training/rate-of-perceived-exertion-rpe"
 statut: brouillon
 auteur_agent: expert-force
-derniere_revue: 2026-11-25
+derniere_revue: 2026-12-03
 ---
 
 # Table RPE
@@ -57,7 +57,7 @@ n   = reps + RIR + 0,5 = reps + 10 − RPE + 0,5
 ```
 - Correspondance RPE ↔ RIR : Zourdos 2016, Helms 2016.
 - Demi-rep de marge (+0,5) : validé par Pierrot le 25/11/2026. Elle va dans le sens de l'erreur moyenne de notation : les pratiquants sous-estiment leurs reps en réserve d'environ 1 rep (Halperin 2022). Effet : chaque cellule vaut celle d'un demi-point de RPE plus bas sans la marge.
-- Les demi-points de RPE sont traités linéairement (RPE 8,5 = 1,5 RIR) : choix de conception validé par Pierrot le 25/11/2026. Source : l'échelle publiée de Zourdos 2016 contient des demi-points décrits comme des intervalles (8,5 = 1 à 2 reps en réserve, 7,5 = 2 à 3 ; 9,5 = plus de rep possible mais charge encore augmentable) ; prendre le milieu de l'intervalle est notre lecture. Contenu du tableau vérifié le 25/11/2026 sur une reproduction secondaire qui cite Zourdos 2016 (topendsports.com, « Resistance Training RPE »), le texte intégral n'ayant pas pu être ouvert. Même lecture attribuée à Helms 2016, non vérifiée en texte intégral.
+- Les demi-points de RPE sont traités linéairement (RPE 8,5 = 1,5 RIR) : choix de conception validé par Pierrot le 25/11/2026. Source : l'échelle publiée de Zourdos 2016 contient des demi-points décrits comme des intervalles (8,5 = 1 à 2 reps en réserve, 7,5 = 2 à 3 ; 9,5 = plus de rep possible mais charge encore augmentable) ; prendre le milieu de l'intervalle est notre lecture. Statut pour les demi-points : `seconde_main` (topendsports.com, « Resistance Training RPE », reproduit le tableau de Zourdos 2016) ; la notice relue le 03/12/2026 ne décrit que les points entiers, le texte intégral reste payant. Même lecture attribuée à Helms 2016 : seule la notice a été relue, elle ne parle pas des demi-points.
 
 ### R2 — Fonction % (normative, pas d'interpolation tabulée)
 
@@ -125,8 +125,9 @@ Propriété utile pour les tests : la table ne dépend que de n, donc chaque dia
 
 - Les formules de prédiction varient selon le mouvement : elles sous-estiment souvent le 1RM au soulevé de terre (LeSuer 1997, voir `e1rm.md`). Comme la même table sert à estimer l'e1RM et à prescrire, l'erreur s'annule en grande partie (aller-retour cohérent) ; elle compte surtout pour l'affichage de l'e1RM et pour une tentative de 1RM.
 - Effet réel de la marge +0,5 : l'aller-retour reste exact (une charge loguée au RPE prescrit laisse la référence inchangée). La marge joue donc surtout sur les charges calculées depuis un 1RM testé ou déclaré (de 1,5 à 3 % plus légères qu'avec n sans marge, selon n) et sur l'e1RM affiché depuis une série (de 1,5 à 3 % plus haut). La marge rapproche nos valeurs de la table RTS diffusée dans la communauté, sans comparaison cellule par cellule ni reprise de ses valeurs.
-- Les débutants notent le RPE moins bien près du maximum (Zourdos 2016) ; une méta-analyse ne trouve pas d'effet du niveau d'entraînement (Halperin 2022). Choix prudent retenu : garde-fous spécifiques débutant dans `ajustement-rpe.md`.
+- Les débutants notent le RPE moins bien près du maximum (Zourdos 2016 : au 1RM, les novices donnent un RPE plus éloigné de 10 que les pratiquants expérimentés) ; une méta-analyse ne trouve pas d'effet du niveau d'entraînement (Halperin 2022). Choix prudent retenu : garde-fous spécifiques débutant dans `ajustement-rpe.md`.
 - RPE < 6 : la notation est peu fiable loin de l'échec (Zourdos 2021) ; ces séries ne sont pas pilotées par la table.
+- Tuchscherer présente sa propre table comme un guide approximatif et déconseille de s'en servir pour calculer un maximum. Nous le faisons quand même (e1RM), avec trois garde-fous : séries ≤ 10 reps et RPE ≥ 7 seulement, lissage α = 0,5 et garde-fou ±10 % (`e1rm.md`, R2, R5, R6). L'e1RM est toujours affiché comme une estimation.
 
 ## Exemple (réutilisable comme test)
 

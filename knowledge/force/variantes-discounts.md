@@ -4,17 +4,17 @@ domaine: force
 titre: Variantes — coefficients d'initialisation et remises de contexte
 niveau_preuve: E
 sources:
-  - titre: "Concentric-only versus touch-and-go bench press one-repetition maximum in men and women (Sports Health 13:373-379)"
+  - titre: "Concentric-only versus touch-and-go bench press one-repetition maximum in men and women (Sports Health 13(4):373-379)" # statut_source: verifie_resume (03/12/2026) — 1RM touché-poitrine plus élevé de 7,6 à 7,8 % (méthode directe)
     auteurs: "García-Ramos A, Janicijevic D, Jukic I"
     annee: 2021
-    url: "https://rke.abertay.ac.uk/en/publications/concentric-only-versus-touch-and-go-bench-press-one-repetition-ma/"
-  - titre: "Proximity to Failure and Total Repetitions Performed in a Set Influences Accuracy of Intraset RIR-based RPE"
+    url: "https://doi.org/10.1177/1941738120977861"
+  - titre: "Proximity to Failure and Total Repetitions Performed in a Set Influences Accuracy of Intraset Repetitions in Reserve-Based Rating of Perceived Exertion (JSCR 35(Suppl 1):S158-S165)" # statut_source: verifie_resume (03/12/2026) — aucune règle de cette fiche ne s'y rattache directement (contexte : justesse de la notation, voir e1rm.md)
     auteurs: "Zourdos MC, Goldsmith JA, Helms ER et al."
     annee: 2021
-    url: "https://pubmed.ncbi.nlm.nih.gov/30747900/"
+    url: "https://doi.org/10.1519/JSC.0000000000002995"
 statut: brouillon
 auteur_agent: expert-force
-derniere_revue: 2026-11-25
+derniere_revue: 2026-12-03
 ---
 
 # Variantes et discounts

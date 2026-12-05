@@ -4,28 +4,28 @@ domaine: force
 titre: Deload — déclencheurs, contenu, plafonds, validation
 niveau_preuve: E
 sources:
-  - titre: "Integrating Deloading into Strength and Physique Sports Training Programmes: An International Delphi Consensus Approach (Sports Med Open 9:87)"
-    auteurs: "Bell L, Nolan D, Immonen V et al."
+  - titre: "Integrating Deloading into Strength and Physique Sports Training Programmes: An International Delphi Consensus Approach (Sports Med Open 9:87)" # statut_source: corrige (03/12/2026) — auteurs faux (« Bell L, Nolan D, Immonen V » est l'équipe d'une autre étude sur le deload) ; texte intégral relu : définition de consensus, baisse du volume (séries, reps, jours) à 100 % d'accord, aucune valeur de RPE ni de % du 1RM consensuelle
+    auteurs: "Bell L, Strafford BW, Coleman M, Androulakis Korakakis P, Nolan D"
     annee: 2023
     url: "https://doi.org/10.1186/s40798-023-00633-0"
-  - titre: "Deloading Practices in Strength and Physique Sports: A Cross-sectional Survey (Sports Med Open 10:26)"
+  - titre: "Deloading Practices in Strength and Physique Sports: A Cross-sectional Survey (Sports Med Open 10:26)" # statut_source: verifie_primaire (03/12/2026) — tableau 3 : toutes les 5,6 ± 2,3 semaines, 6,4 ± 1,7 jours ; fréquence inchangée pour 63 %, exercices surtout inchangés, séries hebdomadaires réduites (78,9 %), reps par série réduites (52,8 %) ou inchangées (30,9 %)
     auteurs: "Rogerson D, Nolan D, Androulakis Korakakis P et al."
     annee: 2024
-    url: "https://link.springer.com/article/10.1186/s40798-024-00691-y"
-  - titre: "Gaining more from doing less? The effects of a one-week deload period during supervised resistance training on muscular adaptations (PeerJ 12:e16777)"
+    url: "https://doi.org/10.1186/s40798-024-00691-y"
+  - titre: "Gaining more from doing less? The effects of a one-week deload period during supervised resistance training on muscular adaptations (PeerJ 12:e16777)" # statut_source: verifie_resume (03/12/2026) — une semaine sans entraînement à mi-parcours de 9 semaines : gains de force du bas du corps plus faibles, hypertrophie identique
     auteurs: "Coleman M, Burke R, Augustin F et al."
     annee: 2024
-    url: "https://peerj.com/articles/16777"
+    url: "https://doi.org/10.7717/peerj.16777"
 statut: brouillon
 auteur_agent: expert-force
-derniere_revue: 2026-11-25
+derniere_revue: 2026-12-03
 ---
 
 # Deload
 
 ## Principe
 
-Un deload est une période de stress d'entraînement réduit, destinée à dissiper la fatigue physique et mentale et à préparer la suite (définition de consensus, Bell 2023). Chez les athlètes de force interrogés, il revient environ toutes les 5 à 6 semaines (5,6 ± 2,3), dure environ une semaine (6,4 ± 1,7 jours), garde la même fréquence de séances et les mêmes exercices, et baisse le volume, la charge et l'effort (Rogerson 2024). Un arrêt complet d'une semaine a fait un peu moins progresser la force qu'un entraînement continu (Coleman 2024) : aiiron fait donc des deloads actifs, jamais un arrêt. Un deload qui contient des singles lourds n'en est pas un : le moteur le refuse ou le corrige.
+Un deload est une période de stress d'entraînement réduit, destinée à dissiper la fatigue physique et mentale et à préparer la suite (définition de consensus, Bell 2023). Chez les athlètes de force interrogés, il revient environ toutes les 5 à 6 semaines (5,6 ± 2,3), dure environ une semaine (6,4 ± 1,7 jours), garde le plus souvent la même fréquence de séances et les mêmes exercices, et baisse le volume, la charge et l'effort (Rogerson 2024). Un arrêt complet d'une semaine a fait un peu moins progresser la force du bas du corps qu'un entraînement continu (Coleman 2024) : aiiron fait donc des deloads actifs, jamais un arrêt. Un deload qui contient des singles lourds n'en est pas un : le moteur le refuse ou le corrige.
 
 ## Règles pour aiiron
 

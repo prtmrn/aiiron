@@ -4,41 +4,41 @@ domaine: force
 titre: e1RM — estimation par série et mise à jour de la référence
 niveau_preuve: C
 sources:
-  - titre: "Accuracy in Predicting Repetitions to Task Failure in Resistance Exercise: A Scoping Review and Exploratory Meta-analysis (Sports Med 52(2):377-390)"
+  - titre: "Accuracy in Predicting Repetitions to Task Failure in Resistance Exercise: A Scoping Review and Exploratory Meta-analysis (Sports Med 52(2):377-390)" # statut_source: verifie_resume (03/12/2026) — sous-estimation ≈ 1 rep, plus juste près de l'échec, avec peu de reps et des charges lourdes
     auteurs: "Halperin I, Malleron T, Har-Nir I et al."
     annee: 2022
-    url: "https://pubmed.ncbi.nlm.nih.gov/34542869/"
-  - titre: "Proximity to Failure and Total Repetitions Performed in a Set Influences Accuracy of Intraset Repetitions in Reserve-Based Rating of Perceived Exertion (JSCR 35(Suppl 1):S158-S165)"
+    url: "https://doi.org/10.1007/s40279-021-01559-x"
+  - titre: "Proximity to Failure and Total Repetitions Performed in a Set Influences Accuracy of Intraset Repetitions in Reserve-Based Rating of Perceived Exertion (JSCR 35(Suppl 1):S158-S165)" # statut_source: verifie_resume (03/12/2026) — erreurs 2,05 / 3,65 / 5,15 reps à RPE 9 / 7 / 5, squat à 70 % jusqu'à l'échec
     auteurs: "Zourdos MC, Goldsmith JA, Helms ER et al."
     annee: 2021
-    url: "https://pubmed.ncbi.nlm.nih.gov/30747900/"
-  - titre: "Prediction of One Repetition Maximum Strength from Multiple Repetition Maximum Testing and Anthropometry"
+    url: "https://doi.org/10.1519/JSC.0000000000002995"
+  - titre: "Prediction of One Repetition Maximum Strength from Multiple Repetition Maximum Testing and Anthropometry (JSCR 20(3):584-592)" # statut_source: verifie_primaire (03/12/2026) — texte intégral : pas plus de 10 reps dans les équations linéaires
     auteurs: "Reynolds JM, Gordon TJ, Robergs RA"
     annee: 2006
     url: "https://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf"
-  - titre: "The Accuracy of Prediction Equations for Estimating 1-RM Performance in the Bench Press, Squat, and Deadlift (JSCR 11(4):211-213)"
+  - titre: "The Accuracy of Prediction Equations for Estimating 1-RM Performance in the Bench Press, Squat, and Deadlift (JSCR 11(4):211-213)" # statut_source: corrige (03/12/2026) — l'ancienne URL (unm.edu, 478PredictionAccuracy.pdf) menait à Mayhew et al. 2008 (couché chez des femmes), pas à LeSuer 1997 ; texte payant, contenu en seconde_main via Eston et Evans 2009 (J Sports Sci Med 8:567-573) : sous-estimation du 1RM au soulevé de terre de 9 à 14 % chez 67 étudiants non entraînés
     auteurs: "LeSuer DA, McCormick JH, Mayhew JL et al."
     annee: 1997
-    url: "https://www.unm.edu/~rrobergs/478PredictionAccuracy.pdf"
-  - titre: "Novel Resistance Training-Specific Rating of Perceived Exertion Scale Measuring Repetitions in Reserve"
+    url: "https://doi.org/10.1519/00124278-199711000-00001"
+  - titre: "Novel Resistance Training-Specific Rating of Perceived Exertion Scale Measuring Repetitions in Reserve (JSCR 30(1):267-275)" # statut_source: verifie_resume (03/12/2026) — RPE 10 = 0 RIR ; au 1RM, RPE des novices plus éloigné de 10
     auteurs: "Zourdos MC, Klemp A, Dolan C et al."
     annee: 2016
     url: "https://openrepository.aut.ac.nz/items/efef3b25-6701-4fb5-bb82-55fcd2a26027/full"
-  - titre: "Self-rated Accuracy of Rating of Perceived Exertion-based Load Prescription in Powerlifters (JSCR 31(10):2938-2943)"
+  - titre: "Self-rated Accuracy of Rating of Perceived Exertion-based Load Prescription in Powerlifters (JSCR 31(10):2938-2943)" # statut_source: verifie_resume (03/12/2026) — au couché, meilleure justesse à 3 reps @ 9 qu'à 2 reps @ 8
     auteurs: "Helms ER, Brown SR, Cross MR, Storey A, Cronin J, Zourdos MC"
     annee: 2017
     url: "https://openrepository.aut.ac.nz/items/9d066ef2-8ebc-490b-af31-31b0fa9aca61/full"
-  - titre: "Effect of training cessation on muscular performance: A meta-analysis (Scand J Med Sci Sports 23(3):e140-e149)"
-    auteurs: "Bosquet L, Berryman N, Dupuy O, Mekary S, Arvisais D et al. (dernier auteur : Mujika I)"
+  - titre: "Effect of training cessation on muscular performance: A meta-analysis (Scand J Med Sci Sports 23(3):e140-e149)" # statut_source: verifie_resume (03/12/2026) — relation dose-réponse avec la durée de l'arrêt ; la notice ne donne pas de durée en semaines
+    auteurs: "Bosquet L, Berryman N, Dupuy O, Mekary S, Arvisais D, Bherer L, Mujika I"
     annee: 2013
     url: "https://doi.org/10.1111/sms.12047"
-  - titre: "The Development, Retention and Decay Rates of Strength and Power in Elite Rugby Union, Rugby League and American Football (Sports Med 43(5):367-384)"
-    auteurs: "McMaster D, Gill N, Cronin JB, McGuigan MR"
+  - titre: "The Development, Retention and Decay Rates of Strength and Power in Elite Rugby Union, Rugby League and American Football (Sports Med 43(5):367-384)" # statut_source: verifie_resume (03/12/2026) — force maintenue jusqu'à environ 3 semaines d'arrêt ; initiales corrigées (McMaster DT, Cronin J, McGuigan M)
+    auteurs: "McMaster DT, Gill N, Cronin J, McGuigan M"
     annee: 2013
-    url: "https://ro.ecu.edu.au/ecuworks2013/788"
+    url: "https://doi.org/10.1007/s40279-013-0031-3"
 statut: brouillon
 auteur_agent: expert-force
-derniere_revue: 2026-11-25
+derniere_revue: 2026-12-03
 ---
 
 # e1RM
@@ -131,7 +131,7 @@ Une série met à jour uniquement la référence de son propre exercice. Une pau
 
 ## Limites et contre-indications
 
-- Les équations sous-estiment souvent le 1RM au soulevé de terre (LeSuer 1997). L'e1RM affiché est une estimation, à présenter comme telle (« environ »).
+- Les équations sous-estiment souvent le 1RM au soulevé de terre (LeSuer 1997 : de 9 à 14 % chez des étudiants non entraînés, cité par Eston et Evans 2009). L'e1RM affiché est une estimation, à présenter comme telle (« environ »).
 - Débutants : notation moins fiable près du maximum (Zourdos 2016). Voir les garde-fous débutant dans `ajustement-rpe.md`.
 - Douleur sur une série : la série n'est pas utilisée, l'exercice est arrêté (`DOULEUR`), orientation `expert-sante-physique`.
 

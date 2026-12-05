@@ -4,13 +4,13 @@ domaine: force
 titre: Cas de test du moteur force (erreurs des Excel de Pierrot + cas limites)
 niveau_preuve: E
 sources:
-  - titre: "Audit des Excel de Pierrot (aiiron-sources-muscu.md, projet Claude aiiron) ; résumé dans docs/contexte.md"
+  - titre: "Audit des Excel de Pierrot (aiiron-sources-muscu.md, projet Claude aiiron) ; résumé dans docs/contexte.md" # statut_source: seconde_main (03/12/2026) — document interne hors du repo ; les 5 erreurs relues dans docs/contexte.md (« Audit des Excel de Pierrot »), cohérentes avec T1 à T5
     auteurs: "Pierrot, Claude"
     annee: 2026
     url: ""
 statut: brouillon
 auteur_agent: expert-force
-derniere_revue: 2026-11-25
+derniere_revue: 2026-12-03
 ---
 
 # Cas de test du moteur force

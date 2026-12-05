@@ -4,13 +4,13 @@ domaine: force
 titre: Calcul de charge et arrondi au matériel disponible
 niveau_preuve: E
 sources:
-  - titre: "Application of the Repetitions in Reserve-Based Rating of Perceived Exertion Scale for Resistance Training (autorégulation série à série)"
+  - titre: "Application of the Repetitions in Reserve-Based Rating of Perceived Exertion Scale for Resistance Training (Strength Cond J 38(4):42-49 ; autorégulation série à série)" # statut_source: verifie_resume (03/12/2026) — la notice décrit l'ajustement de charge série à série ; les seuils d'arrondi restent des choix de conception
     auteurs: "Helms ER, Cronin J, Storey A, Zourdos MC"
     annee: 2016
     url: "https://openrepository.aut.ac.nz/items/92cefeac-7c32-44f1-bfbc-f48f4a5dd8cf/full"
 statut: brouillon
 auteur_agent: expert-force
-derniere_revue: 2026-11-25
+derniere_revue: 2026-12-03
 ---
 
 # Arrondi des charges

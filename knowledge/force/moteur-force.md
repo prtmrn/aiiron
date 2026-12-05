@@ -4,17 +4,17 @@ domaine: force
 titre: Moteur force — index, conventions et ordre des opérations
 niveau_preuve: E
 sources:
-  - titre: "Application of the Repetitions in Reserve-Based Rating of Perceived Exertion Scale for Resistance Training"
+  - titre: "Application of the Repetitions in Reserve-Based Rating of Perceived Exertion Scale for Resistance Training (Strength Cond J 38(4):42-49)" # statut_source: verifie_resume (03/12/2026) — notice AUT : ajustement de charge série à série
     auteurs: "Helms ER, Cronin J, Storey A, Zourdos MC"
     annee: 2016
     url: "https://openrepository.aut.ac.nz/items/92cefeac-7c32-44f1-bfbc-f48f4a5dd8cf/full"
-  - titre: "RPE vs. Percentage 1RM Loading in Periodized Programs Matched for Sets and Repetitions"
+  - titre: "RPE vs. Percentage 1RM Loading in Periodized Programs Matched for Sets and Repetitions (Front Physiol 9:247)" # statut_source: verifie_resume (03/12/2026) — deux méthodes efficaces, petit avantage de force pour le RPE
     auteurs: "Helms ER, Byrnes RK, Cooke DM et al."
     annee: 2018
-    url: "https://pubmed.ncbi.nlm.nih.gov/29628895/"
+    url: "https://doi.org/10.3389/fphys.2018.00247"
 statut: brouillon
 auteur_agent: expert-force
-derniere_revue: 2026-11-25
+derniere_revue: 2026-12-03
 ---
 
 # Moteur force — index

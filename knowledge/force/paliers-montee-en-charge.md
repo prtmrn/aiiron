@@ -4,49 +4,65 @@ domaine: force
 titre: Paliers de montée en charge avant les séries lourdes
 niveau_preuve: E
 sources:
-  - titre: "Combination of General and Specific Warm-Ups Improves Leg-Press One Repetition Maximum Compared With Specific Warm-Up in Trained Individuals (JSCR 25(8):2242-2245)"
+  - titre: "Combination of General and Specific Warm-Ups Improves Leg-Press One Repetition Maximum Compared With Specific Warm-Up in Trained Individuals (JSCR 25(8):2242-2245)" # statut_source: verifie_resume (03/12/2026) — 1RM presse ≈ 8,4 % plus haut avec échauffement général + spécifique
     auteurs: "Abad CC, Prado ML, Ugrinowitsch C, Tricoli V, Barroso R"
     annee: 2011
-    url: "https://pubmed.ncbi.nlm.nih.gov/21544000/"
-  - titre: "Rest Interval between Sets in Strength Training (Sports Med 39(9):765-777)"
+    url: "https://doi.org/10.1519/JSC.0b013e3181e8611b"
+  - titre: "Rest Interval between Sets in Strength Training (Sports Med 39(9):765-777)" # statut_source: verifie_resume (03/12/2026) — 3 à 5 min entre séries lourdes
     auteurs: "de Salles BF, Simão R, Miranda F, Novaes JS, Lemos A, Willardson JM"
     annee: 2009
-    url: "https://pubmed.ncbi.nlm.nih.gov/19691365/"
-  - titre: "The Role of Specific Warm-up during Bench Press and Squat Exercises: A Novel Approach (IJERPH 17(18):6882)"
+    url: "https://doi.org/10.2165/11315230-000000000-00000"
+  - titre: "The Role of Specific Warm-up during Bench Press and Squat Exercises: A Novel Approach (IJERPH 17(18):6882)" # statut_source: verifie_resume (03/12/2026) — 40 % puis 80 % de la charge de travail avant 3 × 6 à 80 % ; WU80 meilleur au squat, WU au couché ; échauffement léger seul insuffisant
     auteurs: "Ribeiro B, Pereira A, Neves PP, Sousa AC, Ferraz R, Marques MC, Marinho DA, Neiva HP"
     annee: 2020
-    url: "https://pubmed.ncbi.nlm.nih.gov/32971729/"
-  - titre: "The effect of warm-up in resistance training and strength performance: a systematic review (Motricidade 17(1):87-94)"
+    url: "https://doi.org/10.3390/ijerph17186882"
+  - titre: "The effect of warm-up in resistance training and strength performance: a systematic review (Motricidade 17(1):87-94)" # statut_source: verifie_resume (03/12/2026) — pas de consensus ; échauffement spécifique utile surtout avec des charges proches du maximum
     auteurs: "Ribeiro B, Pereira A, Neves PP, Marinho D, Marques M, Neiva HP"
     annee: 2021
-    url: "https://revistas.rcaap.pt/motricidade/article/view/21143"
-  - titre: "A meta-analysis to determine the dose response for strength development (Med Sci Sports Exerc 35(3):456-464)"
+    url: "https://doi.org/10.6063/motricidade.21143"
+  - titre: "A meta-analysis to determine the dose response for strength development (Med Sci Sports Exerc 35(3):456-464)" # statut_source: verifie_resume (03/12/2026) — 80 % du 1RM optimal chez les entraînés, 60 % chez les non-entraînés
     auteurs: "Rhea MR, Alvar BA, Burkett LN, Ball SD"
     annee: 2003
-    url: "https://pubmed.ncbi.nlm.nih.gov/12618576/"
-  - titre: "Impact of Re-Warm-Up During Resistance Training: Analysis of Mechanical and Physiological Variables (Sports 13(5):142)"
+    url: "https://doi.org/10.1249/01.MSS.0000053727.63505.D4"
+  - titre: "Impact of Re-Warm-Up During Resistance Training: Analysis of Mechanical and Physiological Variables (Sports 13(5):142)" # statut_source: verifie_resume (03/12/2026) — ré-échauffement utile au squat après le couché, peu d'effet au couché après le squat
     auteurs: "Neves PP, Marques DL, Neiva HP, Marinho DA, Ferraz R, Marques MC, Alves AR"
     annee: 2025
     url: "https://doi.org/10.3390/sports13050142"
-  - titre: "Heavier warm-ups are best, new study suggests (Stronger by Science, 14/08/2024)"
+  - titre: "Heavier warm-ups are best, new study suggests (Stronger by Science, 14/08/2024)" # statut_source: verifie_primaire (03/12/2026) — article relu ; résume Viveiros 2024 ; la série d'approche lourde compte le plus
     auteurs: "Wolf M"
     annee: 2024
     url: "https://www.strongerbyscience.com/?p=61279"
-  - titre: "The Truth About Warming Up: What Lifters Get Wrong (RP Strength, 08/06/2026)"
+  - titre: "The Truth About Warming Up: What Lifters Get Wrong (RP Strength, 08/06/2026)" # statut_source: verifie_primaire (03/12/2026) — page relue ; résume Enes 2025 (0, 1 ou 2 séries d'approche, même performance) ; échauffement surtout pour le premier exercice
     auteurs: "Wolf M"
     annee: 2026
     url: "https://rpstrength.com/blogs/podcasts/the-truth-about-warming-up-what-lifters-get-wrong"
-  - titre: "Effect of Five Bench Inclinations on the Electromyographic Activity of the Pectoralis Major, Anterior Deltoid, and Triceps Brachii during the Bench Press Exercise (IJERPH 17(19):7339)"
+  - titre: "Effect of Five Bench Inclinations on the Electromyographic Activity of the Pectoralis Major, Anterior Deltoid, and Triceps Brachii during the Bench Press Exercise (IJERPH 17(19):7339)" # statut_source: verifie_primaire (03/12/2026) — texte intégral : 1RM 63,3 kg à 30° contre 81,4 kg à plat (77,8 %) ; à 30°, deltoïde antérieur et faisceau supérieur du pectoral d'activité « similaire » ; à 45° et 60°, le deltoïde domine
     auteurs: "Rodríguez-Ridao D, Antequera-Vique JA, Martín-Fuentes I, Muyor JM"
     annee: 2020
     url: "https://doi.org/10.3390/ijerph17197339"
-  - titre: "Comparison of lower extremity EMG between the 2-leg squat and modified single-leg squat in female athletes (J Sport Rehabil 19(1):57-70)"
+  - titre: "Comparison of lower extremity EMG between the 2-leg squat and modified single-leg squat in female athletes (J Sport Rehabil 19(1):57-70)" # statut_source: verifie_resume (03/12/2026) — plus de moyen fessier et d'ischios en unilatéral, plus de quadriceps en bilatéral
     auteurs: "McCurdy K, O'Kelley E, Kutz M, Langford G, Ernest J, Torres M"
     annee: 2010
     url: "https://pubmed.ncbi.nlm.nih.gov/20231745/"
+  - titre: "No Time to Lift? Designing Time-Efficient Training Programs for Strength and Hypertrophy: A Narrative Review (Sports Med 51(10):2079-2095)" # statut_source: verifie_primaire (03/12/2026) — texte intégral : échauffement spécifique surtout au-dessus d'environ 80 % du 1RM ; la conclusion le limite au premier exercice de chaque groupe, la section échauffement parle de chaque exercice (incohérence interne de la revue)
+    auteurs: "Iversen VM, Norum M, Schoenfeld BJ, Fimland MS"
+    annee: 2021
+    url: "https://doi.org/10.1007/s40279-021-01490-1"
+  - titre: "Effect of different warm-up procedures on the performance of resistance training exercises (Percept Mot Skills 119(1):133-145)" # statut_source: verifie_resume (03/12/2026) — 4 séries à l'échec à 80 % : aucun effet du type d'échauffement sur les reps totales
+    auteurs: "Ribeiro AS, Romanzini M, Schoenfeld BJ, Souza MF, Avelar A, Cyrino ES"
+    annee: 2014
+    url: "https://doi.org/10.2466/25.29.pms.119c17z7"
+  - titre: "Warming up to improved performance? Effects of different specific warm-up protocols on neuromuscular performance in trained individuals (Sports Med Health Sci 8(6):691-697)" # statut_source: verifie_resume (03/12/2026) — 0, 1 série à 75 % ou 2 séries à 55 puis 75 % de la charge 10RM : différences négligeables ; nombre de reps par série d'approche non relu
+    auteurs: "Enes A, Mohan AE, Piñero A et al."
+    annee: 2025
+    url: "https://doi.org/10.1016/j.smhs.2025.08.002"
+  - titre: "High-load and low-volume warm-up increases performance in a resistance training session (J Bodyw Mov Ther 40:1487-1491)" # statut_source: verifie_resume (03/12/2026) — 80 % × 5 de la charge 10RM donne plus de volume que 40 % × 15 ou 60 % × 10
+    auteurs: "Viveiros L, Gioia K, Nasser I, Acetto V, Farias D, Willardson JM, Miranda H"
+    annee: 2024
+    url: "https://doi.org/10.1016/j.jbmt.2024.08.004"
 statut: brouillon
 auteur_agent: expert-force
-derniere_revue: 2026-11-25
+derniere_revue: 2026-12-03
 ---
 
 # Paliers de montée en charge
@@ -150,9 +166,9 @@ Le repos avant la série de travail suit l'ordre de grandeur de 3 à 5 min entre
 
 Séries d'approche des séances de musculation (référencée par ECH-M4 de `knowledge/echauffement/echauffement-musculation.md`, `ref: "force-paliers-montee-en-charge#musculation"`). Principe du skill `seance-complete` : 1 à 2 séries d'approche légères sur le premier exercice de chaque groupe musculaire, aucune sur les suivants. Valeurs de cette section : heuristiques de coach, validées par Pierrot le 25/11/2026 (ligne « 1 à 6 reps » de M2 comprise).
 
-Sources de cette section (à reporter dans l'en-tête `sources:` de la fiche) :
+Sources de cette section (reportées dans l'en-tête `sources:` de la fiche le 03/12/2026, avec leur statut de vérification) :
 - **Échauffement spécifique limité au premier exercice de chaque groupe musculaire** (M1) : recommandation de la revue narrative Iversen VM, Norum M, Schoenfeld BJ, Fimland MS, « No Time to Lift? Designing Time-Efficient Training Programs for Strength and Hypertrophy: A Narrative Review », Sports Medicine 51(10):2079-2095, 2021, https://doi.org/10.1007/s40279-021-01490-1 (conclusion : échauffement spécifique réservé au premier exercice de chaque groupe ; utile surtout au-dessus de 80 % du 1RM). Niveau E (avis d'experts appuyé sur des études aiguës). Le nombre « 0 sur les suivants » est notre lecture de cette recommandation, pas un résultat d'essai.
-- **1 à 2 séries suffisent sous le seuil** (M1, M2) : Ribeiro AS, Romanzini M, Schoenfeld BJ, Souza MF, Avelar A, Cyrino ES, « Effect of different warm-up procedures on the performance of resistance training exercises », Perceptual and Motor Skills 119(1):133-145, 2014, https://doi.org/10.2466/25.29.pms.119c17z7 (4 séries à l'échec à 80 % du 1RM : aucune différence de reps totales entre sans échauffement, échauffement spécifique, général ou combiné) ; Enes A, Mohan AE, Piñero A, Hermann T, Sapuppo M, Coleman M, Androulakis Korakakis P, Wolf M, Souza-Junior TP, Swinton PA, Schoenfeld BJ, « Warming up to improved performance? Effects of different specific warm-up protocols on neuromuscular performance in trained individuals », Sports Medicine and Health Science, 2025 (vol. 8(6):691-697, 2026), https://doi.org/10.1016/j.smhs.2025.08.002 (0, 1 série à 75 % ou 2 séries à 55 % puis 75 % de la charge 10RM, 3 à 4 reps, avant 4 séries à l'échec : peu ou pas de différence de reps). Niveau C : études aiguës, petits effectifs, performance mesurée, pas l'hypertrophie.
+- **1 à 2 séries suffisent sous le seuil** (M1, M2) : Ribeiro AS, Romanzini M, Schoenfeld BJ, Souza MF, Avelar A, Cyrino ES, « Effect of different warm-up procedures on the performance of resistance training exercises », Perceptual and Motor Skills 119(1):133-145, 2014, https://doi.org/10.2466/25.29.pms.119c17z7 (4 séries à l'échec à 80 % du 1RM : aucune différence de reps totales entre sans échauffement, échauffement spécifique, général ou combiné) ; Enes A, Mohan AE, Piñero A, Hermann T, Sapuppo M, Coleman M, Androulakis Korakakis P, Wolf M, Souza-Junior TP, Swinton PA, Schoenfeld BJ, « Warming up to improved performance? Effects of different specific warm-up protocols on neuromuscular performance in trained individuals », Sports Medicine and Health Science, 2025 (vol. 8(6):691-697, 2026), https://doi.org/10.1016/j.smhs.2025.08.002 (0, 1 série à 75 % ou 2 séries à 55 % puis 75 % de la charge 10RM, 3 à 4 reps (nombre de reps non relu dans la notice le 03/12/2026), avant des séries à l'échec à la charge 10RM : peu ou pas de différence de reps). Niveau C : études aiguës, petits effectifs, performance mesurée, pas l'hypertrophie.
 - **Valeurs M2, ligne « 1 à 6 » (50 % × 5 · 75 % × 3)** : structure (deux séries en % de la charge de travail, la seconde vers 75-80 %, peu de reps) cohérente avec les protocoles testés : Ribeiro B, Pereira A, Neves PP, Sousa AC, Ferraz R, Marques MC, Marinho DA, Neiva HP, « The Role of Specific Warm-up during Bench Press and Squat Exercises: A Novel Approach », Int J Environ Res Public Health 17(18):6882, 2020, https://doi.org/10.3390/ijerph17186882 (deux séries à 40 % puis 80 % de la charge d'entraînement avant 3 × 6 à 80 % du 1RM ; un échauffement seulement léger ne suffit pas) ; Enes 2025 ci-dessus (55 % puis 75 %). Les valeurs exactes 50 / 75 % et 5 / 3 reps ne viennent d'aucune étude : heuristique de coach. Niveau C pour la structure, E pour les chiffres.
 - Nuance : Viveiros L, Gioia K, Nasser I, Acetto V, Farias D, Willardson JM, Miranda H, « High-load and low-volume warm-up increases performance in a resistance training session », Journal of Bodywork and Movement Therapies 40:1487-1491, 2024, https://doi.org/10.1016/j.jbmt.2024.08.004 : une série à 80 % de la charge 10RM × 5 donne plus de volume total qu'à 40 % × 15 ou 60 % × 10, et les auteurs conseillent un échauffement à 80 % pour chaque exercice (ici, trois exercices de groupes différents). Ne contredit pas la règle des groupes ; suggère que la dernière série d'approche gagne à être assez lourde.
 

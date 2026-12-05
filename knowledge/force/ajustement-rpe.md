@@ -4,25 +4,25 @@ domaine: force
 titre: Ajustement de charge selon RPE réel vs prescrit
 niveau_preuve: E
 sources:
-  - titre: "RPE vs. Percentage 1RM Loading in Periodized Programs Matched for Sets and Repetitions"
+  - titre: "RPE vs. Percentage 1RM Loading in Periodized Programs Matched for Sets and Repetitions (Front Physiol 9:247)" # statut_source: verifie_resume (03/12/2026) — deux méthodes efficaces, petit avantage de force pour le RPE
     auteurs: "Helms ER, Byrnes RK, Cooke DM et al."
     annee: 2018
-    url: "https://pubmed.ncbi.nlm.nih.gov/29628895/"
-  - titre: "Autoregulation by 'Repetitions in Reserve' Leads to Greater Improvements in Strength Over a 12-Week Training Program Than Fixed Loading (JSCR 35(9):2451-2456)"
+    url: "https://doi.org/10.3389/fphys.2018.00247"
+  - titre: "Autoregulation by 'Repetitions in Reserve' Leads to Greater Improvements in Strength Over a 12-Week Training Program Than Fixed Loading (JSCR 35(9):2451-2456)" # statut_source: verifie_resume (03/12/2026) — 31 hommes entraînés, squat et squat avant, gains plus grands avec le RIR ; mis en ligne en 2019, numéro de 2021
     auteurs: "Graham T, Cleather DJ"
     annee: 2021
-    url: "https://research.stmarys.ac.uk/id/eprint/3067"
-  - titre: "Accuracy in Predicting Repetitions to Task Failure in Resistance Exercise: A Scoping Review and Exploratory Meta-analysis"
+    url: "https://doi.org/10.1519/JSC.0000000000003164"
+  - titre: "Accuracy in Predicting Repetitions to Task Failure in Resistance Exercise: A Scoping Review and Exploratory Meta-analysis (Sports Med 52(2):377-390)" # statut_source: verifie_resume (03/12/2026) — sous-estimation de 0,95 rep en moyenne, forte variabilité
     auteurs: "Halperin I, Malleron T, Har-Nir I et al."
     annee: 2022
-    url: "https://pubmed.ncbi.nlm.nih.gov/34542869/"
-  - titre: "Novel Resistance Training-Specific Rating of Perceived Exertion Scale Measuring Repetitions in Reserve"
+    url: "https://doi.org/10.1007/s40279-021-01559-x"
+  - titre: "Novel Resistance Training-Specific Rating of Perceived Exertion Scale Measuring Repetitions in Reserve (JSCR 30(1):267-275)" # statut_source: verifie_resume (03/12/2026) — au 1RM, RPE des novices plus éloigné de 10 ; la règle « pas de hausse en séance pour un débutant » reste une heuristique
     auteurs: "Zourdos MC, Klemp A, Dolan C et al."
     annee: 2016
     url: "https://openrepository.aut.ac.nz/items/efef3b25-6701-4fb5-bb82-55fcd2a26027/full"
 statut: brouillon
 auteur_agent: expert-force
-derniere_revue: 2026-11-25
+derniere_revue: 2026-12-03
 ---
 
 # Ajustement RPE réel vs prescrit

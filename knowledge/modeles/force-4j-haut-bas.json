@@ -5,7 +5,7 @@
   "titre": "Force, haut et bas du corps, 4 séances",
   "statut": "brouillon",
   "auteur_agent": "expert-force",
-  "derniere_revue": "2026-11-27",
+  "derniere_revue": "2026-12-03",
   "niveau_preuve": "E",
   "sources": [
     { "titre": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews (Med Sci Sports Exerc 58(4):851-872)", "auteurs": "Currier BS, D'Souza AC, Fiatarone Singh MA et al.", "annee": 2026, "url": "https://doi.org/10.1249/MSS.0000000000003897" },
@@ -14,7 +14,7 @@
     { "titre": "The Minimum Effective Training Dose Required for 1RM Strength in Powerlifters (Front Sports Act Living 3:713655)", "auteurs": "Androulakis-Korakakis P, Michalopoulos N, Fisher JP et al.", "annee": 2021, "url": "https://doi.org/10.3389/fspor.2021.713655" },
     { "titre": "RPE vs. Percentage 1RM Loading in Periodized Programs Matched for Sets and Repetitions (Front Physiol 9:247)", "auteurs": "Helms ER, Byrnes RK, Cooke DM et al.", "annee": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/29628895/" },
     { "titre": "Longer Interset Rest Periods Enhance Muscle Strength and Hypertrophy in Resistance-Trained Men (JSCR 30(7):1805-1812)", "auteurs": "Schoenfeld BJ, Pope ZK, Benik FM et al.", "annee": 2016, "url": "https://pubmed.ncbi.nlm.nih.gov/26605807/" },
-    { "titre": "Integrating Deloading into Strength and Physique Sports Training Programmes: An International Delphi Consensus Approach (Sports Med Open 9:87)", "auteurs": "Bell L, Nolan D, Immonen V et al.", "annee": 2023, "url": "https://doi.org/10.1186/s40798-023-00633-0" }
+    { "titre": "Integrating Deloading into Strength and Physique Sports Training Programmes: An International Delphi Consensus Approach (Sports Med Open 9:87)", "auteurs": "Bell L, Strafford BW, Coleman M, Androulakis Korakakis P, Nolan D", "annee": 2023, "url": "https://doi.org/10.1186/s40798-023-00633-0" }
   ],
   "selection": {
     "objectifs": ["force_generale", "powerlifting"],
