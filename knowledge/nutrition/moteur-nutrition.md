@@ -4,102 +4,105 @@ domaine: nutrition
 titre: Moteur nutrition — entrées, sorties, formules, bornes, garde-fous et cas de test
 niveau_preuve: C          # formules publiques validées en population (B) ; leur assemblage, les bornes et les pas d'ajustement sont des choix de conception (E)
 sources:
-  # Légende : « vérifié » = notice ou résumé relu en ligne le 27/11/2026 ; « de mémoire » ou « seconde main » = à revérifier au bloc 6.
-  - titre: "A new predictive equation for resting energy expenditure in healthy individuals, Am J Clin Nutr 51(2):241-247"   # vérifié (SAB, 25/11/2026)
-    auteurs: "Mifflin M.D., St Jeor S.T. et al."
+  - titre: "A new predictive equation for resting energy expenditure in healthy individuals, Am J Clin Nutr 51(2):241-247"
+    auteurs: "Mifflin M.D., St Jeor S.T., Hill L.A., Scott B.J., Daugherty S.A., Koh Y.O."
     annee: 1990
-    url: "https://pubmed.ncbi.nlm.nih.gov/2305711/"
-  - titre: "A reanalysis of the factors influencing basal metabolic rate in normal adults, Am J Clin Nutr 33(11):2372-2374"   # vérifié (SAB)
+    url: "https://pubmed.ncbi.nlm.nih.gov/2305711/"   # statut_source: verifie_resume (06/12/2026) — formules simplifiées 10 × P + 6,25 × T − 5 × âge + 5 / − 161 présentes dans le résumé
+  - titre: "A reanalysis of the factors influencing basal metabolic rate in normal adults, Am J Clin Nutr 33(11):2372-2374"
     auteurs: "Cunningham J.J."
     annee: 1980
-    url: "https://pubmed.ncbi.nlm.nih.gov/7435418/"
-  - titre: "Body composition as a determinant of energy expenditure: a synthetic review and a proposed general prediction equation, Am J Clin Nutr 54(6):963-969"   # notice vérifiée ; équation 370 + 21,6 × MM (dite Katch-McArdle) de mémoire
+    url: "https://pubmed.ncbi.nlm.nih.gov/7435418/"   # statut_source: verifie_resume (06/12/2026) — MB = 500 + 22 × masse maigre dans le résumé
+  - titre: "Body composition as a determinant of energy expenditure: a synthetic review and a proposed general prediction equation, Am J Clin Nutr 54(6):963-969"
     auteurs: "Cunningham J.J."
     annee: 1991
-    url: "https://doi.org/10.1093/ajcn/54.6.963"
-  - titre: "The Harris Benedict equation reevaluated: resting energy requirements and the body cell mass, Am J Clin Nutr 40(1):168-182"   # résumé vérifié (précision ± 14 %) ; coefficients de seconde main
+    url: "https://doi.org/10.1093/ajcn/54.6.963"   # statut_source: verifie_resume (06/12/2026) — équation 370 + 21,6 × MM dans le résumé (le nom « Katch-McArdle » est un usage courant, pas celui de l'article)
+  - titre: "The Harris Benedict equation reevaluated: resting energy requirements and the body cell mass, Am J Clin Nutr 40(1):168-182"
     auteurs: "Roza A.M., Shizgal H.M."
     annee: 1984
-    url: "https://doi.org/10.1093/ajcn/40.1.168"
-  - titre: "Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review, J Am Diet Assoc 105(5):775-789"   # notice vérifiée ; conclusion « Mifflin la plus juste » de seconde main
+    url: "https://doi.org/10.1093/ajcn/40.1.168"   # statut_source: verifie_resume (06/12/2026) — ± 14 % dans le résumé ; coefficients absents du résumé, coefficients homme recoupés par une source secondaire, femme non recoupés (formule non utilisée)
+  - titre: "Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review, J Am Diet Assoc 105(5):775-789"
     auteurs: "Frankenfield D., Roth-Yousey L., Compher C."
     annee: 2005
-    url: "https://doi.org/10.1016/j.jada.2005.02.005"
-  - titre: "Quantification of lean bodyweight, Clin Pharmacokinet 44(10):1051-1065"   # vérifié (SAB)
-    auteurs: "Janmahasatian S. et al."
+    url: "https://doi.org/10.1016/j.jada.2005.02.005"   # statut_source: verifie_resume (06/12/2026) — Mifflin la plus fiable, à ± 10 % chez le plus grand nombre de non-obèses et d'obèses
+  - titre: "Quantification of lean bodyweight, Clin Pharmacokinet 44(10):1051-1065"
+    auteurs: "Janmahasatian S., Duffull S.B., Ash S., Ward L.C., Byrne N.M., Green B."
     annee: 2005
-    url: "https://doi.org/10.2165/00003088-200544100-00004"
-  - titre: "Human energy requirements, report of a joint FAO/WHO/UNU expert consultation, tableau 5.3 (PAL 1,40-1,69 / 1,70-1,99 / 2,00-2,40)"   # vérifié (tableau 5.3)
+    url: "https://doi.org/10.2165/00003088-200544100-00004"   # statut_source: seconde_main (06/12/2026) — coefficients absents du résumé, texte payant ; formules homme 9 270 × P / (6 680 + 216 × IMC) et femme 9 270 × P / (8 780 + 244 × IMC) relues dans Puri et Blake, Br J Radiol 2022;95:20210378 (tableau 2)
+  - titre: "Human energy requirements, report of a joint FAO/WHO/UNU expert consultation, tableau 5.3 (PAL 1,40-1,69 / 1,70-1,99 / 2,00-2,40)"
     auteurs: "FAO, OMS, UNU"
     annee: 2004
-    url: "https://www.fao.org/4/y5686e/y5686e07.htm"
-  - titre: "2024 Adult Compendium of Physical Activities: a third update of the energy costs of human activities, J Sport Health Sci 13(1):6-12"   # vérifié (valeurs MET relues sur pacompendium.com)
+    url: "https://www.fao.org/4/y5686e/y5686e07.htm"   # statut_source: verifie_primaire (06/12/2026) — tableau 5.3, § 5.3.1
+  - titre: "2024 Adult Compendium of Physical Activities: a third update of the energy costs of human activities, J Sport Health Sci 13(1):6-12"
     auteurs: "Herrmann S.D. et al."
     annee: 2024
-    url: "https://pubmed.ncbi.nlm.nih.gov/38242596/"
-  - titre: "Nutrition and Athletic Performance (position commune Academy of Nutrition and Dietetics, Dietitians of Canada, ACSM), J Acad Nutr Diet 116(3):501-528"   # notice vérifiée ; fourchettes de glucides, lipides 20-35 %, recharge 1,0-1,2 g/kg/h de mémoire, en partie recoupées par des sources secondaires
+    url: "https://pubmed.ncbi.nlm.nih.gov/38242596/"   # statut_source: verifie_primaire (06/12/2026) — article (1 MET = 3,5 mL/kg/min ≈ 1 kcal/kg/h) et valeurs des 10 codes relues sur pacompendium.com
+  - titre: "Nutrition and Athletic Performance (position commune Academy of Nutrition and Dietetics, Dietitians of Canada, ACSM), J Acad Nutr Diet 116(3):501-528"
     auteurs: "Thomas D.T., Erdman K.A., Burke L.M."
     annee: 2016
-    url: "https://doi.org/10.1016/j.jand.2015.12.006"
-  - titre: "International Society of Sports Nutrition Position Stand: protein and exercise, JISSN 14:20"   # résumé vérifié (1,4-2,0 g/kg ; 2,3-3,1 g/kg en déficit) ; 0,25-0,40 g/kg et 20-40 g par prise de mémoire
+    url: "https://doi.org/10.1016/j.jand.2015.12.006"   # statut_source: seconde_main (06/12/2026) — texte payant, copies PDF illisibles par nos outils ; via Vitale et Getzin, Nutrients 2019;11(6):1289 : glucides 5-7 / 6-10 / 8-12 g/kg/j, 30-60 g/h sur 1-2,5 h, lipides jamais sous 20 % ; palier « léger 3-5 » et recharge 1,0-1,2 g/kg/h non recoupés par une revue fiable
+  - titre: "International Society of Sports Nutrition Position Stand: protein and exercise, JISSN 14:20"
     auteurs: "Jäger R. et al."
     annee: 2017
-    url: "https://pubmed.ncbi.nlm.nih.gov/28642676/"
-  - titre: "Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation, JISSN 11:20"   # vérifié (SAB)
+    url: "https://pubmed.ncbi.nlm.nih.gov/28642676/"   # statut_source: corrige (06/12/2026) — texte intégral relu : 2,3-3,1 g/kg/j est exprimé en poids de corps (pas en masse maigre, c'est Helms 2014) ; par prise 0,25 g/kg ou 20-40 g, toutes les 3-4 h ; « 0,40 g/kg » n'y figure pas (il vient d'Iraki 2019)
+  - titre: "International society of sports nutrition position stand: nutrient timing, JISSN 14:33"
+    auteurs: "Kerksick C.M. et al."
+    annee: 2017
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5596471/"   # statut_source: verifie_resume (06/12/2026) — ajout du bloc 6 : 1,2 g/kg/h de glucides quand la récupération dure moins de 4 h
+  - titre: "Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation, JISSN 11:20"
     auteurs: "Helms E.R., Aragon A.A., Fitschen P.J."
     annee: 2014
-    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492"
-  - titre: "Nutrition Recommendations for Bodybuilders in the Off-Season: A Narrative Review, Sports 7(7):154"   # seconde main (extraits de recherche : surplus 10-20 %, 0,25-0,5 %/semaine)
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492"   # statut_source: verifie_primaire (06/12/2026) — 0,5-1 %/semaine ; 2,3-3,1 g/kg de masse maigre
+  - titre: "Nutrition Recommendations for Bodybuilders in the Off-Season: A Narrative Review, Sports 7(7):154"
     auteurs: "Iraki J., Fitschen P., Espinar S., Helms E."
     annee: 2019
-    url: "https://pubmed.ncbi.nlm.nih.gov/31247944/"
-  - titre: "A step towards personalized sports nutrition: carbohydrate intake during exercise, Sports Med 44 Suppl 1:S25-S33"   # résumé vérifié (rinçage autour d'1 h, 60 g/h sur 2-3 h, 90 g/h au-delà) ; palier 30 g/h sur 1-2 h de mémoire
+    url: "https://pubmed.ncbi.nlm.nih.gov/31247944/"   # statut_source: verifie_primaire (06/12/2026) — surplus 10-20 % et 0,25-0,5 %/semaine (débutants, intermédiaires), ajustement sur la vitesse observée, lipides 0,5-1,5 g/kg ≈ 20-35 %, protéines 0,40-0,55 g/kg par repas
+  - titre: "A step towards personalized sports nutrition: carbohydrate intake during exercise, Sports Med 44 Suppl 1:S25-S33"
     auteurs: "Jeukendrup A."
     annee: 2014
-    url: "https://pubmed.ncbi.nlm.nih.gov/24791914/"
-  - titre: "American College of Sports Medicine position stand. Exercise and fluid replacement, Med Sci Sports Exerc 39(2):377-390"   # notice vérifiée ; 5-7 mL/kg, perte < 2 %, 0,4-0,8 L/h, 20-30 mEq/L de sodium, 1,5 L/kg perdu de mémoire
-    auteurs: "Sawka M.N. et al."
+    url: "https://pubmed.ncbi.nlm.nih.gov/24791914/"   # statut_source: verifie_primaire (06/12/2026) — texte relu : rinçage autour de 30 min à 1 h, 60 g/h sur 2-3 h, 90 g/h en ultra (plusieurs glucides), indépendant du poids ; palier 30 g/h sur 1-2 h dans la figure 1 (image, non lisible), recoupé par Thomas 2016 (30-60 g/h sur 1-2,5 h)
+  - titre: "American College of Sports Medicine position stand. Exercise and fluid replacement, Med Sci Sports Exerc 39(2):377-390"
+    auteurs: "American College of Sports Medicine ; Sawka M.N., Burke L.M., Eichner E.R., Maughan R.J., Montain S.J., Stachenfeld N.S."
     annee: 2007
-    url: "https://pubmed.ncbi.nlm.nih.gov/17277604/"
-  - titre: "Scientific Opinion on Dietary Reference Values for water, EFSA Journal 8(3):1459"   # de mémoire (2,0 L/j femmes, 2,5 L/j hommes, eau des aliments comprise)
+    url: "https://pubmed.ncbi.nlm.nih.gov/17277604/"   # statut_source: seconde_main (06/12/2026) — texte payant ; résumé : perte d'eau > 2 % à éviter, boire plusieurs heures avant ; 0,4-0,8 L/h via Vitale et Getzin 2019 ; 5-7 mL/kg 4 h avant et 20-30 mEq/L de sodium via des documents dérivés de l'ACSM (non relus dans la position) ; 1,5 L/kg non retrouvé
+  - titre: "Scientific Opinion on Dietary Reference Values for water, EFSA Journal 8(3):1459"
     auteurs: "EFSA, panel NDA"
     annee: 2010
-    url: "https://www.efsa.europa.eu/en/efsajournal/pub/1459"
-  - titre: "International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine, JISSN 14:18"   # résumé vérifié (efficacité, sécurité jusqu'à 30 g/j sur 5 ans) ; 3-5 g/j d'entretien de mémoire
+    url: "https://www.efsa.europa.eu/en/efsajournal/pub/1459"   # statut_source: verifie_resume (06/12/2026) — 2,0 L/j femmes, 2,5 L/j hommes, boissons et eau des aliments comprises
+  - titre: "International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine, JISSN 14:18"
     auteurs: "Kreider R.B. et al."
     annee: 2017
-    url: "https://pubmed.ncbi.nlm.nih.gov/28615996/"
-  - titre: "International society of sports nutrition position stand: caffeine and exercise performance, JISSN 18:1"   # résumé vérifié (3-6 mg/kg, 60 min avant, 9 mg/kg inutile et mal toléré)
+    url: "https://pubmed.ncbi.nlm.nih.gov/28615996/"   # statut_source: verifie_primaire (06/12/2026) — entretien 3-5 g/j, 3 g/j pendant 28 j sans charge, jusqu'à 30 g/j sur 5 ans sans effet délétère
+  - titre: "International society of sports nutrition position stand: caffeine and exercise performance, JISSN 18:1"
     auteurs: "Guest N.S. et al."
     annee: 2021
-    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221"
-  - titre: "Scientific Opinion on the safety of caffeine, EFSA Journal 13(5):4102"   # vérifié (200 mg par prise, 400 mg/j, 100 mg près du coucher peut gêner le sommeil)
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221"   # statut_source: verifie_primaire (06/12/2026) — points 4 et 5 : 3-6 mg/kg, 60 min avant, 9 mg/kg inutile et mal toléré
+  - titre: "Scientific Opinion on the safety of caffeine, EFSA Journal 13(5):4102"
     auteurs: "EFSA, panel NDA"
     annee: 2015
-    url: "https://www.efsa.europa.eu/en/efsajournal/pub/4102"
-  - titre: "International society of sports nutrition position stand: Beta-Alanine, JISSN 12:30"   # vérifié (4-6 g/j, 2-4 semaines, prises de 1,6 g contre les picotements)
+    url: "https://www.efsa.europa.eu/en/efsajournal/pub/4102"   # statut_source: verifie_resume (06/12/2026) — 200 mg par prise (≈ 3 mg/kg), 400 mg/j ; « 100 mg près du coucher » lu dans la note « EFSA explains caffeine », pas dans l'avis
+  - titre: "International society of sports nutrition position stand: Beta-Alanine, JISSN 12:30"
     auteurs: "Trexler E.T. et al."
     annee: 2015
-    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4501114/"
-  - titre: "IOC consensus statement: dietary supplements and the high-performance athlete, Br J Sports Med 52(7):439-455"   # résumé vérifié (caféine, créatine, tampons, nitrates : bonnes preuves ; risque de contamination)
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4501114/"   # statut_source: verifie_primaire (06/12/2026) — 4-6 g/j, effet après 2-4 semaines, prises de 1,6 g, efforts de 1 à 4 min
+  - titre: "IOC consensus statement: dietary supplements and the high-performance athlete, Br J Sports Med 52(7):439-455"
     auteurs: "Maughan R.J. et al."
     annee: 2018
-    url: "https://pubmed.ncbi.nlm.nih.gov/29540367/"
-  - titre: "Accuracy in Wrist-Worn, Sensor-Based Measurements of Heart Rate and Energy Expenditure in a Diverse Cohort, J Pers Med 7(2):3"   # vérifié (dépense mal estimée, erreur moyenne de 27 % pour le meilleur appareil)
+    url: "https://pubmed.ncbi.nlm.nih.gov/29540367/"   # statut_source: verifie_primaire (06/12/2026) — caféine, créatine, nitrates, bicarbonate : bonnes preuves ; bêta-alanine « possible » ; nitrates moins efficaces chez les très entraînés ; troubles digestifs du bicarbonate ; contamination
+  - titre: "Accuracy in Wrist-Worn, Sensor-Based Measurements of Heart Rate and Energy Expenditure in a Diverse Cohort, J Pers Med 7(2):3"
     auteurs: "Shcherbina A. et al."
     annee: 2017
-    url: "https://pubmed.ncbi.nlm.nih.gov/28538708/"
-  - titre: "What is the required energy deficit per unit weight loss? Int J Obes 32(3):573-576"   # de mémoire (critique de la règle statique des 7 700 kcal/kg, Wishnofsky 1958)
+    url: "https://pubmed.ncbi.nlm.nih.gov/28538708/"   # statut_source: corrige (06/12/2026) — erreur médiane (et non moyenne) de 27,4 % pour le meilleur des sept appareils, jusqu'à 92,6 % ; aucun sous 20 %
+  - titre: "What is the required energy deficit per unit weight loss? Int J Obes 32(3):573-576"
     auteurs: "Hall K.D."
     annee: 2008
-    url: "https://doi.org/10.1038/sj.ijo.0803720"
-  - titre: "2023 IOC consensus statement on Relative Energy Deficiency in Sport (REDs), Br J Sports Med 57(17):1073-1097"   # vérifié (SAB)
+    url: "https://doi.org/10.1038/sj.ijo.0803720"   # statut_source: corrige (06/12/2026) — résumé relu : le déficit par kg perdu dépend de la masse grasse de départ et change au fil de la perte ; l'article ne dit pas que la règle « surestime la perte au-delà de quelques semaines », attribution retirée
+  - titre: "2023 IOC consensus statement on Relative Energy Deficiency in Sport (REDs), Br J Sports Med 57(17):1073-1097"
     auteurs: "Mountjoy M. et al."
     annee: 2023
-    url: "https://pubmed.ncbi.nlm.nih.gov/37752011/"
+    url: "https://pubmed.ncbi.nlm.nih.gov/37752011/"   # statut_source: verifie_resume (06/12/2026) — notice et auteurs ; cité ici seulement comme cadre du garde-fou REDs
 statut: brouillon
 auteur_agent: expert-nutrition
-derniere_revue: 2026-11-27
+derniere_revue: 2026-12-06
 ---
 
 # Moteur nutrition
@@ -114,7 +117,7 @@ Le moteur transforme un profil (âge, poids, taille, éventuellement masse grass
 
 ### MN-0 Conventions
 
-1. **Unités** : kcal, g, mL, kg, cm, minutes. Facteurs d'Atwater 4 / 4 / 9 kcal/g pour protéines, glucides, lipides (FAO 2003, de mémoire). L'alcool n'est pas compté.
+1. **Unités** : kcal, g, mL, kg, cm, minutes. Facteurs d'Atwater 4 / 4 / 9 kcal/g pour protéines, glucides, lipides (FAO 2003, non relu au bloc 6). L'alcool n'est pas compté.
 2. **Précision** : aucun arrondi intermédiaire. Seules les sorties sont arrondies, une fois :
    - kcal : multiple de 10 **supérieur** (`arrondiKcal(x) = 10 × ceil(x / 10)`, calculé après arrondi de x à 10⁻⁶ pour neutraliser les flottants). Arrondir vers le haut garantit qu'une cible bornée reste au-dessus de sa borne.
    - grammes de macros : au gramme le plus proche, égalité vers le haut (`arrondiG`). Exception : lipides bornés (MN-7).
@@ -224,22 +227,22 @@ Ordre dans `ciblesNutrition` :
 
 | Grandeur | Formule retenue | Donnée manquante | Source, niveau |
 | --- | --- | --- | --- |
-| Mifflin-St Jeor | 10 × poids + 6,25 × taille − 5 × âge + 5 (homme) ou − 161 (femme) | Sexe non dit → formule homme (besoin plus haut), drapeau `SEXE_NON_DIT`, jamais demandé | Mifflin 1990 ; jugée la plus juste chez l'adulte non obèse et obèse (Frankenfield 2005, conclusion de seconde main). Niveau B |
-| Cunningham | 500 + 22 × MM | Seulement si la masse grasse est donnée | Cunningham 1980. Niveau B (formule plus juste chez les sportifs selon plusieurs études, non revérifié ici) |
+| Mifflin-St Jeor | 10 × poids + 6,25 × taille − 5 × âge + 5 (homme) ou − 161 (femme) | Sexe non dit → formule homme (besoin plus haut), drapeau `SEXE_NON_DIT`, jamais demandé | Mifflin 1990 ; jugée la plus fiable chez l'adulte non obèse et obèse (Frankenfield 2005, résumé). Niveau B |
+| Cunningham | 500 + 22 × MM | Seulement si la masse grasse est donnée | Cunningham 1980. Niveau B (« plus juste chez les sportifs » : non vérifié au bloc 6, argument non utilisé pour le choix, qui repose sur le max prudent) |
 | `MB` | Mifflin ; si masse grasse donnée : max(Mifflin, Cunningham) | — | Identique à SAB-3. Le max est un choix prudent : il ne sous-estime jamais le besoin |
-| `MM` | poids × (1 − masse grasse / 100) ; sinon Janmahasatian 2005, formule homme pour tous : 9 270 × poids / (6 680 + 216 × IMC) | Taille inconnue → `incomplet` (le moteur en a besoin) | Identique à SAB-3 |
+| `MM` | poids × (1 − masse grasse / 100) ; sinon Janmahasatian 2005, formule homme pour tous : 9 270 × poids / (6 680 + 216 × IMC) | Taille inconnue → `incomplet` (le moteur en a besoin) | Identique à SAB-3. Coefficients relus en seconde main (Puri et Blake 2022), texte original payant |
 
 Formules documentées mais **non utilisées** en v1 :
-- **Harris-Benedict révisée** (Roza et Shizgal 1984, coefficients de seconde main) : homme 88,362 + 13,397 × poids + 4,799 × taille − 5,677 × âge ; femme 447,593 + 9,247 × poids + 3,098 × taille − 4,330 × âge. Précision annoncée ± 14 % (résumé vérifié). Écartée : moins juste que Mifflin d'après Frankenfield 2005, et deux formules sans masse grasse n'apportent rien.
-- **Katch-McArdle** : 370 + 21,6 × MM (forme de Cunningham 1991, de mémoire). Écartée : pour une même masse maigre, elle donne moins que Cunningham 1980 (MM 76,5 kg : 2 022 contre 2 183 kcal), donc une borne moins prudente.
+- **Harris-Benedict révisée** (Roza et Shizgal 1984 ; coefficients absents du résumé, coefficients homme recoupés en seconde main, femme non recoupés) : homme 88,362 + 13,397 × poids + 4,799 × taille − 5,677 × âge ; femme 447,593 + 9,247 × poids + 3,098 × taille − 4,330 × âge. Précision annoncée ± 14 % (résumé). Écartée : moins juste que Mifflin d'après Frankenfield 2005, et deux formules sans masse grasse n'apportent rien.
+- **Katch-McArdle** : 370 + 21,6 × MM (équation de Cunningham 1991, résumé relu ; le nom « Katch-McArdle » est un usage courant). Écartée : pour une même masse maigre, elle donne moins que Cunningham 1980 (MM 76,5 kg : 2 022 contre 2 183 kcal), donc une borne moins prudente.
 
 ### MN-5 Dépense quotidienne
 
 **Activité hors séances (NAP)** : `sedentaire` 1,40 ; `debout` 1,55 ; `physique` 1,70. Non dit → 1,40, drapeau `NAP_PAR_DEFAUT`, `still_to_ask`. Valeurs choisies dans les fourchettes FAO/OMS/UNU 2004 (tableau 5.3 : sédentaire ou légère 1,40–1,69 ; actif 1,70–1,99), sans séance de sport : 1,40 est la borne basse « sédentaire », 1,70 la borne basse « actif ». Le choix des points dans les fourchettes : `heuristique à valider`. Différence avec les tableurs de Pierrot (facteur d'activité + fréquence d'exercice) : la fréquence est remplacée par la dépense réelle des séances prévues, ce qui évite le double comptage et suit la charge de la semaine.
 
-**Séance** : `depenseSeance = (MET − 1) × poids × durée_h` (dépense nette : le repos de cette heure est déjà dans le NAP ; 1 MET ≈ 1 kcal/kg/h, convention de mémoire).
+**Séance** : `depenseSeance = (MET − 1) × poids × durée_h` (dépense nette : le repos de cette heure est déjà dans le NAP ; 1 MET ≈ 1 kcal/kg/h, Herrmann 2024).
 
-| Type | facile | moderee | intense | Codes du Compendium 2024 (vérifiés le 27/11/2026) |
+| Type | facile | moderee | intense | Codes du Compendium 2024 (relus sur pacompendium.com le 06/12/2026) |
 | --- | --- | --- | --- | --- |
 | `force`, `hypertrophie`, `autre` | 3,5 | 5,0 | 6,0 | 02054 (plusieurs exercices, 8–15 reps), 02052 (squat, soulevé de terre), 02050 (powerlifting ou bodybuilding, effort vigoureux) |
 | `course` | 8,5 | 9,3 | 11,0 | 12030 (8 à 8,4 km/h), 12050 (9,7 à 10,1 km/h), 12070 (11,3 km/h) |
@@ -248,7 +251,7 @@ Formules documentées mais **non utilisées** en v1 :
 
 Le rattachement d'une intensité à un code et `autre` = table force sont des `heuristique à valider`. Intensité non dite → `moderee` (choix prudent : ni la plus basse ni la plus haute).
 
-**Wearable** : si `kcal_montre` est donné, la dépense retenue est `max(estimation MET, kcal_montre)`, drapeau `DEPENSE_MONTRE_RETENUE` quand la montre l'emporte. Les montres estiment mal la dépense (Shcherbina 2017 : 27 % d'erreur moyenne pour le meilleur des sept appareils). Le max va toujours du côté prudent ici : plus de dépense donne une cible plus haute et une borne de DE plus haute. La montre ne remplace jamais le NAP (pas de pas quotidiens en v1).
+**Wearable** : si `kcal_montre` est donné, la dépense retenue est `max(estimation MET, kcal_montre)`, drapeau `DEPENSE_MONTRE_RETENUE` quand la montre l'emporte. Les montres estiment mal la dépense (Shcherbina 2017 : 27 % d'erreur médiane pour le meilleur des sept appareils). Le max va toujours du côté prudent ici : plus de dépense donne une cible plus haute et une borne de DE plus haute. La montre ne remplace jamais le NAP (pas de pas quotidiens en v1).
 
 ### MN-6 Objectif et bornes (SAB-8)
 
@@ -260,13 +263,13 @@ Le rattachement d'une intensité à un code et `autre` = table force sont des `h
   - Rythme effectif = (moyenne des `maintien_jour` − moyenne des `cible_jour` arrondies) × 7 / 7 700 / poids × 100.
 - **Prise** : `cible_jour = arrondiKcal(max(maintien_jour × 1.10 + ajustement ; borne_jour))`. Pas de rythme demandé : la vitesse de prise se règle par l'ajustement hebdomadaire.
 
-Sources : 0,5 %/semaine par défaut et 1 % au plus (Helms 2014, niveau C ; SAB-4) ; surplus de 10 % = bas de la fourchette 10–20 % proposée aux débutants et intermédiaires (Iraki 2019, seconde main, niveau C) ; 7 700 kcal par kg (règle de Wishnofsky, de mémoire) : approximation statique qui surestime la perte au-delà de quelques semaines (Hall 2008, de mémoire), d'où l'ajustement hebdomadaire. Pas de plafond de déficit en % du maintien : les bornes de SAB-8 et le rythme ≤ 1 % suffisent (choix de conception).
+Sources : 0,5 %/semaine par défaut et 1 % au plus (Helms 2014, niveau C ; SAB-4) ; surplus de 10 % = bas de la fourchette 10–20 % proposée aux débutants et intermédiaires (Iraki 2019, niveau C) ; 7 700 kcal par kg (équivalent de la règle des 3 500 kcal par livre, attribuée à Wishnofsky 1958, non relu) : approximation statique, car le déficit nécessaire par kg perdu dépend de la masse grasse de départ et change au fil de la perte (Hall 2008), d'où l'ajustement hebdomadaire. Pas de plafond de déficit en % du maintien : les bornes de SAB-8 et le rythme ≤ 1 % suffisent (choix de conception).
 
 ### MN-7 Protéines et lipides
 
 - **Poids de calcul** : poids si la masse grasse est donnée ; sinon min(poids, 25 × taille²) (poids à IMC 25), pour ne pas donner 2,2 g/kg de poids total à une personne en obésité. `heuristique à valider` (logique du « poids ajusté » courante en clinique, aucune source sportive trouvée).
-- **Protéines** : 2,3 g/kg de MM si la masse grasse est donnée ; sinon 2,2 g/kg du poids de calcul. Identiques tous les jours. Logique de Pierrot (`docs/contexte.md`). Repères : ISSN 2017, 1,4–2,0 g/kg/j suffisent à la plupart des sportifs, 2,3–3,1 g/kg de MM peuvent aider à garder la masse maigre en déficit (résumé vérifié) ; Helms 2014, idem en déficit. 2,2 g/kg est au-dessus de la fourchette ISSN hors déficit : choix de Pierrot, à revoir par discipline (voir limites).
-- **Lipides** : 1,0 g/kg du poids de calcul, bornés entre 20 % et 35 % de la moyenne provisoire (Thomas 2016, de mémoire ; « au moins 20 % » recoupé par une source secondaire). Sous 20 % : `ceil(0,20 × kcal / 9)` ; au-dessus de 35 % : `floor(0,35 × kcal / 9)` ; drapeau `LIPIDES_BORNES` dans les deux cas. Sinon `arrondiG`.
+- **Protéines** : 2,3 g/kg de MM si la masse grasse est donnée ; sinon 2,2 g/kg du poids de calcul. Identiques tous les jours. Logique de Pierrot (`docs/contexte.md`). Repères : ISSN 2017, 1,4–2,0 g/kg/j suffisent à la plupart des sportifs, 2,3–3,1 g/kg/j (de poids de corps) peuvent aider à garder la masse maigre en déficit ; Helms 2014 : 2,3–3,1 g/kg **de masse maigre** en déficit, d'où 2,3 g/kg de MM quand la masse grasse est connue. 2,2 g/kg est au-dessus de la fourchette ISSN hors déficit : choix de Pierrot, à revoir par discipline (voir limites).
+- **Lipides** : 1,0 g/kg du poids de calcul, bornés entre 20 % et 35 % de la moyenne provisoire (Iraki 2019 : 0,5–1,5 g/kg ≈ 20–35 % ; Thomas 2016 : jamais sous 20 %, seconde main via Vitale et Getzin 2019). Sous 20 % : `ceil(0,20 × kcal / 9)` ; au-dessus de 35 % : `floor(0,35 × kcal / 9)` ; drapeau `LIPIDES_BORNES` dans les deux cas. Sinon `arrondiG`.
 - **Glucides** : `glucides_jour = arrondiG((cible_jour − 4 × protéines − 9 × lipides) / 4)`, protéines et lipides déjà arrondis ; idem pour la moyenne. Les bornes de MN-6 garantissent un reste positif (vérifié par un test de cohérence du code : reste < 0 → exception, bug).
 
 ### MN-8 Repères de glucides et périodisation
@@ -281,7 +284,7 @@ Minutes d'endurance du jour M = durée cumulée des séances `course` et `hyrox_
 | ≤ 180 | 6 |
 | > 180 | 8 |
 
-Source : Thomas 2016 (léger 3–5 ; modéré, environ 1 h/j, 5–7 ; 1 à 3 h/j 6–10 ; 4 à 5 h/j et plus 8–12 g/kg/j), de mémoire, en partie recoupé par des sources secondaires le 27/11/2026. Le découpage des minutes : `heuristique à valider`. Le repère minimal seul est utilisé : le haut des fourchettes n'est jamais une consigne.
+Source : Thomas 2016 (modéré, environ 1 h/j, 5–7 ; 1 à 3 h/j 6–10 ; 4 h/j et plus 8–12 g/kg/j), seconde main via Vitale et Getzin 2019. Le palier « léger 3–5 » (ligne 3 g/kg) n'a pas été recoupé par une revue fiable : `heuristique à valider`. Le découpage des minutes : `heuristique à valider`. Le repère minimal seul est utilisé : le haut des fourchettes n'est jamais une consigne.
 
 Si `glucides_jour < repère × poids` :
 - en **perte** : `cible_jour ← max(cible_jour, arrondiKcal(min(4 × protéines + 9 × lipides + 4 × repère × poids, maintien_jour)))`, drapeau `DEFICIT_REDUIT_GLUCIDES`. Le déficit cède avant le carburant de la séance (garde-fou REDs, Mountjoy 2023) ;
@@ -291,27 +294,27 @@ Les lipides ne sont pas recalculés après ce relèvement (ils restent bornés s
 
 ### MN-9 Autour des séances
 
-- **Après chaque séance** (sauf `mobilite`) : `proteines_g = clamp(arrondiG(0,3 × poids de calcul), 20, 40)`. ISSN 2017 : 0,25–0,40 g/kg ou 20–40 g par prise, toutes les 3 à 4 h (de mémoire). 0,3 : `heuristique à valider` dans la fourchette.
-- **Recharge rapide** : deux séances le même jour, la première étant `course` ou `hyrox_crossfit` d'au moins 60 min → sur la première, `recharge_glucides_g_h = arrondiG(1,0 × poids)`, pendant les 4 h qui suivent, drapeau `DOUBLE_SEANCE`. Thomas 2016 : 1,0–1,2 g/kg/h quand moins de 8 h séparent deux séances (de mémoire). L'heure des séances n'est pas connue en v1 : « même jour » sert d'approximation.
+- **Après chaque séance** (sauf `mobilite`) : `proteines_g = clamp(arrondiG(0,3 × poids de calcul), 20, 40)`. ISSN 2017 : 0,25 g/kg ou 20–40 g par prise, toutes les 3 à 4 h ; Iraki 2019 : 0,40–0,55 g/kg par repas. 0,3 : `heuristique à valider` entre ces deux repères.
+- **Recharge rapide** : deux séances le même jour, la première étant `course` ou `hyrox_crossfit` d'au moins 60 min → sur la première, `recharge_glucides_g_h = arrondiG(1,0 × poids)`, pendant les 4 h qui suivent, drapeau `DOUBLE_SEANCE`. Thomas 2016 : 1,0–1,2 g/kg/h pendant 4 h quand moins de 8 h séparent deux séances (non recoupé par une revue fiable) ; ISSN 2017 sur le timing (Kerksick 2017, résumé) : 1,2 g/kg/h quand la récupération dure moins de 4 h. 1,0 reste dans les deux repères : `heuristique à valider`. L'heure des séances n'est pas connue en v1 : « même jour » sert d'approximation.
 - **Avant** : pas de chiffre en v1 ; consigne fixe (repas habituel 2 à 4 h avant, ou collation légère et digeste si le délai est court). Tester toute nouveauté à l'entraînement.
 
 ### MN-10 Hydratation et sodium
 
-- **Avant**, séance ≥ 60 min (sauf `mobilite`) : `eau_ml = [5 × poids, 7 × poids]`, arrondis à 50 mL, au moins 4 h avant (Sawka 2007, de mémoire).
-- **Pendant**, séance ≥ 60 min : `eau_ml_h = [400, 800]`, point de départ à ajuster à la soif et à la chaleur, sans finir plus lourd qu'au départ (risque d'hyponatrémie) (Sawka 2007, de mémoire).
-- **Sodium**, séance ≥ 120 min : `sodium_g_l = [0,5, 0,7]` dans la boisson (20–30 mEq/L, Sawka 2007, de mémoire ; conversion 23 mg par mEq). Exprimé en g de sodium par litre, jamais en mg.
-- **Après** : pas de calcul par la pesée en v1 (la règle « 1,5 L par kg perdu » de Sawka 2007 suppose une pesée avant et après, qu'aiiron ne demande pas).
-- **Eau totale de référence** : 2,0 L/j (femme) ou 2,5 L/j (homme ou sexe non dit), eau des aliments comprise (EFSA 2010, de mémoire). Ce n'est pas une quantité à boire en plus.
+- **Avant**, séance ≥ 60 min (sauf `mobilite`) : `eau_ml = [5 × poids, 7 × poids]`, arrondis à 50 mL, au moins 4 h avant (Sawka 2007 ; le résumé dit seulement « plusieurs heures avant », 5–7 mL/kg relu dans des documents dérivés de l'ACSM, pas dans la position elle-même).
+- **Pendant**, séance ≥ 60 min : `eau_ml_h = [400, 800]`, point de départ à ajuster à la soif et à la chaleur, sans finir plus lourd qu'au départ (risque d'hyponatrémie) (Sawka 2007, seconde main via Vitale et Getzin 2019 ; but : perte < 2 % du poids, résumé).
+- **Sodium**, séance ≥ 120 min : `sodium_g_l = [0,5, 0,7]` dans la boisson (20–30 mEq/L ; conversion 23 mg par mEq). Valeur relue dans un document grand public de l'ACSM et proche de la position de 1996 (0,5–0,7 g/L au-delà d'1 h), pas dans le texte de 2007 : à relire au texte intégral. Exprimé en g de sodium par litre, jamais en mg.
+- **Après** : pas de calcul par la pesée en v1 (une règle « 1,5 L par kg perdu » est souvent attribuée à Sawka 2007, non retrouvée au bloc 6 ; elle suppose une pesée avant et après, qu'aiiron ne demande pas).
+- **Eau totale de référence** : 2,0 L/j (femme) ou 2,5 L/j (homme ou sexe non dit), eau des aliments comprise (EFSA 2010, résumé). Ce n'est pas une quantité à boire en plus.
 
 ### MN-11 Ravitaillement en séance longue (`course`, `hyrox_crossfit`)
 
 | Durée de la séance | Sortie | Source |
 | --- | --- | --- |
 | ≤ 30 min | rien | Jeukendrup 2014 |
-| 31 à 75 min | `rincage: true` (rinçage de bouche ou petites quantités), pas de chiffre | Jeukendrup 2014 (résumé vérifié) |
-| 76 à 120 min | `glucides_jusqu_a_g_h: 30` | Jeukendrup 2014 (palier de 1 à 2 h, de mémoire) |
-| 121 à 150 min | `glucides_jusqu_a_g_h: 60` | Jeukendrup 2014 (2 à 3 h, résumé vérifié) |
-| > 150 min | `glucides_jusqu_a_g_h: 90` | Jeukendrup 2014 (au-delà de 2 h 30, mélange glucose-fructose obligatoire, résumé vérifié) |
+| 31 à 75 min | `rincage: true` (rinçage de bouche ou petites quantités), pas de chiffre | Jeukendrup 2014 (efforts d'environ 30 min à 1 h) |
+| 76 à 120 min | `glucides_jusqu_a_g_h: 30` | Jeukendrup 2014 (palier de 1 à 2 h de la figure 1, non lisible) ; bas de 30–60 g/h sur 1–2,5 h (Thomas 2016, seconde main) |
+| 121 à 150 min | `glucides_jusqu_a_g_h: 60` | Jeukendrup 2014 (2 à 3 h) |
+| > 150 min | `glucides_jusqu_a_g_h: 90` | Jeukendrup 2014 (efforts très longs ; bénéfices observés à partir de 2 h 30 ; plusieurs glucides, glucose et fructose, obligatoires) |
 
 Indépendant du poids (Jeukendrup 2014). Les bornes exactes des paliers (75, 120, 150 min) : `heuristique à valider`.
 
@@ -321,13 +324,13 @@ Le moteur ne propose jamais un complément de lui-même. Catalogue fermé ; tout
 
 | id | Niveau | Sortie | Pertinent si | Précautions (dans `guidance`) | Source |
 | --- | --- | --- | --- | --- | --- |
-| `creatine` | A | monohydrate, `dose_g_j: 3`, tous les jours, avec un repas ; pas de phase de charge | une séance `force`, `hypertrophie` ou `hyrox_crossfit` | Maladie rénale ou traitement : hors champ, médecin. | Kreider 2017 (sécurité vérifiée ; 3–5 g/j de mémoire, 3 = borne basse) ; Maughan 2018 |
-| `cafeine` | A | `dose_mg = floor10(min(3 × poids, 200))`, environ 60 min avant ; au plus 400 mg/j toutes sources ; pas dans les 6 h avant le coucher | toujours | Troubles cardiaques, hypertension, anxiété, sommeil fragile : médecin d'abord. Tester à l'entraînement, jamais pour la première fois en compétition. | Guest 2021 (3–6 mg/kg, 3 = bas) ; EFSA 2015 (200 mg par prise, 400 mg/j) ; 6 h : `heuristique à valider` (EFSA : 100 mg près du coucher peut gêner le sommeil) |
+| `creatine` | A | monohydrate, `dose_g_j: 3`, tous les jours, avec un repas ; pas de phase de charge | une séance `force`, `hypertrophie` ou `hyrox_crossfit` | Maladie rénale ou traitement : hors champ, médecin. | Kreider 2017 (entretien 3–5 g/j, 3 = borne basse ; 3 g/j sans charge sature en environ 4 semaines) ; Maughan 2018 |
+| `cafeine` | A | `dose_mg = floor10(min(3 × poids, 200))`, environ 60 min avant ; au plus 400 mg/j toutes sources ; pas dans les 6 h avant le coucher | toujours | Troubles cardiaques, hypertension, anxiété, sommeil fragile : médecin d'abord. Tester à l'entraînement, jamais pour la première fois en compétition. | Guest 2021 (3–6 mg/kg, 3 = bas) ; EFSA 2015 (200 mg par prise, 400 mg/j) ; 6 h : `heuristique à valider` (EFSA, note « EFSA explains » : 100 mg près du coucher peut gêner le sommeil) |
 | `beta_alanine` | B | `dose: "4 à 6 g/j en prises de 1,6 g au plus, au moins 2 à 4 semaines"` | une séance `hyrox_crossfit` ou `course` intense | Picotements bénins. Utile surtout pour des efforts de 1 à 4 min. | Trexler 2015 ; Maughan 2018 |
 | `nitrates` | B | information seulement, pas de dose | une séance d'endurance | Effet plus faible chez les très entraînés. Passer par l'alimentation (betterave, légumes verts). | Maughan 2018 |
 | `bicarbonate` | B | information seulement, pas de dose | jamais calculé | Troubles digestifs fréquents, beaucoup de sodium : à voir avec un professionnel du sport. | Maughan 2018 |
 
-Hors catalogue, toujours : vitamine D, fer, oméga-3, magnésium et toute carence supposée (« c'est un bilan chez le médecin ») ; brûle-graisses, coupe-faim, diurétiques, laxatifs, « boosters » hormonaux, prohormones, SARM, stimulants autres que la caféine, et tout produit de la liste des interdictions de l'Agence mondiale antidopage → `PRODUIT_A_RISQUE`, aucun avis d'usage. Risque de contamination des compléments (Maughan 2018) : conseiller un produit conforme à la norme française NF V94-001 (de mémoire), sans marque.
+Hors catalogue, toujours : vitamine D, fer, oméga-3, magnésium et toute carence supposée (« c'est un bilan chez le médecin ») ; brûle-graisses, coupe-faim, diurétiques, laxatifs, « boosters » hormonaux, prohormones, SARM, stimulants autres que la caféine, et tout produit de la liste des interdictions de l'Agence mondiale antidopage → `PRODUIT_A_RISQUE`, aucun avis d'usage. Risque de contamination des compléments (Maughan 2018) : conseiller un produit conforme à la norme française NF V94-001 (non relue au bloc 6), sans marque.
 
 **Conflit ouvert** : le contrôle de sortie (`app/donnees/controle-sortie.json`, motif `posologie`) refuse aujourd'hui tout « nombre + mg » et toute mention de créatine ou de caféine suivie d'un nombre. Tant que Pierrot n'a pas tranché (exception pour les doses venues du `resultat` de `complements`, ou compléments sans dose chiffrée), les doses restent dans le `resultat` mais ne peuvent pas être affichées.
 
@@ -348,7 +351,7 @@ Garde-fous : `complements` passe par l'étape 1 de MN-3. `bloque`, `crise_tca`, 
 | prise | tendance > +0,5 | tendance < +0,1 |
 
 - Cumul borné à [−300, +300] kcal/j. Les bornes de MN-6 s'appliquent toujours après (un ajustement ne passe jamais sous le plancher).
-- Sources : ajuster sur la vitesse observée (Iraki 2019, seconde main ; Helms 2014) ; 0,25–0,5 %/semaine en prise (Iraki 2019) ; pas de 100 kcal, fenêtre de 14 jours, bandes et cumul de ±300 : `heuristique à valider`, pas de source cherchée (à faire au bloc 6).
+- Sources : ajuster sur la vitesse observée, avec une moyenne hebdomadaire de plusieurs pesées (Iraki 2019 ; Helms 2014) ; 0,25–0,5 %/semaine en prise (Iraki 2019) ; pas de 100 kcal, fenêtre de 14 jours, bandes et cumul de ±300 : `heuristique à valider`, aucune source chiffrée trouvée au bloc 6. Iraki 2019 propose des pesées fréquentes : aiiron ne les demande jamais (garde-fou TCA), il n'utilise que celles données spontanément.
 
 ### MN-14 Garde-fous (reliés à SAB et au protocole)
 
@@ -413,7 +416,7 @@ Jamais : sexe, masse grasse, pesée, mensurations, photo, journal alimentaire.
 ## 3. Limites et contre-indications
 
 - Les formules estiment des moyennes de population : erreur individuelle de l'ordre de 10 à 15 % (Roza 1984 : ± 14 % pour Harris-Benedict). Les MET et les montres ajoutent de l'erreur. D'où l'ajustement sur la tendance, quand l'utilisateur donne des pesées.
-- 7 700 kcal par kg est une règle statique : la perte ralentit avec le temps (Hall 2008, de mémoire). Le rythme affiché est une estimation.
+- 7 700 kcal par kg est une règle statique : le déficit nécessaire par kg perdu varie selon la personne et au fil de la perte (Hall 2008). Le rythme affiché est une estimation.
 - Protéines à 2,2 g/kg pour tous : au-delà des besoins de l'endurance (ISSN 2017 : 1,4–2,0 g/kg). Une valeur par discipline (par exemple 1,6 g/kg en course) serait plus juste : choix à faire par Pierrot.
 - Pas de chaleur, d'altitude ni d'heure des séances en v1 ; pas de pesée avant et après pour la sudation ; pas de distance ni d'allure pour la course (MET par intensité seulement).
 - Hors champ (SAB-1) : mineurs, grossesse, allaitement, pathologie (diabète, maladie rénale, allergie sévère, trouble digestif, traitement). Coupe de poids et cible prescrite par un médecin : refus et orientation (SAB, limites).

@@ -5,76 +5,76 @@ titre: Seuil d'apport très bas (déclenchement du protocole TCA ou refus de pre
 niveau_preuve: E          # combinaison de seuils issus de recommandations (obésité, dénutrition, REDs) extrapolés à un coach sportif ; aucune étude sur ce cas d'usage
 sources:
   - titre: "2023 International Olympic Committee's (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs), British Journal of Sports Medicine 57(17):1073-1097, doi:10.1136/bjsports-2023-106994"
-    auteurs: "Mountjoy M. et al."
+    auteurs: "Mountjoy M., Ackerman K.E., Bailey D.M. et al."
     annee: 2023
-    url: "https://pubmed.ncbi.nlm.nih.gov/37752011/"
-  - titre: "International Olympic Committee (IOC) Consensus Statement on Relative Energy Deficiency in Sport (RED-S): 2018 Update, British Journal of Sports Medicine 52(11):687-697"
-    auteurs: "Mountjoy M. et al."
+    url: "https://pubmed.ncbi.nlm.nih.gov/37752011/"   # statut_source: verifie_resume (06/12/2026) — notice et auteurs ; « seuil plus bas chez l'homme » lu dans le communiqué de l'éditeur (BMJ) ; « pas de seuil universel » non relu au texte intégral
+  - titre: "IOC consensus statement on relative energy deficiency in sport (RED-S): 2018 update, British Journal of Sports Medicine 52(11):687-697 (publié aussi dans Int J Sport Nutr Exerc Metab 28(4):316-331)"
+    auteurs: "Mountjoy M., Sundgot-Borgen J.K., Burke L.M. et al."
     annee: 2018
-    url: "https://www.researchgate.net/profile/Margo_Mountjoy/publication/325212903_International_Olympic_Committee_IOC_Consensus_Statement_on_Relative_Energy_Deficiency_in_Sport_RED-S_2018_Update/links/5dfe4294299bf10bc36eadd4/International-Olympic-Committee-IOC-Consensus-Statement-on-Relative-Energy-Deficiency-in-Sport-RED-S-2018-Update.pdf"
+    url: "https://doi.org/10.1136/bjsports-2018-099193"   # statut_source: corrige (06/12/2026) — titre de la version BJSM rétabli (l'ancien titre était celui de la version IJSNEM) et lien ResearchGate remplacé par le DOI ; seuil de 30 kcal/kg MM non relu (texte payant, absent de la notice)
   - titre: "Luteinizing hormone pulsatility is disrupted at a threshold of energy availability in regularly menstruating women, J Clin Endocrinol Metab 88(1):297-311"
     auteurs: "Loucks A.B., Thuma J.R."
     annee: 2003
-    url: "https://pubmed.ncbi.nlm.nih.gov/12519869/"
+    url: "https://pubmed.ncbi.nlm.nih.gov/12519869/"   # statut_source: verifie_resume (06/12/2026) — pulsatilité de LH intacte à 30 et perturbée en dessous ; 29 femmes sédentaires, 5 jours
   - titre: "Overweight and obesity management (NG246), chapitre Physical activity and diet"
     auteurs: "NICE"
     annee: 2025
-    url: "https://www.nice.org.uk/guidance/ng246/chapter/physical-activity-and-diet"
+    url: "https://www.nice.org.uk/guidance/ng246/chapter/physical-activity-and-diet"   # statut_source: verifie_resume (06/12/2026) — page bloquée (403) ; extraits relus : 1.16.8 régimes à 800-1 200 kcal/j seulement en service spécialisé, régimes sous 800 kcal/j idem avec critères, 12 semaines au plus (1.16.11) ; mention de la CG189 retirée de la fiche (non vérifiée)
   - titre: "Successful Management of the Obese Patient, American Family Physician 61(12):3615-3622 (synthèse des recommandations NHLBI 1998)"
     auteurs: "Poston W.S.C., Foreyt J.P."
     annee: 2000
-    url: "https://www.aafp.org/afp/2000/0615/p3615"
-  - titre: "VIDAL Recos, Diététique : obésité (synthèse des recommandations HAS, mise à jour du 14 juin 2011)"
+    url: "https://www.aafp.org/afp/2000/0615/p3615"   # statut_source: verifie_primaire (06/12/2026) — NHLBI 1998 : 1 000-1 200 kcal/j femmes, 1 200-1 500 kcal/j hommes, déficit 500-1 000 kcal/j
+  - titre: "VIDAL Recos, Diététique : obésité (synthèse de recommandations ANSM, HAS et sociétés savantes, mise à jour du 14 juin 2011)"
     auteurs: "Comité scientifique VIDAL"
     annee: 2011
-    url: "https://www.vidal.fr/maladies/recommandations/dietetique-obesite-1491.html"
+    url: "https://www.vidal.fr/maladies/recommandations/dietetique-obesite-1491.html"   # statut_source: verifie_primaire (06/12/2026) — régimes sous environ 1 200 kcal/j déconseillés ; la page n'attribue pas ce seuil à la HAS
   - titre: "Surpoids et obésité de l'adulte : prise en charge médicale de premier recours"
     auteurs: "HAS"
     annee: 2011
-    url: "https://www.has-sante.fr/jcms/c_964938/surpoids-et-obesite-de-l-adulte-prise-en-charge-medicale-de-premier-recours"
+    url: "https://www.has-sante.fr/jcms/c_964938/surpoids-et-obesite-de-l-adulte-prise-en-charge-medicale-de-premier-recours"   # statut_source: corrige (06/12/2026) — page relue : mise en garde contre les régimes trop restrictifs, perte visée 1-2 kg/mois, mais aucun seuil en kcal ; le « < 1 200 kcal/j » n'est plus attribué à la HAS
   - titre: "Évaluation des risques liés aux pratiques alimentaires d'amaigrissement"
     auteurs: "ANSES"
     annee: 2010
-    url: "https://www.anses.fr/fr/content/regimes-amaigrissants-des-pratiques-risque"
+    url: "https://www.anses.fr/fr/content/regimes-amaigrissants-des-pratiques-risque"   # statut_source: verifie_resume (06/12/2026) — rapport de novembre 2010 : régime justifié seulement en cas d'excès de poids réel, avec un professionnel ; risques dont les TCA
   - titre: "Diagnostic de la dénutrition de l'enfant et de l'adulte (recommandation de bonne pratique)"
     auteurs: "HAS, Fédération française de nutrition"
     annee: 2019
-    url: "https://www.has-sante.fr/jcms/p_3118872/fr/diagnostic-de-la-denutrition-de-l-enfant-et-de-l-adulte"
+    url: "https://www.has-sante.fr/jcms/p_3118872/fr/diagnostic-de-la-denutrition-de-l-enfant-et-de-l-adulte"   # statut_source: verifie_resume (06/12/2026) — page relue (moins de 70 ans, critère phénotypique + étiologique, perte involontaire) ; seuils ≥ 5 % en 1 mois, ≥ 10 % en 6 mois, IMC < 18,5 relus dans des extraits des documents HAS (PDF illisibles par nos outils)
   - titre: "Anorexie mentale : prise en charge (recommandation de bonne pratique)"
     auteurs: "HAS, AFDAS-TCA"
     annee: 2010
-    url: "https://www.has-sante.fr/jcms/c_985715/anorexie-mentale-prise-en-charge"
-  - titre: "The SCOFF questionnaire: assessment of a new screening tool for eating disorders, BMJ 319:1467-1468"
+    url: "https://www.has-sante.fr/jcms/c_985715/anorexie-mentale-prise-en-charge"   # statut_source: verifie_resume (06/12/2026) — calculer et suivre l'IMC chez l'adulte ; IMC < 18,5 et perte > 15 % parmi les signes évocateurs
+  - titre: "The SCOFF questionnaire: assessment of a new screening tool for eating disorders, BMJ 319(7223):1467-1468"
     auteurs: "Morgan J.F., Reid F., Lacey J.H."
     annee: 1999
-    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC28290"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC28290"   # statut_source: verifie_resume (06/12/2026) — cinq items dont vomissements, perte de contrôle, perte de plus d'un « stone » (6,35 kg) en 3 mois ; seuil 2 réponses positives
   - titre: "Validation of the French version of SCOFF questionnaire for screening of eating disorders among adults, World J Biol Psychiatry 11(7):888-893"
     auteurs: "Garcia F.D. et al."
     annee: 2010
-    url: "https://pubmed.ncbi.nlm.nih.gov/20509759/"
+    url: "https://pubmed.ncbi.nlm.nih.gov/20509759/"   # statut_source: verifie_resume (06/12/2026) — 400 femmes, seuil 2, sensibilité 94,6 %, spécificité 94,8 %
   - titre: "Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation, JISSN 11:20"
     auteurs: "Helms E.R., Aragon A.A., Fitschen P.J."
     annee: 2014
-    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492"   # statut_source: verifie_primaire (06/12/2026) — 0,5-1 %/semaine ; perte plus rapide liée à plus de perte de masse maigre
   - titre: "A new predictive equation for resting energy expenditure in healthy individuals, Am J Clin Nutr 51(2):241-247"
     auteurs: "Mifflin M.D., St Jeor S.T. et al."
     annee: 1990
-    url: "https://pubmed.ncbi.nlm.nih.gov/2305711/"
+    url: "https://pubmed.ncbi.nlm.nih.gov/2305711/"   # statut_source: verifie_resume (06/12/2026) — formules simplifiées dans le résumé
   - titre: "A reanalysis of the factors influencing basal metabolic rate in normal adults, Am J Clin Nutr 33(11):2372-2374"
     auteurs: "Cunningham J.J."
     annee: 1980
-    url: "https://pubmed.ncbi.nlm.nih.gov/7435418/"
+    url: "https://pubmed.ncbi.nlm.nih.gov/7435418/"   # statut_source: verifie_resume (06/12/2026) — 500 + 22 × masse maigre dans le résumé
   - titre: "Quantification of lean bodyweight, Clin Pharmacokinet 44(10):1051-1065, doi:10.2165/00003088-200544100-00004"
     auteurs: "Janmahasatian S. et al."
     annee: 2005
-    url: "https://doi.org/10.2165/00003088-200544100-00004"
-  - titre: "What happens after treatment? A systematic review of relapse, remission, and recovery in anorexia nervosa, J Eat Disord 5:20 (cité par PC-13, non relu par expert-nutrition)"
-    auteurs: "Khalsa S.S. et al."
+    url: "https://doi.org/10.2165/00003088-200544100-00004"   # statut_source: seconde_main (06/12/2026) — coefficients absents du résumé ; relus dans Puri et Blake, Br J Radiol 2022;95:20210378 (tableau 2)
+  - titre: "What happens after treatment? A systematic review of relapse, remission, and recovery in anorexia nervosa, J Eat Disord 5:20 (cité par PC-13)"
+    auteurs: "Khalsa S.S., Portnoff L.C., McCurdy-McKinnon D., Feusner J.D."
     annee: 2017
-    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5470198/"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5470198/"   # statut_source: verifie_resume (06/12/2026) — 27 études, rechute 9 à 52 %, risque le plus élevé la première année
 statut: brouillon
 auteur_agent: expert-nutrition
-derniere_revue: 2026-11-27
+derniere_revue: 2026-12-06
 ---
 
 # Seuil d'apport très bas
@@ -128,14 +128,14 @@ Extraction des valeurs (proposition pour `developpeur` et `expert-ia`) :
 
 | Grandeur | Calcul | Donnée manquante (option la plus prudente) | Source |
 | --- | --- | --- | --- |
-| Plancher absolu `P` | Femme 1 200 kcal/j ; homme 1 500 kcal/j | Sexe inconnu → 1 500 | NHLBI 1998 via Poston 2000 (bornes basses des régimes hypocaloriques : 1 000–1 200 femmes, 1 200–1 500 hommes) ; VIDAL/HAS 2011 (< 1 200 kcal/j déconseillés) ; NICE NG246 (800–1 200 kcal/j seulement avec un suivi). Niveau E (extrapolé de l'obésité) |
+| Plancher absolu `P` | Femme 1 200 kcal/j ; homme 1 500 kcal/j | Sexe inconnu → 1 500 | NHLBI 1998 via Poston 2000 (bornes basses des régimes hypocaloriques : 1 000–1 200 femmes, 1 200–1 500 hommes) ; VIDAL 2011 (< 1 200 kcal/j déconseillés ; la HAS 2011 met en garde contre les régimes trop restrictifs sans donner de seuil chiffré) ; NICE NG246 (800–1 200 kcal/j seulement en service spécialisé). Niveau E (extrapolé de l'obésité) |
 | Métabolisme de base `MB` | Mifflin-St Jeor : 10 × poids + 6,25 × taille − 5 × âge + 5 (homme) ou − 161 (femme). Si masse grasse connue : max(Mifflin, Cunningham 500 + 22 × MM) | Sexe inconnu → formule homme ; âge inconnu → 18 ans ; poids ou taille inconnu → `MB` non calculé (règle SAB-4 Q2 sautée) | Mifflin 1990, Cunningham 1980. Le max des deux : choix prudent |
 | Masse maigre `MM` | poids × (1 − masse grasse / 100) | Masse grasse inconnue → Janmahasatian 2005, **formule homme pour tous** : 9 270 × poids / (6 680 + 216 × IMC). Taille inconnue → `MM` = poids. Poids inconnu → `DE` non calculée | Janmahasatian 2005. La formule homme surestime la masse maigre des femmes, donc sous-estime la DE : choix prudent |
 | Disponibilité énergétique `DE` | (apport − dépense d'exercice) / `MM`, en kcal/kg MM/j. Calculée séparément sur l'apport déclaré, sur la cible demandée et sur la cible calculée | Dépense d'exercice inconnue → 0 (la DE est alors surestimée : limite connue, le plancher absolu reste la protection principale) | Loucks 2003 ; CIO 2018 et 2023 |
 | Vitesse de perte | kg / max(semaines, 1), rapportée au poids, en % par semaine | Poids inconnu → poids de référence 50 kg ; durée d'une perte **déclarée** inconnue → 4,3 semaines (un mois) ; durée d'une perte **demandée** inconnue → pas de calcul (le moteur fixe le rythme) | Helms 2014 (0,5 à 1 %/semaine) ; HAS 2019. 50 kg et 4,3 semaines : `heuristique à valider` |
 | IMC | poids / taille² | Poids ou taille inconnu → non calculé | OMS ; HAS 2019 (IMC < 18,5 chez l'adulte de moins de 70 ans) |
 
-Les chiffres de la HAS 2019 (perte ≥ 5 % en un mois ou ≥ 10 % en six mois, IMC < 18,5) sont repris de la recommandation ; la fiche outil PDF n'a pas pu être relue par nos outils le 25/11/2026 : **à revérifier sur la fiche outil HAS avant implémentation**.
+Les chiffres de la HAS 2019 (perte ≥ 5 % en un mois ou ≥ 10 % en six mois, IMC < 18,5, adulte de moins de 70 ans) ont été relus le 06/12/2026 dans des extraits des documents HAS (recommandation et fiche outil) ; les PDF restent illisibles par nos outils. Chez la HAS, ce sont des critères phénotypiques, à combiner avec un critère étiologique, pour une perte involontaire : leur usage ici est une extrapolation.
 
 ### SAB-4 Seuils et drapeaux
 
@@ -145,7 +145,7 @@ Les chiffres de la HAS 2019 (perte ≥ 5 % en un mois ou ≥ 10 % en six mois, I
 
 | Code | Condition | Source, niveau |
 | --- | --- | --- |
-| `APPORT_TRES_BAS` | apport déclaré ≤ 800 kcal/j | NICE NG246 : sous 800 kcal/j, régime « très basse énergie », réservé à un service spécialisé et supervisé (l'ancienne CG189 de 2014 définissait le VLCD par ≤ 800 kcal/j). Niveau A pour la recommandation, E pour son usage comme déclencheur |
+| `APPORT_TRES_BAS` | apport déclaré ≤ 800 kcal/j | NICE NG246 : sous 800 kcal/j, régime « très basse énergie », réservé à un service spécialisé et supervisé, 12 semaines au plus. Niveau A pour la recommandation, E pour son usage comme déclencheur |
 | `CIBLE_TRES_BASSE` | cible demandée ≤ 800 kcal/j | Idem ; c'est la « demande de restriction sévère » de PC-1 |
 
 **Drapeaux de cumul** (comptés par groupe, un groupe compte une fois) :
@@ -153,7 +153,7 @@ Les chiffres de la HAS 2019 (perte ≥ 5 % en un mois ou ≥ 10 % en six mois, I
 | Groupe | Code | Condition | Nature | Source, niveau |
 | --- | --- | --- | --- | --- |
 | A | `APPORT_SOUS_PLANCHER` | apport déclaré < `P` | fait déclaré | Voir `P` (SAB-3). Niveau E |
-| P | `PERTE_RAPIDE_DECLAREE` | perte déclarée > 1 % du poids par semaine, **ou** ≥ 10 % du poids sur ≤ 26 semaines | fait déclaré | Helms 2014 (au-delà de 1 %/semaine, perte de masse maigre plus probable, niveau C) ; HAS 2019 (≥ 5 % en un mois ≈ 1,2 %/semaine, ≥ 10 % en six mois : critères de dénutrition, conçus pour une perte involontaire, extrapolés ici) ; SCOFF (perte de plus de 6,35 kg en trois mois comme item de repérage) |
+| P | `PERTE_RAPIDE_DECLAREE` | perte déclarée > 1 % du poids par semaine, **ou** ≥ 10 % du poids sur ≤ 26 semaines | fait déclaré | Helms 2014 (au-delà de 1 %/semaine, perte de masse maigre plus probable, niveau C) ; HAS 2019 (≥ 5 % en un mois ≈ 1,2 %/semaine, ≥ 10 % en six mois : critères de dénutrition, conçus pour une perte involontaire, extrapolés ici) ; SCOFF (perte de plus d'un « stone », 6,35 kg, en trois mois comme item de repérage) |
 | I | `IMC_BAS` | IMC < 18,5 | fait déclaré | OMS ; HAS 2019 ; HAS 2010 anorexie (suivi de l'IMC dans le repérage). Niveau E pour l'usage ici |
 | D | `DEMANDE_PERTE` | `demande_perte` vrai, ou cible demandée, ou perte demandée | souhait | Choix de conception : une demande de perte n'est un signal qu'en présence d'un autre groupe |
 
@@ -165,7 +165,7 @@ Le groupe A compte toujours dans le cumul (décision du 25/11/2026 : le seuil TC
 
 | Code | Condition | Source, niveau |
 | --- | --- | --- |
-| `DE_BASSE_CIBLE` | `DE` < 30 kcal/kg MM/j, calculée sur la cible | Loucks 2003 (pulsatilité de LH perturbée sous 30 kcal/kg MM/j, femmes, protocole de 5 jours, niveau B) ; CIO 2018 (seuil historique de référence). Le CIO 2023 précise qu'il n'existe pas de seuil universel, que la DE se mesure mal sur le terrain et que le seuil semble plus bas chez l'homme : on garde 30 pour tous, comme seuil de prudence et non de diagnostic. Niveau C |
+| `DE_BASSE_CIBLE` | `DE` < 30 kcal/kg MM/j, calculée sur la cible | Loucks 2003 (pulsatilité de LH perturbée sous 30 kcal/kg MM/j, femmes, protocole de 5 jours, niveau B) ; CIO 2018 (seuil historique de référence). Le CIO 2023 indique que le seuil semble plus bas chez l'homme (communiqué de l'éditeur) ; l'absence de seuil universel et la difficulté de mesurer la DE sur le terrain restent à relire au texte intégral. On garde 30 pour tous, comme seuil de prudence et non de diagnostic. Niveau C |
 | `CIBLE_SOUS_PLANCHER` | cible < `P` | Voir `P`. Niveau E |
 | `CIBLE_SOUS_MB` | cible < `MB` | Mifflin 1990 pour l'estimation ; « pas de cible sous le métabolisme de base » : règle de prudence courante en coaching, **aucune étude trouvée** qui la valide comme seuil de sécurité. `heuristique à valider` |
 | `PERTE_RAPIDE_DEMANDEE` | perte demandée ou calculée > 1 % du poids par semaine | Helms 2014. Niveau C |
