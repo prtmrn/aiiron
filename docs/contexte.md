@@ -140,6 +140,11 @@ Chemins relatifs à `knowledge/`. Les références complètes sont dans les fich
 - Jeton d'envoi nommé `WHATSAPP_ACCESS_TOKEN` (au lieu de `WHATSAPP_TOKEN` dans `docs/architecture.md` §8.3).
 - Idempotence et files en mémoire : numéro de test seulement. Magasin : un fichier par expéditeur (`app/local/whatsapp/<HMAC>.json`) via la persistance du bloc 3, branché à la fusion (l'état de crise survit au redémarrage).
 
+### Choix techniques mineurs : vérification des sources (bloc 6, 03–06/12/2026)
+- Statut par source : commentaire `# statut_source: verifie_primaire | verifie_resume | seconde_main | corrige | non_retrouve (JJ/MM/AAAA)` en fin de ligne `url:` des fiches ; dans les modèles JSON (sans commentaires), clé `statut_source` (décrite dans `knowledge/modeles/README.md`). Les modèles force n'ont pas encore la clé : statuts dans le rapport d'expert-force, à reporter.
+- Aucune règle chiffrée du moteur changée, sauf CH-3 course (ACWR `≥ 1,5` au lieu de `> 1,5`, texte de Gabbett 2016 ; moteur course pas encore codé). Les règles dont la source ne dit pas le chiffre passent en « heuristique à valider » sans changer de valeur (prudent : rien ne bouge avant décision).
+- Lectures au texte intégral manquantes (payant ou PDF illisible) : listées dans chaque fiche ; « vérifié » veut dire lu par l'outil web d'un agent, pas par un humain.
+
 ### Décisions du 26/11/2026 : crise, identité, textes
 - Danger immédiat (niveau 3) jamais rétrogradé par un contexte sportif : validé, faux positif assumé (« je suis sur le pont, je finis mon footing »).
 - Checklist de lancement : orientation 3919 et 17 pour les violences, drapeau discret pour un antécédent de TCA déclaré, profil échappé avant toute donnée réelle.
