@@ -7,42 +7,42 @@ sources:
   - titre: "Acute effects of dynamic stretching on muscle flexibility and performance: an analysis of the current literature"
     auteurs: "Opplert J, Babault N."
     annee: 2018
-    url: "https://doi.org/10.1007/s40279-017-0797-9"
+    url: "https://doi.org/10.1007/s40279-017-0797-9" # statut_source: verifie_resume (03/12/2026) Sports Med 48(2):299-325, PMID 29063454 ; dynamique contrôlé : amplitude et performance neutres ou améliorées, balistique moins favorable ; aucun volume recommandé
   - titre: "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review"
     auteurs: "Behm DG, Blazevich AJ, Kay AD, McHugh M."
     annee: 2016
-    url: "https://doi.org/10.1139/apnm-2015-0235"
+    url: "https://doi.org/10.1139/apnm-2015-0235" # statut_source: verifie_resume (03/12/2026) Appl Physiol Nutr Metab 41(1):1-11, PMID 26642915 ; tous les types d'étirement augmentent l'amplitude, en général pour moins de 30 min ; baisse de 1,1 % sous 60 s lue dans Chaabene 2019
   - titre: "American College of Sports Medicine position stand. Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults: guidance for prescribing exercise"
     auteurs: "Garber CE, Blissmer B, Deschenes MR, et al."
     annee: 2011
-    url: "https://doi.org/10.1249/MSS.0b013e318213fefb"
+    url: "https://doi.org/10.1249/MSS.0b013e318213fefb" # statut_source: verifie_resume (03/12/2026) Med Sci Sports Exerc 43(7):1334-1359, PMID 21694556 ; ≥ 2 j/sem, 60 s cumulées par exercice ; maintien de 10-30 s confirmé par la mise à jour ACSM de 2021, texte intégral payant
   - titre: "A meta-analysis of the effects of foam rolling on performance and recovery"
     auteurs: "Wiewelhove T, Döweling A, Schneider C, et al."
     annee: 2019
-    url: "https://doi.org/10.3389/fphys.2019.00376"
+    url: "https://doi.org/10.3389/fphys.2019.00376" # statut_source: verifie_primaire (03/12/2026) Front Physiol 10:376 ; effets petits ou négligeables, pas de baisse globale de performance avant l'effort ; aucune durée recommandée par zone (30-60 s de MOB-5 = heuristique)
   - titre: "A review of the acute effects of static and dynamic stretching on performance"
     auteurs: "Behm DG, Chaouachi A."
     annee: 2011
-    url: "https://doi.org/10.1007/s00421-011-1879-2"
+    url: "https://doi.org/10.1007/s00421-011-1879-2" # statut_source: verifie_resume (03/12/2026) Eur J Appl Physiol 111(11):2633-2651, PMID 21373870 ; dynamique neutre ou favorable, échauffement aérobie puis dynamique ample puis spécifique
   - titre: "The effect of warm-ups incorporating different volumes of dynamic stretching on 10- and 20-m sprint performance in highly trained male athletes"
     auteurs: "Turki O, Chaouachi A, Behm DG, et al."
     annee: 2012
-    url: "https://doi.org/10.1519/JSC.0b013e31821ef846"
+    url: "https://doi.org/10.1519/JSC.0b013e31821ef846" # statut_source: verifie_resume (03/12/2026) J Strength Cond Res 26(1):63-72, PMID 22158260 ; 1 et 2 séries d'environ 14 reps : 20 m plus rapide (-2,6 %), 3 séries : plus lent (+2,6 %), 10 m inchangé
   - titre: "Acute effects of different volumes of dynamic stretching on vertical jump performance, flexibility and muscular endurance"
     auteurs: "Ryan ED, Everett KL, Smith DB, et al."
     annee: 2014
-    url: "https://doi.org/10.1111/cpf.12122"
+    url: "https://doi.org/10.1111/cpf.12122" # statut_source: verifie_resume (03/12/2026) Clin Physiol Funct Imaging 34(6):485-492, PMID 24438386 ; routines de 6,7 et 12,1 min : même gain de détente et de souplesse, la plus longue baisse l'endurance musculaire
   - titre: "RAMP warm-ups: more than simply short-term preparation"
     auteurs: "Jeffreys I."
     annee: 2017
-    url: "https://cdn.uksca.org.uk/assets/pdfs/UkscaIqPdfs/ramp-warmups-more-than-simply-shortterm-preparation-636825390373342631.pdf"
+    url: "https://cdn.uksca.org.uk/assets/pdfs/UkscaIqPdfs/ramp-warmups-more-than-simply-shortterm-preparation-636825390373342631.pdf" # statut_source: verifie_primaire (03/12/2026) Professional Strength & Conditioning n° 44, mars 2017, p. 17-24 ; mobilisation dynamique par schémas (squat, fente, appui sur une jambe, gainage, atteinte), activation intégrée, activation ciblée seulement pour des besoins précis
   - titre: "Effect of acute static stretch on maximal muscle performance: a systematic review"
     auteurs: "Kay AD, Blazevich AJ."
     annee: 2012
-    url: "https://doi.org/10.1249/MSS.0b013e318225cb27"
+    url: "https://doi.org/10.1249/MSS.0b013e318225cb27" # statut_source: verifie_resume (03/12/2026) Med Sci Sports Exerc 44(1):154-164, PMID 21659901 ; < 30 s sans effet notable sur la performance maximale
 statut: brouillon
 auteur_agent: expert-sante-physique
-derniere_revue: 2026-11-25
+derniere_revue: 2026-12-03
 ---
 
 ## Principe
@@ -58,7 +58,7 @@ La mobilité est découpée en modules par articulation, réutilisés par toutes
 | MOB-2 | Maintiens statiques des modules `-autonome` : 2 × 30 s par côté, tension nette mais jamais douloureuse. | Garber 2011 (10–30 s par maintien, 60 s cumulées par exercice) |
 | MOB-3 | Routine de mobilité autonome (jour de repos ou séance dédiée) : 5 à 15 min, 10 min par défaut. On prend les modules `-autonome` des zones raides déclarées par l'utilisateur, 3 modules au plus ; sans zone déclarée : hanche + thoracique + cheville. | Skill `seance-complete` ; choix des modules validé par Pierrot le 25/11/2026 |
 | MOB-4 | Fréquence conseillée des routines autonomes : au moins 2 à 3 jours par semaine pour un objectif de souplesse. | Garber 2011 |
-| MOB-5 | Auto-massage au rouleau : facultatif, 30 à 60 s par zone, avant la mobilité dynamique ou dans une routine autonome. Ne remplace ni le cardio ni la préparation spécifique. | Wiewelhove 2019 ; durée validée par Pierrot le 25/11/2026 |
+| MOB-5 | Auto-massage au rouleau : facultatif, 30 à 60 s par zone, avant la mobilité dynamique ou dans une routine autonome. Ne remplace ni le cardio ni la préparation spécifique. | Wiewelhove 2019 (effets petits, pas de baisse de performance) ; durée de 30 à 60 s : Wiewelhove 2019 n'en recommande aucune, heuristique de coach, validée par Pierrot le 25/11/2026 |
 
 ```json
 {

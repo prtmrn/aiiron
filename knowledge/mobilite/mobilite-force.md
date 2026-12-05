@@ -7,18 +7,18 @@ sources:
   - titre: "Acute effects of dynamic stretching on muscle flexibility and performance: an analysis of the current literature"
     auteurs: "Opplert J, Babault N."
     annee: 2018
-    url: "https://doi.org/10.1007/s40279-017-0797-9"
+    url: "https://doi.org/10.1007/s40279-017-0797-9" # statut_source: verifie_resume (03/12/2026) Sports Med 48(2):299-325, PMID 29063454 ; dynamique contrôlé : amplitude et performance neutres ou améliorées
   - titre: "American College of Sports Medicine position stand. Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults: guidance for prescribing exercise"
     auteurs: "Garber CE, Blissmer B, Deschenes MR, et al."
     annee: 2011
-    url: "https://doi.org/10.1249/MSS.0b013e318213fefb"
+    url: "https://doi.org/10.1249/MSS.0b013e318213fefb" # statut_source: verifie_resume (03/12/2026) Med Sci Sports Exerc 43(7):1334-1359, PMID 21694556 ; souplesse : ≥ 2 j/sem, 60 s cumulées par exercice ; texte intégral payant
   - titre: "Lower extremity strength and the range of motion in relation to squat depth"
     auteurs: "Kim SH, Kwon OY, Park KN, Jeon IC, Weon JH."
     annee: 2015
-    url: "https://doi.org/10.1515/hukin-2015-0007"
+    url: "https://doi.org/10.1515/hukin-2015-0007" # statut_source: verifie_resume (03/12/2026) J Hum Kinet 45:59-69, PMC4415844 ; 101 adultes, hommes : flexion dorsale genou fléchi et flexion de hanche liées à la profondeur, femmes : flexion dorsale genou tendu et force des releveurs ; étude transversale
 statut: brouillon
 auteur_agent: expert-sante-physique
-derniere_revue: 2026-11-25
+derniere_revue: 2026-12-03
 ---
 
 ## Principe

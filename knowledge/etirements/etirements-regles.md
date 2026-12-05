@@ -7,42 +7,42 @@ sources:
   - titre: "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review"
     auteurs: "Behm DG, Blazevich AJ, Kay AD, McHugh M."
     annee: 2016
-    url: "https://doi.org/10.1139/apnm-2015-0235"
+    url: "https://doi.org/10.1139/apnm-2015-0235" # statut_source: verifie_resume (03/12/2026) Appl Physiol Nutr Metab 41(1):1-11, PMID 26642915 ; baisse petite à modérée après statique, gain d'amplitude, effet possible sur les blessures musculaires ; chiffres 1,1 % (< 60 s) et 4,6 % (≥ 60 s) lus dans Chaabene 2019 (texte intégral), le texte de Behm est payant
   - titre: "Effect of acute static stretch on maximal muscle performance: a systematic review"
     auteurs: "Kay AD, Blazevich AJ."
     annee: 2012
-    url: "https://doi.org/10.1249/MSS.0b013e318225cb27"
+    url: "https://doi.org/10.1249/MSS.0b013e318225cb27" # statut_source: verifie_resume (03/12/2026) Med Sci Sports Exerc 44(1):154-164, PMID 21659901 ; < 30 s sans effet notable, 30-45 s sans effet significatif, baisse plus probable à ≥ 60 s ; moyenne de 7,5 % lue dans Chaabene 2019
   - titre: "Acute effects of static stretching on muscle strength and power: an attempt to clarify previous caveats"
     auteurs: "Chaabene H, Behm DG, Negra Y, Granacher U."
     annee: 2019
-    url: "https://doi.org/10.3389/fphys.2019.01468"
+    url: "https://doi.org/10.3389/fphys.2019.01468" # statut_source: verifie_primaire (03/12/2026) Front Physiol 10:1468 ; ≤ 60 s par groupe : baisse triviale (1-2 %), > 60 s : 4,0-7,5 %, effet effacé par un échauffement dynamique complet, possible baisse du risque de blessure musculo-tendineuse
   - titre: "Acute effects of dynamic stretching on muscle flexibility and performance: an analysis of the current literature"
     auteurs: "Opplert J, Babault N."
     annee: 2018
-    url: "https://doi.org/10.1007/s40279-017-0797-9"
+    url: "https://doi.org/10.1007/s40279-017-0797-9" # statut_source: verifie_resume (03/12/2026) Sports Med 48(2):299-325, PMID 29063454 ; dynamique contrôlé : amplitude et performance neutres ou améliorées, balistique moins favorable
   - titre: "American College of Sports Medicine position stand. Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults: guidance for prescribing exercise"
     auteurs: "Garber CE, Blissmer B, Deschenes MR, et al."
     annee: 2011
-    url: "https://doi.org/10.1249/MSS.0b013e318213fefb"
+    url: "https://doi.org/10.1249/MSS.0b013e318213fefb" # statut_source: verifie_resume (03/12/2026) Med Sci Sports Exerc 43(7):1334-1359, PMID 21694556 ; résumé : ≥ 2 j/sem, 60 s cumulées par exercice ; maintien de 10-30 s jusqu'à la tension ou une légère gêne confirmé par la mise à jour ACSM de 2021 (acsm.org), texte intégral payant
   - titre: "The effectiveness of post-exercise stretching in short-term and delayed recovery of strength, range of motion and delayed onset muscle soreness: a systematic review and meta-analysis of randomized controlled trials"
     auteurs: "Afonso J, Clemente FM, Nakamura FY, et al."
     annee: 2021
-    url: "https://doi.org/10.3389/fphys.2021.677581"
+    url: "https://doi.org/10.3389/fphys.2021.677581" # statut_source: verifie_primaire (03/12/2026) Front Physiol 12:677581 ; aucun effet sur la récupération de la force ni sur les courbatures à 24-72 h, confiance très faible
   - titre: "Stretching to prevent or reduce muscle soreness after exercise"
     auteurs: "Herbert RD, de Noronha M, Kamper SJ."
     annee: 2011
-    url: "https://doi.org/10.1002/14651858.CD004577.pub3"
+    url: "https://doi.org/10.1002/14651858.CD004577.pub3" # statut_source: verifie_resume (03/12/2026) Cochrane 2011(7):CD004577, PMID 21735398 ; pas de réduction cliniquement utile des courbatures
   - titre: "The effectiveness of exercise interventions to prevent sports injuries: a systematic review and meta-analysis of randomised controlled trials"
     auteurs: "Lauersen JB, Bertelsen DM, Andersen LB."
     annee: 2014
-    url: "https://doi.org/10.1136/bjsports-2013-092538"
+    url: "https://doi.org/10.1136/bjsports-2013-092538" # statut_source: verifie_resume (03/12/2026) Br J Sports Med 48(11):871-877, PMID 24100287 ; étirements RR 0,96 (non significatif), renforcement RR 0,32
   - titre: "Do we need a cool-down after exercise? A narrative review of the psychophysiological effects and the effects on performance, injuries and the long-term adaptive response"
     auteurs: "Van Hooren B, Peake JM."
     annee: 2018
-    url: "https://doi.org/10.1007/s40279-018-0916-2"
+    url: "https://doi.org/10.1007/s40279-018-0916-2" # statut_source: corrige (03/12/2026) texte intégral relu (Sports Med 48(7):1575-1595, PMC5999142) ; retour au calme actif largement inefficace sur la performance, les blessures et les courbatures, sans effet mesuré sur la récupération psychologique mais perçu comme bénéfique : « il sert au confort » d'ETI-6 reformulé
 statut: brouillon
 auteur_agent: expert-sante-physique
-derniere_revue: 2026-11-25
+derniere_revue: 2026-12-03
 ---
 
 ## Principe
@@ -57,8 +57,8 @@ Un étirement statique long juste avant un effort de force ou de puissance rédu
 | ETI-2 | Après l'effort (retour au calme) : 1 × 30 s par groupe et par côté pour le confort. Objectif souplesse déclaré : 2 × 30 s par groupe et par côté, soit 60 s cumulées. | Garber 2011 (maintien 10–30 s, 60 s cumulées par exercice) ; skill `seance-complete` (20–60 s) |
 | ETI-3 | aiiron ne présente jamais les étirements comme un moyen de récupérer plus vite ou d'éviter les courbatures. | Afonso 2021 ; Herbert 2011 |
 | ETI-4 | aiiron ne présente pas les étirements comme une protection contre les blessures. Le renforcement musculaire a un effet protecteur mieux établi. Les données sur les étirements courts intégrés à l'échauffement sont discordantes : on reste neutre. | Lauersen 2014 ; Behm 2016 et Chaabene 2019 (effet possible sur certaines blessures musculaires) |
-| ETI-5 | Intensité : tension nette mais jamais douloureuse, sans rebonds, respiration lente. | Garber 2011 |
-| ETI-6 | Retour au calme cardio : 3 à 5 min à RPE 2–3 après une séance intense (course, Hyrox, CrossFit) ; facultatif après force et musculation. Il sert au confort, ses effets sur la performance du lendemain sont faibles ou absents. | Van Hooren et Peake 2018 ; durées validées par Pierrot le 25/11/2026 |
+| ETI-5 | Intensité : tension nette mais jamais douloureuse, sans rebonds, respiration lente. | Garber 2011 (jusqu'à la sensation de tension ou d'une légère gêne). « Sans rebonds » : choix de prudence ; Garber 2011 juge aussi les méthodes balistiques efficaces pour la souplesse, Opplert et Babault 2018 les trouvent moins favorables avant l'effort |
+| ETI-6 | Retour au calme cardio : 3 à 5 min à RPE 2–3 après une séance intense (course, Hyrox, CrossFit) ; facultatif après force et musculation. La plupart des sportifs le perçoivent comme bénéfique, mais ses effets mesurés sur la performance du lendemain, les courbatures et la récupération psychologique sont faibles ou absents. | Van Hooren et Peake 2018 (intensité faible à modérée, activité choisie par le sportif) ; durées : heuristique de coach, validées par Pierrot le 25/11/2026 |
 | ETI-7 | Choix des groupes : ceux du corps de séance, du plus sollicité au moins sollicité. Standard 5 groupes (≈ 5 min), version courte 3 groupes (≈ 3 min). | Validé par Pierrot le 25/11/2026 |
 | ETI-8 | Respiration lente allongé, 1 min, en fin de retour au calme : facultative, présentée comme un moment de calme et non comme un outil de récupération. | Validé par Pierrot le 25/11/2026 |
 

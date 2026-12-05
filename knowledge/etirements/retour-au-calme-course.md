@@ -7,23 +7,23 @@ sources:
   - titre: "Do we need a cool-down after exercise? A narrative review of the psychophysiological effects and the effects on performance, injuries and the long-term adaptive response"
     auteurs: "Van Hooren B, Peake JM."
     annee: 2018
-    url: "https://doi.org/10.1007/s40279-018-0916-2"
+    url: "https://doi.org/10.1007/s40279-018-0916-2" # statut_source: corrige (03/12/2026) texte intégral relu (Sports Med 48(7):1575-1595, PMC5999142) ; retour au calme actif largement inefficace sur la récupération, perçu comme bénéfique sans effet mesuré sur la récupération psychologique : « sert au confort » du principe précisé
   - titre: "American College of Sports Medicine position stand. Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults: guidance for prescribing exercise"
     auteurs: "Garber CE, Blissmer B, Deschenes MR, et al."
     annee: 2011
-    url: "https://doi.org/10.1249/MSS.0b013e318213fefb"
+    url: "https://doi.org/10.1249/MSS.0b013e318213fefb" # statut_source: verifie_resume (03/12/2026) Med Sci Sports Exerc 43(7):1334-1359, PMID 21694556 ; 60 s cumulées par exercice, ≥ 2 j/sem ; maintien de 10-30 s confirmé par la mise à jour ACSM de 2021, texte intégral payant
   - titre: "The effectiveness of post-exercise stretching in short-term and delayed recovery of strength, range of motion and delayed onset muscle soreness: a systematic review and meta-analysis of randomized controlled trials"
     auteurs: "Afonso J, Clemente FM, Nakamura FY, et al."
     annee: 2021
-    url: "https://doi.org/10.3389/fphys.2021.677581"
+    url: "https://doi.org/10.3389/fphys.2021.677581" # statut_source: verifie_primaire (03/12/2026) Front Physiol 12:677581 ; pas d'effet des étirements post-effort sur la force ni sur les courbatures
 statut: brouillon
 auteur_agent: expert-sante-physique
-derniere_revue: 2026-11-25
+derniere_revue: 2026-12-03
 ---
 
 ## Principe
 
-Après une séance intense de course, on redescend progressivement : footing très lent ou marche, puis étirements doux des mollets, des cuisses et des hanches. Après une sortie facile, la fin de la sortie fait office de retour au calme : on garde seulement quelques étirements si l'utilisateur le souhaite. Le footing de retour au calme sert au confort ; son effet sur la récupération est faible (Van Hooren et Peake 2018).
+Après une séance intense de course, on redescend progressivement : footing très lent ou marche, puis étirements doux des mollets, des cuisses et des hanches. Après une sortie facile, la fin de la sortie fait office de retour au calme : on garde seulement quelques étirements si l'utilisateur le souhaite. Le footing de retour au calme est surtout un moment de confort, que la plupart des coureurs perçoivent comme bénéfique ; ses effets mesurés sur la récupération sont faibles ou absents (Van Hooren et Peake 2018).
 
 ## Règles pour aiiron
 

@@ -7,10 +7,10 @@ sources:
   - titre: "exercises-dataset (données MIT), version épinglée dans data/exercises/exercises.json"
     auteurs: "hasaneyldrm"
     annee: 2025
-    url: "https://github.com/hasaneyldrm/exercises-dataset"
+    url: "https://github.com/hasaneyldrm/exercises-dataset" # statut_source: verifie_primaire (03/12/2026) README relu : données et textes sous licence MIT, médias « © Gym visual » soumis à leur propre licence ; année de la version épinglée non affichée sur la page, non vérifiée
 statut: brouillon
 auteur_agent: expert-sante-physique
-derniere_revue: 2026-11-25
+derniere_revue: 2026-12-03
 ---
 
 ## Principe

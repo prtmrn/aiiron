@@ -7,18 +7,18 @@ sources:
   - titre: "Do we need a cool-down after exercise? A narrative review of the psychophysiological effects and the effects on performance, injuries and the long-term adaptive response"
     auteurs: "Van Hooren B, Peake JM."
     annee: 2018
-    url: "https://doi.org/10.1007/s40279-018-0916-2"
+    url: "https://doi.org/10.1007/s40279-018-0916-2" # statut_source: verifie_primaire (03/12/2026) Sports Med 48(7):1575-1595, PMC5999142 ; retour au calme actif facultatif, effets sur la récupération faibles ou absents
   - titre: "American College of Sports Medicine position stand. Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults: guidance for prescribing exercise"
     auteurs: "Garber CE, Blissmer B, Deschenes MR, et al."
     annee: 2011
-    url: "https://doi.org/10.1249/MSS.0b013e318213fefb"
+    url: "https://doi.org/10.1249/MSS.0b013e318213fefb" # statut_source: verifie_resume (03/12/2026) Med Sci Sports Exerc 43(7):1334-1359, PMID 21694556 ; 60 s cumulées par exercice, ≥ 2 j/sem ; maintien de 10-30 s confirmé par la mise à jour ACSM de 2021, texte intégral payant
   - titre: "Stretching to prevent or reduce muscle soreness after exercise"
     auteurs: "Herbert RD, de Noronha M, Kamper SJ."
     annee: 2011
-    url: "https://doi.org/10.1002/14651858.CD004577.pub3"
+    url: "https://doi.org/10.1002/14651858.CD004577.pub3" # statut_source: verifie_resume (03/12/2026) Cochrane 2011(7):CD004577, PMID 21735398 ; étirer avant, après ou les deux ne réduit pas les courbatures de façon cliniquement utile
 statut: brouillon
 auteur_agent: expert-sante-physique
-derniere_revue: 2026-11-25
+derniere_revue: 2026-12-03
 ---
 
 ## Principe

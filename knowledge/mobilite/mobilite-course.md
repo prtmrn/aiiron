@@ -7,18 +7,18 @@ sources:
   - titre: "Acute effects of dynamic stretching on muscle flexibility and performance: an analysis of the current literature"
     auteurs: "Opplert J, Babault N."
     annee: 2018
-    url: "https://doi.org/10.1007/s40279-017-0797-9"
+    url: "https://doi.org/10.1007/s40279-017-0797-9" # statut_source: verifie_resume (03/12/2026) Sports Med 48(2):299-325, PMID 29063454 ; dynamique contrôlé favorable au sprint et au saut, balistique moins favorable
   - titre: "Effect of acute static stretch on maximal muscle performance: a systematic review"
     auteurs: "Kay AD, Blazevich AJ."
     annee: 2012
-    url: "https://doi.org/10.1249/MSS.0b013e318225cb27"
+    url: "https://doi.org/10.1249/MSS.0b013e318225cb27" # statut_source: verifie_resume (03/12/2026) Med Sci Sports Exerc 44(1):154-164, PMID 21659901 ; baisse de performance surtout à partir de 60 s de maintien
   - titre: "American College of Sports Medicine position stand. Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults: guidance for prescribing exercise"
     auteurs: "Garber CE, Blissmer B, Deschenes MR, et al."
     annee: 2011
-    url: "https://doi.org/10.1249/MSS.0b013e318213fefb"
+    url: "https://doi.org/10.1249/MSS.0b013e318213fefb" # statut_source: verifie_resume (03/12/2026) Med Sci Sports Exerc 43(7):1334-1359, PMID 21694556 ; souplesse : ≥ 2 j/sem (2 à 3 j conseillés), 60 s cumulées par exercice ; texte intégral payant
 statut: brouillon
 auteur_agent: expert-sante-physique
-derniere_revue: 2026-11-25
+derniere_revue: 2026-12-03
 ---
 
 ## Principe
