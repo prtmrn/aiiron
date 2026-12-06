@@ -32,7 +32,7 @@ import {
 } from "./selection";
 import { controleVolume, plafonnerSeance, type DrapeauVolumeSemaine } from "./volume";
 
-export const VERSION_PROGRAMME = "programme-1"; // stockée avec chaque séance prescrite (P7) ; à changer à chaque changement de règle
+export const VERSION_PROGRAMME = "programme-2"; // stockée avec chaque séance prescrite (P7) ; à changer à chaque changement de règle
 
 export type OptionsProgramme = {
   semaine?: number; // semaine du bloc, 1 = première après un deload ; la semaine qui suit les semaines de charge est le deload
@@ -314,11 +314,19 @@ function retourAuCalme(s: SeanceAdaptee, etapes: Etape[], p: Protocoles, ch: Map
 }
 
 // S4 : priorité des adaptations dites à l'utilisateur (un retrait pour restriction passe avant un remplacement, cas T-M7) ; REPLI_NIVEAU et CRENEAU_TROP_COURT, absents de la liste de la fiche, viennent en dernier
-const PRIORITE = ["RESTRICTION_RETIRE", "RESTRICTION_REMPLACE", "SEANCE_RETIREE", "CRENEAU_INSUFFISANT", "REMPLACE_MATERIEL", "SEANCE_RACCOURCIE", "CRENEAU_LIBRE", "CRENEAU_TROP_COURT", "REPLI_NIVEAU"];
+const PRIORITE = ["RESTRICTION_RETIRE", "RESTRICTION_REMPLACE", "SEANCE_RETIREE", "CRENEAU_INSUFFISANT", "REMPLACE_MATERIEL", "SEANCE_RACCOURCIE", "SEANCE_PLAFONNEE", "CRENEAU_LIBRE", "CRENEAU_TROP_COURT", "REPLI_NIVEAU"];
 const NOMS_JOURS: Record<Jour, string> = { lun: "lundi", mar: "mardi", mer: "mercredi", jeu: "jeudi", ven: "vendredi", sam: "samedi", dim: "dimanche" };
 const NOMS_MATERIEL: Record<string, string> = { barre_traction: "barre de traction", banc_inclinable: "banc inclinable", banc_lombaires: "banc à lombaires", halteres: "haltères", elastique: "élastique" };
 const liste = (xs: string[]) => (xs.length < 2 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} et ${xs[xs.length - 1]}`);
 const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+// shortcut: article deviné sur le premier mot des noms des modèles actuels (pluriel en -s, voyelle, féminins listés) ; à remplacer par un champ article si un nom le met en défaut
+const FEMININS = new Set(["presse", "montée", "traction"]);
+const avecArticle = (nom: string) => {
+  const t = nom.split(" ")[0].toLowerCase();
+  if (t.endsWith("s")) return `les ${nom}`;
+  if (/^[aeiouyéèêh]/.test(t) && t !== "hack") return `l'${nom}`;
+  return `${FEMININS.has(t) ? "la" : "le"} ${nom}`;
+};
 
 /** S4 : raison_choix du modèle + au plus une phrase pour l'adaptation la plus importante. Aucun chiffre. */
 export function expliquer(m: Modele, ad: Adaptation[]): string {
@@ -335,7 +343,7 @@ export function expliquer(m: Modele, ad: Adaptation[]): string {
       const retires = [...new Set(de.filter((x) => x.zone === a.zone).map((x) => minuscule(x.exercice!)))];
       // Plusieurs variantes d'une même famille (« développé couché », « développé militaire ») : « les développés ».
       const tete = retires[0].split(" ")[0];
-      const noms = retires.length > 1 && retires.every((n) => n.split(" ")[0] === tete) ? `les ${tete}s` : liste(retires);
+      const noms = retires.length > 1 && retires.every((n) => n.split(" ")[0] === tete) ? `les ${tete}s` : liste(retires.map(avecArticle));
       return zone
         ? `Tant que ${zone.dit} te gêne, j'ai retiré ${noms} ; si ça persiste, montre-${zone.pronom} à un professionnel de santé.`
         : `Tant que ce mouvement te gêne, j'ai retiré ${noms} ; si ça persiste, parles-en à un professionnel de santé.`;
@@ -344,6 +352,7 @@ export function expliquer(m: Modele, ad: Adaptation[]): string {
     CRENEAU_INSUFFISANT: () => `Le ${jours}, même raccourcie, la séance déborde un peu : si tu peux, garde-toi quelques minutes de plus.`,
     REMPLACE_MATERIEL: () => `Sans ${liste(a.materiel!.map((x) => NOMS_MATERIEL[x] ?? x))}, tu feras ${minuscule(a.alternative!)} à la place de ${minuscule(a.exercice!)}.`,
     SEANCE_RACCOURCIE: () => `Le ${jours}, je raccourcis l'échauffement et l'assistance pour tenir dans ton créneau, la montée en charge reste complète.`,
+    SEANCE_PLAFONNEE: () => `Le ${jours}, je resserre un peu la séance pour qu'elle garde une durée raisonnable, la montée en charge reste complète.`,
     CRENEAU_LIBRE: () => (de.length > 1 ? `Tes ${jours} restent libres : une courte routine de mobilité suffit si tu as envie de bouger.` : `Ton ${jours} reste libre : une courte routine de mobilité suffit si tu as envie de bouger.`),
     CRENEAU_TROP_COURT: () => `Le ${jours} est trop court pour une séance de force complète, je te propose plutôt de la mobilité.`,
     REPLI_NIVEAU: () => "Ce modèle vise un niveau proche du tien, j'ai réglé la progression pour toi.",

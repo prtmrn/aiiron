@@ -138,3 +138,45 @@ export function* ordreRetraitVol11(seance: SeanceVol, semaine: SeanceVol[], nive
       }
     }
 }
+
+export type BilanBloc = {
+  taux_realise: number; // part des séances prévues du bloc qui ont été faites (0 à 1)
+  deload_fatigue: boolean; // deload déclenché par la fatigue ou la régression (force/deload.md R1), pas planifié
+  priorites?: string[]; // muscles que l'utilisateur veut prioriser
+};
+const TAUX_MIN = 0.8; // VOL-9
+const MUSCLES_MAX = 2; // VOL-9
+const ORDRE_MAPPING = donneesVolume.mapping.muscles.map((m) => m.id);
+
+/**
+ * VOL-9 : +1 série par semaine sur au plus 2 muscles prioritaires au bloc suivant (modifie les séances). Slot d'assistance du groupe qui a le moins
+ * de séries (égalité : le plus tôt) ; jamais au-delà de la zone haute ni de VOL-5. Plafond de 75 min (README, règle 8) : un slot dont la séance ne
+ * tiendrait plus (tient = faux) est sauté, puis le slot suivant du muscle, puis le muscle suivant (proposition d'expert-hypertrophie, T-VOL-9).
+ */
+export function progressionBloc(semaine: SeanceVol[], niveau: NiveauVol, bilan: BilanBloc, tient: (s: SeanceVol) => boolean): { muscle: string; seance: string; exercice: string }[] {
+  if (bilan.taux_realise < TAUX_MIN || bilan.deload_fatigue) return []; // FATIGUE_PERSISTANTE_APRES_DELOAD (retour à la zone basse) : hors de cette fonction
+  const b = BORNES[niveau];
+  const borneHaute = (m: string) => (PRIORITAIRES.includes(m) ? b.zone[1] : maxMuscle(m, niveau));
+  const v = volume(semaine);
+  const muscles = (bilan.priorites?.length ? bilan.priorites.filter((m) => PRIORITAIRES.includes(m)) : [...PRIORITAIRES].sort((x, y) => (v[x] ?? 0) - (v[y] ?? 0) || ORDRE_MAPPING.indexOf(x) - ORDRE_MAPPING.indexOf(y))).filter(
+    (m) => (v[m] ?? 0) < b.zone[1],
+  );
+  const out: { muscle: string; seance: string; exercice: string }[] = [];
+  for (const muscle of muscles) {
+    if (out.length === MUSCLES_MAX) break;
+    const slots = semaine.flatMap((s) => s.slots.filter((sl) => sl.role === "assistance" && groupe(sl.exercice) === muscle).map((sl) => ({ s, sl })));
+    slots.sort((x, y) => seriesSlot(x.sl) - seriesSlot(y.sl)); // tri stable : à égalité, le plus tôt dans la semaine
+    for (const { s, sl } of slots) {
+      const [avant, avantSeance] = [volume(semaine), volume([s])];
+      sl.lignes[sl.lignes.length - 1].series++;
+      const [apres, apresSeance] = [volume(semaine), volume([s])];
+      const depasse = Object.keys(apres).some((m) => (apres[m] > (avant[m] ?? 0) && apres[m] > borneHaute(m)) || (apresSeance[m] > (avantSeance[m] ?? 0) && apresSeance[m] > b.seance));
+      if (!depasse && tient(s)) {
+        out.push({ muscle, seance: s.id, exercice: sl.exercice });
+        break;
+      }
+      sl.lignes[sl.lignes.length - 1].series--;
+    }
+  }
+  return out;
+}

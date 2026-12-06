@@ -84,6 +84,8 @@ export type CodeAdaptation =
   | "CRENEAU_TROP_COURT"
   | "CRENEAU_SANS_MATERIEL"
   | "SEANCE_RACCOURCIE"
+  | "SEANCE_PLAFONNEE"
+  | "MATERIEL_SOUS_UTILISE"
   | "CRENEAU_INSUFFISANT"
   | "REPLI_NIVEAU"
   | "OBJECTIF_PROCHE";
@@ -112,7 +114,9 @@ export type Candidat = {
 };
 
 // S3 : points (choix produit, à valider par Pierrot)
-const P = { seance: 30, libre: 10, repli: 25, objectif: 15, materiel: 5, restriction: 10, principal: 20, assistance: 10 };
+const P = { seance: 30, libre: 10, repli: 25, objectif: 15, materiel: 5, restriction: 10, principal: 20, assistance: 10, sous_utilise: 20 };
+const SALLE_BARRE = ["barre", "disques", "rack", "banc"]; // S3, MATERIEL_SOUS_UTILISE
+export const PLAFOND_SEANCE_MIN = 75; // README des modèles, règle 8 (choix produit de Pierrot, 06/12/2026)
 // A6 : points par étape
 const P6 = { courte: 1, repos: 1, serie_assistance: 1, serie_principal: 3, principal_retire: 10, insuffisant: 30 };
 const REPOS_ASSISTANCE_MAX = 60; // A6, étape 2
@@ -193,9 +197,10 @@ export function plancherSeance(s: SeanceAdaptee, p: Protocoles): number {
 
 type Duree = (s: SeanceAdaptee) => number;
 
-/** A6 (force) ou VOL-11 (hypertrophie, S5 point 1) : retraits dans l'ordre jusqu'à tenir dans le créneau. Modifie la séance. */
+/** A6 (force) ou VOL-11 (hypertrophie, S5 point 1) : retraits dans l'ordre jusqu'à tenir dans min(créneau ; 75 min). Modifie la séance. */
 export function ajusterAuCreneau(s: SeanceAdaptee, semaine: SeanceAdaptee[], domaine: Modele["domaine"], niveau: Niveau, duree: Duree): Adaptation[] {
-  const limite = s.creneau!.duree_min * 60;
+  const plafonnee = s.creneau!.duree_min > PLAFOND_SEANCE_MIN;
+  const limite = Math.min(s.creneau!.duree_min, PLAFOND_SEANCE_MIN) * 60;
   const ok = () => duree(s) <= limite;
   if (ok()) return [];
   const avant = new Map(s.slots.map((sl) => [sl, seriesSlot(sl)]));
@@ -253,8 +258,9 @@ export function ajusterAuCreneau(s: SeanceAdaptee, semaine: SeanceAdaptee[], dom
   }
   for (const [sl, n] of avant) if (s.slots.includes(sl) && seriesSlot(sl) !== n) notes.push(`${sl.nom} : ${n} → ${seriesSlot(sl)} séries`);
   const jour = s.creneau!.jour;
-  const out: Adaptation[] = [{ code: "SEANCE_RACCOURCIE", points: pts, seance: s.id, jour, detail: `${s.titre} (${jour}) : ${notes.join(" ; ")}` }];
-  if (!ok()) out.push({ code: "CRENEAU_INSUFFISANT", points: P6.insuffisant, seance: s.id, jour, detail: `${s.titre} (${jour}) : dépasse encore le créneau de ${s.creneau!.duree_min} min` });
+  const out: Adaptation[] = [{ code: plafonnee ? "SEANCE_PLAFONNEE" : "SEANCE_RACCOURCIE", points: pts, seance: s.id, jour, detail: `${s.titre} (${jour}) : ${notes.join(" ; ")}` }];
+  // étape 7 : seul le dépassement du créneau coûte des points ; au-delà du plafond mais dans le créneau, séance gardée sans point
+  if (duree(s) > s.creneau!.duree_min * 60) out.push({ code: "CRENEAU_INSUFFISANT", points: P6.insuffisant, seance: s.id, jour, detail: `${s.titre} (${jour}) : dépasse encore le créneau de ${s.creneau!.duree_min} min` });
   return out;
 }
 
@@ -333,8 +339,11 @@ export function adapter(m: Modele, sem: SemaineType, c: Contraintes, p: Protocol
     else return true;
     return false;
   });
+  if (!utiles.length) return elimine("E4"); // N = 0 : aucun créneau assez long (sinon A1 verrait un matériel vide et retirerait tout)
   // shortcut: A1 se fait avant le placement, donc sur le matériel commun à tous les lieux des créneaux utiles ; à affiner si un utilisateur a deux lieux
   const materiel = utiles.map(matLieu).reduce((a, b) => a.filter((x) => b.includes(x)), utiles.length ? matLieu(utiles[0]) : []);
+  if (m.domaine === "force" && !m.selection.materiel_requis.includes("barre") && inclus(SALLE_BARRE, materiel))
+    ad.push({ code: "MATERIEL_SOUS_UTILISE", points: P.sous_utilise, detail: "modèle sans barre alors que la barre, les disques, le rack et le banc sont disponibles" });
 
   // A1
   const r = restrictionsDe(m, c);

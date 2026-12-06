@@ -1,10 +1,10 @@
-// Contrôles automatiques des modèles : knowledge/modeles/README.md, contrôles 1 à 10.
+// Contrôles automatiques des modèles : knowledge/modeles/README.md, contrôles 1 à 11.
 /// <reference types="vite/client" />
 import { describe, expect, it } from "vitest";
 import dataset from "../../../data/exercises/exercises.json";
 import aiiron from "../../../data/exercises/exercices-aiiron.json";
 import { COEFS_VARIANTES } from "../../src/force/variantes";
-import { BASES, dureeSeance, plancherSeance, programme, resoudreRef, type Jour, type Modele, type SeanceAdaptee } from "../../src/programme";
+import { BASES, dureeSeance, PLAFOND_SEANCE_MIN, plancherSeance, programme, resoudreRef, type Jour, type Modele, type SeanceAdaptee } from "../../src/programme";
 import { compterVolume } from "../../src/volume/comptage";
 import { donneesVolume } from "../../src/volume/donnees";
 import { COMPLET, modeles, protos, semaine } from "./commun";
@@ -80,6 +80,11 @@ describe.each(modeles.map((m) => [m.id, m] as const))("%s", (_, m) => {
       expect(r.seances.every((s) => s.deload)).toBe(true);
       expect(r.deload_valide).toBe(true);
     }
+  });
+
+  it("11 : plafond de 75 min (règle 8) sur chaque durée recalculée", () => {
+    for (const s of m.seances) expect(Math.ceil(dureeSeance(standard(m, s), protos) / 60), s.id).toBeLessThanOrEqual(PLAFOND_SEANCE_MIN);
+    expect(m.selection.duree_seance_min.max).toBeLessThanOrEqual(PLAFOND_SEANCE_MIN);
   });
 
   it("10 : chaque séance a ses trois ref vers des fiches existantes", () => {

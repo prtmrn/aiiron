@@ -8,6 +8,8 @@ export const modele = (id: string) => modeles.find((m) => m.id === id)!;
 export const M1 = "force-3j-corps-entier";
 export const M2 = "force-4j-haut-bas";
 export const M3 = "force-5j-powerlifting";
+export const M4 = "force-2j-corps-entier";
+export const M5 = "force-3j-halteres";
 
 // selection-et-adaptation.md, Exemples : matériel « complet »
 export const COMPLET = ["barre", "disques", "rack", "banc", "banc_inclinable", "banc_lombaires", "halteres", "poulie", "machines", "presse", "barre_traction", "elastique"];
