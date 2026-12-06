@@ -1,0 +1,124 @@
+{
+  "id": "force-2j-corps-entier",
+  "version": 1,
+  "domaine": "force",
+  "titre": "Force, corps entier, 2 séances",
+  "statut": "brouillon",
+  "auteur_agent": "expert-force",
+  "derniere_revue": "2026-12-06",
+  "niveau_preuve": "E",
+  "sources": [
+    { "titre": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews (Med Sci Sports Exerc 58(4):851-872)", "auteurs": "Currier BS, D'Souza AC, Fiatarone Singh MA et al.", "annee": 2026, "url": "https://doi.org/10.1249/MSS.0000000000003897", "statut_source": "verifie_primaire (03/12/2026) force : charges ≥ 80 %, 2 à 3 séries par exercice, au moins 2 séances par semaine" },
+    { "titre": "American College of Sports Medicine position stand. Progression models in resistance training for healthy adults (Med Sci Sports Exerc 41(3):687-708)", "auteurs": "Ratamess NA, Alvar BA, Evetoch TK et al.", "annee": 2009, "url": "https://doi.org/10.1249/MSS.0b013e3181915670", "statut_source": "verifie_resume (03/12/2026) 2 à 3 séances par semaine pour le novice" },
+    { "titre": "Effect of Resistance Training Frequency on Gains in Muscular Strength: A Systematic Review and Meta-Analysis (Sports Med 48(5):1207-1220)", "auteurs": "Grgic J, Schoenfeld BJ, Davies TB, Lazinica B, Krieger JW, Pedisic Z", "annee": 2018, "url": "https://doi.org/10.1007/s40279-018-0872-x", "statut_source": "verifie_resume (03/12/2026) effet de la fréquence non significatif à volume égal" },
+    { "titre": "The minimum effective training dose required to increase 1RM strength in resistance-trained men: a systematic review and meta-analysis (Sports Med 50(4):751-765)", "auteurs": "Androulakis-Korakakis P, Fisher JP, Steele J", "annee": 2020, "url": "https://doi.org/10.1007/s40279-019-01236-0", "statut_source": "verifie_resume (03/12/2026) une série de 6 à 12 reps à 70-85 %, 2 à 3 fois par semaine, fait progresser squat et couché" },
+    { "titre": "The Minimum Effective Training Dose Required for 1RM Strength in Powerlifters (Front Sports Act Living 3:713655)", "auteurs": "Androulakis-Korakakis P, Michalopoulos N, Fisher JP et al.", "annee": 2021, "url": "https://doi.org/10.3389/fspor.2021.713655", "statut_source": "verifie_resume (03/12/2026) 3 à 6 séries de 1 à 5 reps par semaine et par mouvement, > 80 %, RPE 7,5 à 9,5" },
+    { "titre": "RPE vs. Percentage 1RM Loading in Periodized Programs Matched for Sets and Repetitions (Front Physiol 9:247)", "auteurs": "Helms ER, Byrnes RK, Cooke DM et al.", "annee": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/29628895/", "statut_source": "verifie_resume (03/12/2026) deux méthodes efficaces, petit avantage de force pour le RPE" },
+    { "titre": "Longer Interset Rest Periods Enhance Muscle Strength and Hypertrophy in Resistance-Trained Men (JSCR 30(7):1805-1812)", "auteurs": "Schoenfeld BJ, Pope ZK, Benik FM et al.", "annee": 2016, "url": "https://doi.org/10.1519/JSC.0000000000001272", "statut_source": "verifie_resume (03/12/2026) 3 min > 1 min pour le 1RM squat et couché" },
+    { "titre": "Integrating Deloading into Strength and Physique Sports Training Programmes: An International Delphi Consensus Approach (Sports Med Open 9:87)", "auteurs": "Bell L, Strafford BW, Coleman M, Androulakis Korakakis P, Nolan D", "annee": 2023, "url": "https://doi.org/10.1186/s40798-023-00633-0", "statut_source": "corrige (03/12/2026) baisse du volume à 100 % d'accord, aucune valeur de RPE ni de % consensuelle" }
+  ],
+  "selection": {
+    "objectifs": ["force_generale", "powerlifting"],
+    "niveaux": ["debutant", "intermediaire"],
+    "seances_par_semaine": 2,
+    "duree_seance_min": { "min": 59, "max": 74 },
+    "materiel_requis": ["barre", "disques", "rack", "banc"],
+    "lieux": ["salle", "maison"],
+    "zones_sollicitees_fortement": ["genou", "hanche", "bas_du_dos", "epaule", "coude"]
+  },
+  "raison_choix": "Tu travailles tout le corps à chaque séance : le squat et le développé couché reviennent à chaque fois et le soulevé de terre une fois dans la semaine, ce qui suffit pour progresser avec peu de créneaux.",
+  "progression": {
+    "methode": "vague_rpe",
+    "applique_a": ["principal"],
+    "semaines": [
+      { "semaine": 1, "delta_rpe": 0, "delta_reps": 0 },
+      { "semaine": 2, "delta_rpe": 0.5, "delta_reps": 0 },
+      { "semaine": 3, "delta_rpe": 1, "delta_reps": 0 },
+      { "semaine": 4, "delta_rpe": 1, "delta_reps": -1 },
+      { "semaine": 5, "delta_rpe": 1.5, "delta_reps": -1 },
+      { "semaine": 6, "delta_rpe": 1.5, "delta_reps": -1 }
+    ],
+    "plafond_rpe": { "debutant": 8.5, "intermediaire": 9, "avance": 9 },
+    "plancher_reps": 1,
+    "autres_slots": "inchanges",
+    "source_charge": "reference_e1rm",
+    "apres_deload": "semaine_1"
+  },
+  "deload": {
+    "ref": "force-deload",
+    "planifie_apres_semaines_de_charge": { "debutant": 6, "intermediaire": 5, "avance": 4 },
+    "construction": "corrigerDeload",
+    "semaine_reference": "derniere_semaine_de_charge",
+    "non_planifie": "evaluerDeload",
+    "validation": "validerDeload"
+  },
+  "seances": [
+    {
+      "id": "A",
+      "titre": "Squat et développé couché",
+      "jour_relatif": 1,
+      "type_seance": "force",
+      "duree_estimee_min": 74,
+      "echauffement": { "ref": "echauffement-force" },
+      "mobilite": { "ref": "mobilite-force" },
+      "retour_au_calme": { "ref": "retour-au-calme-force" },
+      "slots": [
+        { "exercice": "0043", "id_moteur_force": "squat", "role": "principal", "lignes": [ { "series": 3, "reps": 5, "rpe": 7 } ], "remise_contexte": 1, "repos_s": 180, "alternatives": ["0042", "0739", "1760"] },
+        { "exercice": "0025", "id_moteur_force": "developpe_couche", "role": "principal", "lignes": [ { "series": 3, "reps": 5, "rpe": 7 } ], "remise_contexte": 1, "repos_s": 180, "alternatives": ["0289", "0662"] },
+        { "exercice": "0027", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 3, "reps": 8, "rpe": 7 } ], "remise_contexte": 1, "repos_s": 120, "alternatives": ["0327", "0861", "0499", "0293"] },
+        { "exercice": "0276", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 2, "reps": 10, "rpe": 7 } ], "remise_contexte": 1, "repos_s": 60, "alternatives": ["0472"] }
+      ]
+    },
+    {
+      "id": "B",
+      "titre": "Soulevé de terre, développé couché et squat",
+      "jour_relatif": 4,
+      "type_seance": "force",
+      "duree_estimee_min": 74,
+      "echauffement": { "ref": "echauffement-force" },
+      "mobilite": { "ref": "mobilite-force" },
+      "retour_au_calme": { "ref": "retour-au-calme-force" },
+      "slots": [
+        { "exercice": "0032", "id_moteur_force": "souleve_de_terre", "role": "principal", "lignes": [ { "series": 3, "reps": 4, "rpe": 7 } ], "remise_contexte": 1, "repos_s": 180, "alternatives": ["0085", "1459"] },
+        { "exercice": "0025", "id_moteur_force": "developpe_couche", "role": "principal", "lignes": [ { "series": 3, "reps": 6, "rpe": 7 } ], "remise_contexte": 1, "repos_s": 180, "alternatives": ["0289", "0662"] },
+        { "exercice": "0043", "id_moteur_force": "squat", "role": "principal", "lignes": [ { "series": 2, "reps": 5, "rpe": 7 } ], "remise_contexte": 1, "repos_s": 180, "alternatives": ["0042", "0739", "1760"] }
+      ]
+    }
+  ],
+  "volume_hebdo_vise": {
+    "quadriceps": 5,
+    "fessiers": 8,
+    "adducteurs": 2.5,
+    "ischio_jambiers": 1.5,
+    "lombaires": 2.5,
+    "pectoraux": 6,
+    "triceps": 3,
+    "deltoides_anterieurs": 3,
+    "haut_du_dos": 3,
+    "dorsaux": 1.5,
+    "biceps": 1.5,
+    "avant_bras": 1.5,
+    "abdominaux": 2,
+    "flechisseurs_hanche": 1,
+    "core": 2.5
+  },
+  "exercices_utilises": {
+    "0043": { "nom": "Squat barre", "id_moteur_force": "squat", "materiel": ["barre", "disques", "rack"], "zones": ["genou", "hanche", "bas_du_dos"] },
+    "0042": { "nom": "Squat avant barre", "id_moteur_force": "squat_avant", "materiel": ["barre", "disques", "rack"], "zones": ["genou", "hanche", "bas_du_dos"] },
+    "0739": { "nom": "Presse à cuisses 45°", "id_moteur_force": null, "materiel": ["presse"], "zones": ["genou", "hanche"] },
+    "1760": { "nom": "Goblet squat haltère", "id_moteur_force": null, "materiel": ["halteres"], "zones": ["genou", "hanche"] },
+    "0025": { "nom": "Développé couché barre", "id_moteur_force": "developpe_couche", "materiel": ["barre", "disques", "banc", "rack"], "zones": ["epaule", "coude"] },
+    "0289": { "nom": "Développé couché haltères", "id_moteur_force": null, "materiel": ["halteres", "banc"], "zones": ["epaule"] },
+    "0662": { "nom": "Pompes", "id_moteur_force": null, "materiel": [], "zones": ["epaule", "poignet"] },
+    "0027": { "nom": "Rowing barre buste penché", "id_moteur_force": null, "materiel": ["barre", "disques"], "zones": ["bas_du_dos"] },
+    "0327": { "nom": "Rowing haltères sur banc incliné", "id_moteur_force": null, "materiel": ["halteres", "banc_inclinable"], "zones": [] },
+    "0861": { "nom": "Tirage horizontal assis à la poulie", "id_moteur_force": null, "materiel": ["poulie"], "zones": [] },
+    "0499": { "nom": "Rowing inversé à la barre", "id_moteur_force": null, "materiel": ["barre", "rack"], "zones": [] },
+    "0293": { "nom": "Rowing haltères buste penché", "id_moteur_force": null, "materiel": ["halteres"], "zones": ["bas_du_dos"] },
+    "0276": { "nom": "Dead bug", "id_moteur_force": null, "materiel": [], "zones": [] },
+    "0472": { "nom": "Relevés de jambes suspendu", "id_moteur_force": null, "materiel": ["barre_traction"], "zones": ["epaule"] },
+    "0032": { "nom": "Soulevé de terre barre", "id_moteur_force": "souleve_de_terre", "materiel": ["barre", "disques"], "zones": ["bas_du_dos", "hanche"] },
+    "0085": { "nom": "Soulevé de terre roumain barre", "id_moteur_force": "sdt_roumain", "materiel": ["barre", "disques"], "zones": ["bas_du_dos", "hanche"] },
+    "1459": { "nom": "Soulevé de terre roumain haltères", "id_moteur_force": null, "materiel": ["halteres"], "zones": ["bas_du_dos", "hanche"] }
+  }
+}

@@ -1,11 +1,11 @@
 {
   "id": "hypertrophie-5j-haut-bas-poussee-tirage",
-  "version": 1,
+  "version": 2,
   "domaine": "hypertrophie",
   "titre": "Hypertrophie, haut, bas, poussée, tirage, bas, 5 séances, intermédiaire à avancé",
   "statut": "brouillon",
   "auteur_agent": "expert-hypertrophie",
-  "derniere_revue": "2026-12-03",
+  "derniere_revue": "2026-12-06",
   "niveau_preuve": "C",
   "sources": [
     { "titre": "The Resistance Training Dose Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gains", "auteurs": "Pelland JC, Remmert JF, Robinson ZP, Hinson SR, Zourdos MC", "annee": 2026, "url": "https://doi.org/10.1007/s40279-025-02344-w", "statut_source": "verifie_resume (03/12/2026) Sports Med 56(2):481-505" },
@@ -13,13 +13,14 @@
     { "titre": "A Systematic Review of The Effects of Different Resistance Training Volumes on Muscle Hypertrophy", "auteurs": "Baz-Valle E, Balsalobre-Fernández C, Alix-Fages C, Santos-Concejero J", "annee": 2022, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/", "statut_source": "verifie_resume (03/12/2026) J Hum Kinet 81:199-210" },
     { "titre": "Exploring the Dose-Response Relationship Between Estimated Resistance Training Proximity to Failure, Strength Gain, and Muscle Hypertrophy: A Series of Meta-Regressions", "auteurs": "Robinson ZP, Pelland JC, Remmert JF, Refalo MC, Jukic I, Steele J, Zourdos MC", "annee": 2024, "url": "https://doi.org/10.1007/s40279-024-02069-2", "statut_source": "verifie_resume (03/12/2026) Sports Med 54(9):2209-2231" },
     { "titre": "Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy: A Systematic Review with Meta-analysis", "auteurs": "Refalo MC, Helms ER, Trexler ET, Hamilton DL, Fyfe JJ", "annee": 2023, "url": "https://doi.org/10.1007/s40279-022-01784-y", "statut_source": "verifie_resume (03/12/2026) Sports Med 53(3):649-665" },
-    { "titre": "Gaining more from doing less? The effects of a one-week deload period during supervised resistance training on muscular adaptations", "auteurs": "Coleman M, Burke R, Augustin F, et al.", "annee": 2024, "url": "https://doi.org/10.7717/peerj.16777", "statut_source": "verifie_resume (03/12/2026) PeerJ 12:e16777 ; deload d'une semaine : hypertrophie du bas du corps inchangée, mais gains de force un peu moindres" }
+    { "titre": "Gaining more from doing less? The effects of a one-week deload period during supervised resistance training on muscular adaptations", "auteurs": "Coleman M, Burke R, Augustin F, et al.", "annee": 2024, "url": "https://doi.org/10.7717/peerj.16777", "statut_source": "verifie_resume (03/12/2026) PeerJ 12:e16777 ; deload d'une semaine : hypertrophie du bas du corps inchangée, mais gains de force un peu moindres" },
+    { "titre": "Give it a rest: a systematic review with Bayesian meta-analysis on the effect of inter-set rest interval duration on muscle hypertrophy", "auteurs": "Singer A, Wolf M, Generoso L, et al.", "annee": 2024, "url": "https://doi.org/10.3389/fspor.2024.1429789", "statut_source": "verifie_resume (03/12/2026) Front Sports Act Living 6:1429789 ; repos > 60 s peut-être un peu mieux, rien de plus au-delà de 90 s (repos de l'assistance polyarticulaire ramenés à 90 s en version 2)" }
   ],
   "selection": {
     "objectifs": ["hypertrophie"],
     "niveaux": ["intermediaire", "avance"],
     "seances_par_semaine": 5,
-    "duree_seance_min": { "min": 28, "max": 78 },
+    "duree_seance_min": { "min": 28, "max": 75 },
     "materiel_requis": ["barre", "disques", "rack", "banc", "banc_inclinable", "presse", "barre_traction"],
     "lieux": ["salle"],
     "zones_sollicitees_fortement": ["genou", "hanche", "bas_du_dos", "epaule", "coude"]
@@ -59,15 +60,15 @@
       "titre": "Haut du corps",
       "jour_relatif": 1,
       "type_seance": "musculation",
-      "duree_estimee_min": 78,
+      "duree_estimee_min": 74,
       "echauffement": { "ref": "echauffement-musculation" },
       "mobilite": { "ref": "mobilite-musculation#avant.haut" },
       "retour_au_calme": { "ref": "retour-au-calme-musculation" },
       "slots": [
         { "exercice": "0025", "id_moteur_force": "developpe_couche", "role": "principal", "lignes": [ { "series": 3, "reps": 8, "rpe": 7.5 } ], "remise_contexte": 1, "repos_s": 150, "alternatives": ["0289", "0577", "0748"] },
-        { "exercice": "0150", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 3, "reps": 10, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 120, "alternatives": ["0198", "0652", "1326"] },
-        { "exercice": "0314", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 3, "reps": 10, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 120, "alternatives": ["0047", "1299", "0757"] },
-        { "exercice": "0861", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 3, "reps": 10, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 120, "alternatives": ["1350", "0180", "0218"] },
+        { "exercice": "0150", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 3, "reps": 10, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 90, "alternatives": ["0198", "0652", "1326"] },
+        { "exercice": "0314", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 3, "reps": 10, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 90, "alternatives": ["0047", "1299", "0757"] },
+        { "exercice": "0861", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 3, "reps": 10, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 90, "alternatives": ["1350", "0180", "0218"] },
         { "exercice": "0334", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 4, "reps": 12, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 60, "alternatives": ["0178", "0584"] },
         { "exercice": "0194", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 2, "reps": 12, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 75, "alternatives": ["2188", "0453", "0201"] }
       ]
@@ -95,13 +96,13 @@
       "titre": "Poussée et épaules",
       "jour_relatif": 4,
       "type_seance": "musculation",
-      "duree_estimee_min": 75,
+      "duree_estimee_min": 74,
       "echauffement": { "ref": "echauffement-musculation" },
       "mobilite": { "ref": "mobilite-musculation#avant.haut" },
       "retour_au_calme": { "ref": "retour-au-calme-musculation" },
       "slots": [
         { "exercice": "0091", "id_moteur_force": "developpe_militaire_assis", "role": "principal", "lignes": [ { "series": 3, "reps": 8, "rpe": 7.5 } ], "remise_contexte": 1, "repos_s": 150, "alternatives": ["0405", "0603", "0426"] },
-        { "exercice": "0289", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 3, "reps": 10, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 120, "alternatives": ["0025", "0577", "0748"] },
+        { "exercice": "0289", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 3, "reps": 10, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 90, "alternatives": ["0025", "0577", "0748"] },
         { "exercice": "0188", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 3, "reps": 12, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 75, "alternatives": ["0308", "0596", "0227"] },
         { "exercice": "0334", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 4, "reps": 12, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 60, "alternatives": ["0178", "0584"] },
         { "exercice": "0075", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 3, "reps": 12, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 60, "alternatives": ["0378", "0602", "0154"] },
@@ -113,17 +114,16 @@
       "titre": "Tirage et biceps",
       "jour_relatif": 5,
       "type_seance": "musculation",
-      "duree_estimee_min": 67,
+      "duree_estimee_min": 61,
       "echauffement": { "ref": "echauffement-musculation" },
       "mobilite": { "ref": "mobilite-musculation#avant.haut" },
       "retour_au_calme": { "ref": "retour-au-calme-musculation" },
       "slots": [
         { "exercice": "0652", "id_moteur_force": null, "role": "principal", "lignes": [ { "series": 3, "reps": 8, "rpe": 7.5 } ], "remise_contexte": 1, "repos_s": 150, "alternatives": ["1326", "0198", "0150"] },
         { "exercice": "0027", "id_moteur_force": null, "role": "principal", "lignes": [ { "series": 3, "reps": 8, "rpe": 7.5 } ], "remise_contexte": 1, "repos_s": 150, "alternatives": ["0606", "0293", "0861"] },
-        { "exercice": "0198", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 3, "reps": 10, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 120, "alternatives": ["0150", "1326"] },
+        { "exercice": "0198", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 3, "reps": 10, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 90, "alternatives": ["0150", "1326"] },
         { "exercice": "0292", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 3, "reps": 10, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 90, "alternatives": ["0293", "1350", "0861"] },
-        { "exercice": "0238", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 3, "reps": 12, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 75, "alternatives": ["0198"] },
-        { "exercice": "0318", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 2, "reps": 12, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 60, "alternatives": ["0294", "0447", "0868"] }
+        { "exercice": "0318", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 3, "reps": 12, "rpe": 8 } ], "remise_contexte": 1, "repos_s": 60, "alternatives": ["0294", "0447", "0868"] }
       ]
     },
     {
@@ -156,12 +156,12 @@
     "deltoides_anterieurs": 9,
     "deltoides_lateraux": 12.5,
     "triceps": 12.5,
-    "dorsaux": 16.5,
+    "dorsaux": 13.5,
     "haut_du_dos": 12,
     "trapezes": 7,
-    "deltoides_posterieurs": 6,
-    "biceps": 12.5,
-    "avant_bras": 10,
+    "deltoides_posterieurs": 4.5,
+    "biceps": 12,
+    "avant_bras": 10.5,
     "abdominaux": 6,
     "obliques": 1.5,
     "lombaires": 3,
@@ -229,7 +229,6 @@
     "0606": { "nom": "Rowing T-bar machine", "id_moteur_force": null, "materiel": ["machines"], "zones": ["bas_du_dos", "epaule", "coude"] },
     "0293": { "nom": "Rowing haltères buste penché", "id_moteur_force": null, "materiel": ["halteres"], "zones": ["bas_du_dos", "epaule", "coude"] },
     "0292": { "nom": "Rowing haltère un bras", "id_moteur_force": null, "materiel": ["halteres", "banc"], "zones": ["epaule", "coude"] },
-    "0238": { "nom": "Tirage poulie bras tendus", "id_moteur_force": null, "materiel": ["poulie"], "zones": ["epaule"] },
     "0318": { "nom": "Curl incliné haltères", "id_moteur_force": null, "materiel": ["halteres", "banc_inclinable"], "zones": ["coude", "epaule"] },
     "0294": { "nom": "Curl haltères", "id_moteur_force": null, "materiel": ["halteres"], "zones": ["coude"] },
     "0447": { "nom": "Curl barre EZ", "id_moteur_force": null, "materiel": ["barre", "disques"], "zones": ["coude"] },
