@@ -27,7 +27,10 @@ Les sous-agents ne peuvent pas se déléguer entre eux : toute coordination pass
 | `expert-sante-physique` | Échauffement, mobilité, étirements, prévention, douleur, récupération, sommeil, wearables |
 | `expert-sante-mentale` | Motivation, adhérence, stress, anxiété de performance, protocole de crise |
 | `expert-ia` | Identité et voix d'aiiron, prompts, architecture agent, mémoire, évaluations |
+| `coach-referent` | Relit et valide tout contenu de coaching (modèles, règles, cas de test) avant intégration ; refuse toute prescription dégradée pour une contrainte technique |
 | `developpeur` | Moteurs déterministes, données, interface admin, application |
+
+Tout contenu de coaching passe par `coach-referent` avant d'être commité.
 
 Hyrox et CrossFit : l'orchestrateur combine `expert-force` + `expert-course` (+ `expert-sante-physique` pour l'échauffement).
 
