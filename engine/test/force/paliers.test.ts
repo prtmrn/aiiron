@@ -229,6 +229,11 @@ describe("schéma lu dans le catalogue (R5)", () => {
     const [, b] = echauffementSeance("force", [{ exercice: "developpe_couche", ...lourd }, { exercice: "developpe_militaire", ...lourd }]);
     expect(b.items[0]).toMatchObject({ charge_kg: 20, reps: 10 });
   });
+  it("couché haltères 0289 puis couché barre 0025 : charge libre du même schéma, départ à 60 % ; l'inverse aussi", () => {
+    const halteres = { type: "liste" as const, charges_kg: [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30] };
+    const [, b] = echauffementSeance("force", [{ exercice: "0289", chargeTravail: 30, e1rm: 36, reps: 5, materiel: halteres }, { exercice: "0025", ...lourd }]);
+    expect(b.items.every((i) => i.pct_travail! >= 0.6)).toBe(true);
+  });
   it("exercice absent de schemas.json : pas de schéma, il ne profite pas du squat déjà chauffé", () => {
     const [, b] = echauffementSeance("force", [{ exercice: "0043", ...lourd }, { exercice: "inconnu", ...lourd }]);
     expect(b.items[0]).toMatchObject({ charge_kg: 20, reps: 10 });

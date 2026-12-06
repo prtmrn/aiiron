@@ -7,6 +7,7 @@ import { DEPUIS_SOL, echauffementSeance, type Echelle, type PaliersSortie } from
 import type { Drapeau } from "../force/types";
 import { e1rmEffectif, e1rmExercice } from "../force/variantes";
 import { schemaExercice } from "../force/schemas";
+import { pct } from "../force/rpe";
 import { compterVolume } from "../volume/comptage";
 import { donneesVolume } from "../volume/donnees";
 import { itemsMobilite, resoudreRef, type ItemMobilite, type Protocoles, type Version } from "./protocoles";
@@ -16,8 +17,10 @@ import {
   BASES,
   dureeSeance,
   dureeTravail,
+  echelle,
   mouvement,
   trierCandidats,
+  typeCharge,
   ZONES,
   type Adaptation,
   type CodeElimination,
@@ -30,7 +33,7 @@ import {
   type SemaineType,
   type SlotAdapte,
 } from "./selection";
-import { controleVolume, plafonnerSeance, type DrapeauVolumeSemaine } from "./volume";
+import { controleVolume, groupe, plafonnerSeance, type DrapeauVolumeSemaine } from "./volume";
 
 export const VERSION_PROGRAMME = "programme-2"; // stockée avec chaque séance prescrite (P7) ; à changer à chaque changement de règle
 
@@ -103,9 +106,10 @@ function lignesDeLaSemaine(m: Modele, sl: SlotAdapte, wk: number, niveaux: (Nive
 type Charges = { lignes: LigneProgramme[]; e1rm: number | null };
 const cleSlot = (s: SeanceAdaptee, i: number) => `${s.id}#${i}`; // une même entrée du catalogue peut revenir dans plusieurs séances
 
-/** Mouvement d'un slot pour choisir mobilité et étirements : moteur force, sinon schéma R5 du catalogue. */
+/** Mouvement d'un slot pour choisir mobilité et étirements : moteur force, sinon schéma R5 du catalogue, sinon schéma de l'exercice remplacé (A1). */
 const SCHEMA_VERS_MOUVEMENT: Record<string, string> = { squat: "squat", charniere: "souleve_de_terre", poussee_horizontale: "developpe_couche", poussee_verticale: "developpe_militaire" };
-const mouvementSlot = (sl: SlotAdapte) => mouvement(sl.id_moteur_force) ?? SCHEMA_VERS_MOUVEMENT[schemaExercice(sl.exercice) ?? ""] ?? null;
+const parSchema = (ex: string | undefined) => (ex ? SCHEMA_VERS_MOUVEMENT[schemaExercice(ex) ?? ""] : undefined);
+const mouvementSlot = (sl: SlotAdapte) => mouvement(sl.id_moteur_force) ?? parSchema(sl.exercice) ?? parSchema(sl.remplace) ?? null;
 
 type Etape = { bloc: string; nature: string; duree_min: number | null; si?: Record<string, string[]>; supprimable?: boolean; facultatif?: boolean; ref?: string; items?: ItemMobilite[]; nb_groupes?: number };
 
@@ -230,7 +234,8 @@ function assembler(s: SeanceAdaptee, p: Protocoles, ch: Map<string, Charges>, o:
   const rac = resoudreRef(p, `${s.retour_au_calme.ref.split("#")[0]}#versions.${v}.etapes`) as Etape[];
   const racMin = resoudreRef(p, `${s.retour_au_calme.ref.split("#")[0]}#versions.${v}.duree_min`) as number; // durée de la fiche, facultatifs non comptés
   const principaux = s.slots.filter((sl) => sl.role === "principal");
-  const mv = mouvementSlot(principaux[0]);
+  // premier principal qui a un mouvement ; aucun : pas de liste de mobilité par mouvement (aucun modèle actuel n'en arrive là)
+  const mv = principaux.map(mouvementSlot).find((x) => x !== null) ?? null;
   const region = s.mobilite.ref.split("#")[1]?.split(".")[1]; // musculation : mobilite-musculation#avant.<region>
   const garde = (e: Etape) =>
     (!e.si?.mouvement || (mv !== null && e.si.mouvement.includes(mv))) && (!e.si?.region || (region !== undefined && e.si.region.includes(region))) && !(e.supprimable && o.activation === false);
@@ -239,7 +244,7 @@ function assembler(s: SeanceAdaptee, p: Protocoles, ch: Map<string, Charges>, o:
   const prepa: ItemPreparation[] = [];
   const mobilite = (ref: string, avant: string) => prepa.push({ nature: "mobilite_dynamique", avant, items: itemsMobilite(p, resoudreRef(p, ref)) });
   for (const e of ech.filter((x) => x.bloc === "preparation_specifique" && garde(x))) {
-    if (e.nature === "mobilite_dynamique") mobilite(s.type_seance === "force" ? `${e.ref}.${mv}` : `${e.ref}.${region}`, s.slots[0].exercice);
+    if (e.nature === "mobilite_dynamique" && (s.type_seance !== "force" || mv !== null)) mobilite(s.type_seance === "force" ? `${e.ref}.${mv}` : `${e.ref}.${region}`, s.slots[0].exercice);
     if (e.nature === "activation") prepa.push({ nature: "activation", supprimable: true, items: e.items! });
   }
   s.slots.forEach((sl, i) => {
@@ -250,6 +255,9 @@ function assembler(s: SeanceAdaptee, p: Protocoles, ch: Map<string, Charges>, o:
     if (x && x.items.length) prepa.push({ nature: "montee_en_charge", avant: sl.exercice, regle: x.regle, ...(x.echelle && { echelle: x.echelle }), charge_travail_kg: charge, paliers: x.items.map((it) => ({ exercice: it.exercice, charge_kg: it.charge_kg, reps: it.reps, repos_s: it.repos_s, repos_affiche: reposAffiche(it.repos_s) })) });
     // A7 : sans e1RM, séance d'étalonnage, échelle « Lourd » (paliers sans charge, calculés quand la charge sera connue)
     if (!x && sl.role === "principal" && sl.id_moteur_force) prepa.push({ nature: "montee_en_charge", avant: sl.exercice, regle: "R2", echelle: "lourd", charge_travail_kg: null, paliers: null });
+    // Sans id moteur (haltères, élastique) : montée en charge au ressenti, jamais de kilos ; échelle comme la convention de durée (README, VOL-12)
+    const r = !sl.id_moteur_force && sl.role === "principal" && typeCharge(sl.exercice) !== "poids_du_corps" ? auRessenti(s, i) : null;
+    if (r) prepa.push({ nature: "montee_en_charge", avant: sl.exercice, ...r, charge_travail_kg: null, paliers: null });
   });
 
   const total = dureeAvec(s, p, ch, o.materiel);
@@ -287,6 +295,16 @@ function assembler(s: SeanceAdaptee, p: Protocoles, ch: Map<string, Charges>, o:
       { type: "retour_au_calme", duree_min: racMin, items: retourAuCalme(s, rac, p, ch) },
     ],
   };
+}
+
+/** Règle de montée en charge d'un slot sans e1RM : force, échelle « Lourd » au moins ; musculation, R2 si I ≥ 0,80, sinon M2 au premier slot du groupe. */
+function auRessenti(s: SeanceAdaptee, i: number): { regle: "R2" | "M2"; echelle?: Echelle } | null {
+  const sl = s.slots[i];
+  const I = pct(sl.lignes[0].reps, sl.lignes[0].rpe) ?? 0;
+  if (s.type_seance === "force") return { regle: "R2", echelle: I < 0.8 ? "lourd" : echelle(I) };
+  if (I >= 0.8) return { regle: "R2", echelle: echelle(I) };
+  const g = groupe(sl.exercice);
+  return g !== null && s.slots.slice(0, i).some((x) => groupe(x.exercice) === g) ? null : { regle: "M2" };
 }
 
 // retour-au-calme-musculation : « dos » de la fiche = dorsaux et haut_du_dos du mapping (la fiche n'est pas encore alignée sur le mapping)
