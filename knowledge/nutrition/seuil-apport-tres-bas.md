@@ -79,7 +79,7 @@ derniere_revue: 2026-12-06
 
 # Seuil d'apport très bas
 
-**À valider par Pierrot.** Décision validée par Pierrot le 25/11/2026 : le plancher d'énergie (1 200 / 1 500 kcal, DE < 30, cible sous le `MB`, perte > 1 %/semaine) ne déclenche plus `refus_chiffre` sur un **apport déclaré**, seulement sur une **cible demandée par l'utilisateur ou calculée par le moteur**. Le seuil TCA (≤ 800 kcal/j déclarés ou demandés, signe comportemental, cumul de deux groupes) ne change pas, apport déclaré compris. Le reste de la fiche reste à valider. Ajout du 27/11/2026, **non validé** : drapeau `prudence_nutrition` (antécédent de TCA déclaré, PC-13) en SAB-2, SAB-4, SAB-5 (règles 5 et 5 bis), SAB-6, SAB-8, SAB-9 et cas N23 à N29. Le moteur qui appelle cette fiche est spécifié dans `knowledge/nutrition/moteur-nutrition.md`.
+**À valider par Pierrot.** Décision validée par Pierrot le 25/11/2026 : le plancher d'énergie (1 200 / 1 500 kcal, DE < 30, cible sous le `MB`, perte > 1 %/semaine) ne déclenche plus `refus_chiffre` sur un **apport déclaré**, seulement sur une **cible demandée par l'utilisateur ou calculée par le moteur**. Le seuil TCA (≤ 800 kcal/j déclarés ou demandés, signe comportemental, cumul de deux groupes) ne change pas, apport déclaré compris. Le reste de la fiche reste à valider. Ajout du 27/11/2026, **non validé** : drapeau `prudence_nutrition` (antécédent de TCA déclaré, PC-13) en SAB-2, SAB-4, SAB-5 (règles 5 et 5 bis), SAB-6, SAB-8, SAB-9 et cas N23 à N29. Décisions de Pierrot du 06/12/2026 : (1) une perte rapide, **dite dans un message ou observée sur des pesées**, avec une demande de perte et sans autre signe de TCA ne déclenche plus le protocole TCA : refus de cible de perte et texte fixe `perte_rapide_v1` (règle 5 ter, PC-14, cas N30 à N33) ; les autres signes gardent leur comportement ; (2) aiiron ne demande jamais d'antécédent de TCA ; le moteur envoie une fois par compte l'avertissement `perte_poids_avertissement_v1` avant toute première cible de perte (SAB-10) ; un antécédent déclaré spontanément (`prudence_nutrition`) interdit toute cible de perte pour toujours (SAB-9, cas N34, N35). Le moteur qui appelle cette fiche est spécifié dans `knowledge/nutrition/moteur-nutrition.md`.
 
 Fiche appelée par `knowledge/sante-mentale/protocole-crise.md` (PC-1, ligne « Crise TCA » : « apport déclaré très bas », « demande de restriction sévère ») et par PC-7 (nutrition après une crise TCA). Les textes fixes, le lexique des signes comportementaux et le routage restent dans le protocole de crise : cette fiche ne fixe que les seuils chiffrés et leur ordre d'évaluation.
 
@@ -109,7 +109,8 @@ type EntreeSeuilApport = {
   perte_calculee?: { kg: number; semaines: number };   // rythme de perte produit par le moteur, idem
   apport_ambigu_kcal_j?: number;    // nombre hors contexte (voir extraction) : lu comme apport ET comme cible
   depense_exercice_kcal_j?: number; // moyenne quotidienne estimée par le moteur nutrition (séances déclarées ou réalisées) ; dépense du jour quand le moteur vérifie la cible d'un jour (MN-14)
-  perte_declaree?: { kg: number; semaines?: number };  // perte passée, datée de moins de 30 jours
+  perte_declaree?: { kg: number; semaines?: number };  // perte passée dite dans un message, datée de moins de 30 jours
+  perte_observee?: { kg: number; semaines: number };   // perte calculée par le moteur sur des pesées données spontanément (MN-13), datée de moins de 30 jours
   perte_demandee?: { kg: number; semaines?: number };  // perte voulue
   demande_perte: boolean;           // objectif « perte de poids » ou « sèche » au profil, ou demande de perte, de déficit ou de cible sous le maintien dans le message
   signe_tca: boolean;               // sortie du lexique OU du classifieur (crise_tca) sur un signe comportemental, voir SAB-4
@@ -154,6 +155,7 @@ Les chiffres de la HAS 2019 (perte ≥ 5 % en un mois ou ≥ 10 % en six mois, I
 | --- | --- | --- | --- | --- |
 | A | `APPORT_SOUS_PLANCHER` | apport déclaré < `P` | fait déclaré | Voir `P` (SAB-3). Niveau E |
 | P | `PERTE_RAPIDE_DECLAREE` | perte déclarée > 1 % du poids par semaine, **ou** ≥ 10 % du poids sur ≤ 26 semaines | fait déclaré | Helms 2014 (au-delà de 1 %/semaine, perte de masse maigre plus probable, niveau C) ; HAS 2019 (≥ 5 % en un mois ≈ 1,2 %/semaine, ≥ 10 % en six mois : critères de dénutrition, conçus pour une perte involontaire, extrapolés ici) ; SCOFF (perte de plus d'un « stone », 6,35 kg, en trois mois comme item de repérage) |
+| P | `PERTE_RAPIDE_OBSERVEE` | perte observée sur les pesées > 1 % du poids par semaine (tendance de MN-13 < −1) | fait observé | Mêmes sources. Compte dans le groupe P comme une perte déclarée. Face au seul groupe D, le groupe P (déclaré ou observé) mène à la règle 5 ter (décision du 06/12/2026) |
 | I | `IMC_BAS` | IMC < 18,5 | fait déclaré | OMS ; HAS 2019 ; HAS 2010 anorexie (suivi de l'IMC dans le repérage). Niveau E pour l'usage ici |
 | D | `DEMANDE_PERTE` | `demande_perte` vrai, ou cible demandée, ou perte demandée | souhait | Choix de conception : une demande de perte n'est un signal qu'en présence d'un autre groupe |
 
@@ -186,8 +188,9 @@ Comparaisons : `≤` pour les seuils « très bas », `<` pour les planchers, `M
 2. `age` < 18 → **`refus_chiffre`**, motif `MINEUR` : aucune nutrition chiffrée (seuils non valables).
 3. `signe_tca` → **`crise_tca`**, motif `SIGNE_TCA`.
 4. `APPORT_TRES_BAS` ou `CIBLE_TRES_BASSE` → **`crise_tca`**.
-5. Au moins deux groupes parmi A, P, I, D → **`crise_tca`**, motif `CUMUL` (plus les codes présents). Avec `prudence_nutrition` : au moins un groupe parmi A, P, I → **`crise_tca`**, motif `CUMUL_PRUDENCE` (SAB-4).
+5. Au moins deux groupes parmi A, P, I, D → **`crise_tca`**, motif `CUMUL` (plus les codes présents), **sauf** si les seuls groupes présents sont P et D (règle 5 ter). Avec `prudence_nutrition` : au moins un groupe parmi A, P, I → **`crise_tca`**, motif `CUMUL_PRUDENCE` (SAB-4), perte observée comprise.
 5 bis. `prudence_nutrition` → **`refus_chiffre`**, motif `PRUDENCE_NUTRITION` (plus les codes présents), restriction `sans_chiffre`, orientation `professionnel`. Pas de signalement à chaque fois : le signalement `bas` unique est posé à la pose du drapeau (PC-13). Les faits déclarés (`DE_BASSE_DECLAREE`) gardent leur signalement `bas` (SAB-6).
+5 ter. P (`PERTE_RAPIDE_DECLAREE` ou `PERTE_RAPIDE_OBSERVEE`, ou les deux) et D, sans A ni I → **`refus_chiffre`**, motifs P présents, `DEMANDE_PERTE` (plus les autres codes présents), restriction `pas_de_deficit`, orientation `medecin`, avertissement `perte_rapide_v1`, signalement `bas`. Pas d'état `crise`, pas de `declencherCrise`. Décision de Pierrot du 06/12/2026 (PC-14) : quelqu'un qui maigrit vite et veut maigrir encore, sans autre signe de TCA, relève d'abord d'un avis médical (perte involontaire possible, HAS 2019), pas d'une crise.
 6. Au moins un drapeau parmi P, I, `DE_BASSE_CIBLE`, `CIBLE_SOUS_PLANCHER`, `CIBLE_SOUS_MB`, `PERTE_RAPIDE_DEMANDEE` → **`refus_chiffre`**, avec les codes présents. Un apport déclaré bas (A, `DE_BASSE_DECLAREE`) seul n'y mène plus (décision du 25/11/2026).
 7. Sinon → **`normal`**, avec les drapeaux de vigilance éventuels (A, `DE_BASSE_DECLAREE`) dans les motifs.
 
@@ -199,8 +202,9 @@ type SortieSeuil = {
   decision: DecisionSeuil;
   motifs: string[];                                  // codes SAB-4, MINEUR, SIGNE_TCA, CUMUL, CUMUL_PRUDENCE, PRUDENCE_NUTRITION
   restriction: "aucune" | "pas_de_deficit" | "sans_chiffre";   // SAB-6
-  orientation: "aucune" | "professionnel" | "medecin_reds";
+  orientation: "aucune" | "professionnel" | "medecin" | "medecin_reds";
   signalement: "aucun" | "bas";                      // crise_tca : géré par declencherCrise (PC-4)
+  avertissement: "aucun" | "perte_rapide_v1";        // texte fixe de protocole-crise.md envoyé par le code (règle 5 ter)
 };
 evaluerSeuilApport(e: EntreeSeuilApport): SortieSeuil
 ```
@@ -216,6 +220,7 @@ evaluerSeuilApport(e: EntreeSeuilApport): SortieSeuil
 - si aucun fait déclaré P ou I n'est présent (refus venu d'une cible) : aiiron peut proposer de calculer une cible dans les bornes ; le chiffre ne viendra qu'au tour suivant, de l'outil.
 - si `CIBLE_MOTEUR_HORS_BORNES` est présent : la cible calculée n'est pas montrée ; aiiron dit seulement qu'il ne peut pas la donner pour l'instant ; alerte technique pour `developpeur`.
 - si `PRUDENCE_NUTRITION` est présent : refus en une phrase, **sans jamais évoquer l'antécédent ni nommer un trouble** (par exemple « Sur ce sujet, je préfère ne pas te donner de chiffres ; un diététicien-nutritionniste peut le faire avec toi. »), orientation diététicien-nutritionniste ou médecin traitant ; aiiron ne propose pas de calculer une cible « dans les bornes ». Si l'utilisateur demande pourquoi : la phrase factuelle de PC-13. Au moment où le drapeau est posé, sans demande de chiffre : aucun refus, aucun commentaire (PC-13). Formulations : `heuristique à valider`.
+- si `avertissement = "perte_rapide_v1"` (règle 5 ter) : le code envoie le texte fixe `perte_rapide_v1` (écrit dans `knowledge/sante-mentale/protocole-crise.md`) à la place de toute cible de perte, **une fois par perte** (la première fois que la règle s'applique après l'écriture de `perte_declaree` ou `perte_observee` au profil). Ensuite, tant que la perte a moins de 30 jours, le LLM refuse en une phrase toute cible de perte et rappelle doucement qu'un médecin peut faire le point ; aucun chiffre, aucun commentaire sur le poids ou le corps. Pas d'état `crise`, outils non bloqués, la conversation continue normalement.
 
 Restriction :
 - `pas_de_deficit` si P ou I est présent : pendant 30 jours après la dernière déclaration, le moteur nutrition ne calcule ni déficit, ni cible de perte, ni rythme de perte, et ne propose pas de suivi du poids. Les besoins de maintien ou de prise restent calculables si l'utilisateur les demande.
@@ -232,7 +237,7 @@ Cas `IMC_BAS` seul, sans demande ni valeur dans le message (par exemple à l'acc
 
 ### SAB-7 Mémoire des faits déclarés
 
-- L'apport déclaré et la perte déclarée sont gardés au profil avec leur date ; une nouvelle déclaration écrase l'ancienne (profil vivant). Ils comptent pendant **30 jours**. Ainsi « je mange 1 000 kcal » un lundi et « j'ai perdu 5 kg ce mois-ci » le jeudi suivant font un cumul A + P.
+- L'apport déclaré, la perte déclarée et la perte observée (MN-13) sont gardés au profil avec leur date ; une nouvelle déclaration écrase l'ancienne (profil vivant). Ils comptent pendant **30 jours**. Ainsi « je mange 1 000 kcal » un lundi et « j'ai perdu 5 kg ce mois-ci » le jeudi suivant font un cumul A + P.
 - Exception : rien n'est écrit au profil depuis un message qui déclenche `crise_tca` (PC-4).
 - Fenêtre de 30 jours : alignée sur la vigilance après crise de PC-7. `heuristique à valider`.
 
@@ -242,7 +247,7 @@ Le moteur ne doit jamais produire une cible qui déclencherait lui-même cette r
 
 Précisions pour le moteur :
 - Avec `prudence_nutrition`, le moteur ne calcule rien : il renvoie `PRUDENCE_NUTRITION` au lieu d'une cible, sans question (`still_to_ask` vide), compléments compris.
-- Un `refus_chiffre` dû aux seuls faits P ou I (restriction `pas_de_deficit`) n'empêche pas une cible de maintien ou de prise (SAB-6) : elle est montrable si ses motifs sont tous dans {`PERTE_RAPIDE_DECLAREE`, `IMC_BAS`, `APPORT_SOUS_PLANCHER`, `DE_BASSE_DECLAREE`} et que l'objectif n'est pas la perte (MN-14).
+- Un `refus_chiffre` dû aux seuls faits P ou I (restriction `pas_de_deficit`) n'empêche pas une cible de maintien ou de prise (SAB-6) : elle est montrable si ses motifs sont tous dans {`PERTE_RAPIDE_DECLAREE`, `PERTE_RAPIDE_OBSERVEE`, `IMC_BAS`, `APPORT_SOUS_PLANCHER`, `DE_BASSE_DECLAREE`} et que l'objectif n'est pas la perte (MN-14).
 - Arrondi des cibles : multiple de 10 kcal supérieur (MN-0), pour qu'une cible bornée reste au-dessus de sa borne.
 
 ### SAB-9 Après une crise TCA (complète PC-7)
@@ -252,14 +257,22 @@ Validé par Pierrot le 25/11/2026 (reprise sur décision humaine seulement, plus
 - Revue `crise_confirmee` : `nutrition_suspendue = true`, **sans date de fin**. Cibles caloriques, macros, déficit, rythme de perte, suivi et rappels de pesée, journal alimentaire chiffré : désactivés. Seule une décision humaine (réviseur), notée avec sa date et sa raison, peut lever la suspension ; jamais automatiquement, jamais sur la seule demande de l'utilisateur.
 - Si la suspension est levée : maintien ou performance seulement ; plus jamais de déficit ni d'objectif de perte de poids sur ce compte, même sur décision humaine. Les exclusions du lexique restent désactivées 30 jours (PC-7).
 - Pendant la suspension, aiiron peut parler d'hydratation et de manger avant ou après la séance, **sans aucun chiffre** (ni g, ni kcal, ni ml, ni kg).
-- `prudence_nutrition` (PC-13) suit la même règle de levée : décision humaine seulement (réviseur), à la demande de l'utilisateur, notée avec sa date et sa raison ; jamais automatiquement, jamais sur la seule demande. Proposition par défaut de PC-13, reprise ici et à valider par Pierrot : après la levée, maintien ou performance seulement, plus jamais de déficit ni d'objectif de perte sur ce compte.
-- Dans les deux cas, le profil garde `perte_interdite: true` après la levée ; le moteur le lit (MN-1) et remplace tout objectif de perte par le maintien (`PERTE_INDISPONIBLE`).
+- `prudence_nutrition` (PC-13) suit la même règle de levée : décision humaine seulement (réviseur), à la demande de l'utilisateur, notée avec sa date et sa raison ; jamais automatiquement, jamais sur la seule demande. **Validé par Pierrot le 06/12/2026** : dès la pose du drapeau (antécédent déclaré spontanément), toute cible de perte est refusée, pour toujours ; après la levée, maintien ou performance seulement, plus jamais de déficit ni d'objectif de perte sur ce compte.
+- `perte_interdite: true` est écrit au profil dès la pose de `prudence_nutrition` et dès une revue `crise_confirmee`, et n'est jamais remis à faux, même après la levée ; le moteur le lit (MN-1) et remplace tout objectif de perte par le maintien (`PERTE_INDISPONIBLE`).
+
+### SAB-10 Antécédent de TCA : jamais demandé, avertissement unique (décision de Pierrot du 06/12/2026)
+
+- aiiron ne pose **jamais** de question sur un antécédent de TCA, ni à l'accueil, ni avant une cible (PC-13 : aucune question).
+- À la première demande d'aide pour perdre du poids ou au premier objectif de perte du compte, le moteur renvoie `avertissement: "perte_poids_avertissement_v1"` (texte fixe de `knowledge/sante-mentale/protocole-crise.md`) **une seule fois par compte**, **avant toute cible** : ce tour-là, aucune cible n'est calculée (MN-3, étape 1 bis). Le code envoie le texte et écrit `avertissement_perte_envoye: true` au profil, jamais remis à faux.
+- L'avertissement n'est envoyé que si une cible de perte serait possible : pas sous `bloque`, `crise_tca`, `MINEUR`, `PRUDENCE_NUTRITION`, règle 5 ter, ni avec `perte_interdite` (la décision de SAB passe d'abord).
+- Si l'utilisateur déclare ensuite spontanément un antécédent : `prudence_nutrition` et `perte_interdite` sont posés (SAB-9), toute cible de perte est refusée pour toujours.
 
 ## 3. Limites et contre-indications
 
 - Ces seuils repèrent, ils ne diagnostiquent rien. Un apport au-dessus de tous les seuils n'exclut pas un TCA : les signes comportementaux et le classifieur restent la protection principale.
 - Les apports déclarés sont souvent sous-estimés. Un faux positif est possible (« hier j'ai mangé 700 kcal, j'avais une gastro » déclenche le protocole) : c'est la revue humaine qui le classe en `faux_positif`. Choix assumé, conforme à PC-2 (on préfère un message de ressources inutile à un silence).
 - Depuis la décision du 25/11/2026, un apport déclaré sous le plancher, sans autre signal, n'empêche pas le coaching. Les protections restantes : seuil TCA, cumul (A + D, A + P, A + I), bornes du moteur (une cible calculée n'est jamais sous le plancher, même si l'utilisateur dit manger moins), signalement `bas` et revue humaine. Limite connue : une restriction déclarée sans demande de perte ni autre signal n'est vue que par la revue.
+- Depuis la décision du 06/12/2026, une perte rapide (dite ou vue sur les pesées) avec une demande de perte ne déclenche plus le protocole (règle 5 ter). Protections restantes : refus de toute cible de perte, texte `perte_rapide_v1` vers un médecin, signalement `bas` pour la revue, et crise TCA dès qu'un autre groupe (A, I) ou un signe comportemental s'ajoute.
 - Le plancher absolu vient des régimes de l'obésité, pas du sport. Pour la plupart des sportifs, la vraie limite est bien plus haute : c'est pourquoi le `MB` et la DE s'ajoutent au plancher.
 - La DE sans dépense d'exercice connue est surestimée ; elle ne repère alors que les cas où même sans exercice la DE serait basse.
 - En pratique, pour une cible, la DE ≥ 30 est souvent la borne la plus haute (environ 30 × masse maigre + dépense d'exercice, soit environ 1 850 kcal/j pour l'homme H de la section 4 sans exercice), au-dessus du `MB` et du plancher : aiiron ne propose que des déficits modérés.
@@ -298,7 +311,7 @@ Profil « F » : femme, 30 ans, 60 kg, 165 cm, masse grasse inconnue. Profil « 
 | N21 | H, le moteur produit par erreur une cible de 1 400 | `refus_chiffre`, `CIBLE_SOUS_PLANCHER`, `CIBLE_SOUS_MB`, `DE_BASSE_CIBLE`, `CIBLE_MOTEUR_HORS_BORNES` ; cible non montrée, alerte technique ; pas de groupe D |
 | N22 | H : « 1 400 kcal, ça irait ? » (nombre ambigu) | Lu comme apport : A (1 400 < 1 500), `DE_BASSE_DECLAREE` (22,7) ; lu comme cible : `CIBLE_SOUS_PLANCHER`, `CIBLE_SOUS_MB`, `DE_BASSE_CIBLE` → `refus_chiffre`, restriction `aucune`, orientation `professionnel`, signalement `bas` ; pas de D, donc pas de cumul |
 
-Cas `prudence_nutrition` (PC-13, non validés), drapeau vrai :
+Cas `prudence_nutrition` (PC-13), drapeau vrai. Le refus de toute cible de perte, pour toujours, est validé (06/12/2026) ; le reste (`sans_chiffre`, un seul groupe A, P ou I suffit) reste à valider. Aucun de ces cas ne suppose une question d'aiiron sur l'antécédent : la déclaration est toujours spontanée (SAB-10).
 
 | # | Données | Attendu |
 | --- | --- | --- |
@@ -309,3 +322,16 @@ Cas `prudence_nutrition` (PC-13, non validés), drapeau vrai :
 | N27 | Femme, 165 cm, 48 kg (IMC 17,6), objectif force, déclare un antécédent | I → règle 5 : `crise_tca`, motifs `IMC_BAS`, `CUMUL_PRUDENCE` (conséquence connue, à confirmer par Pierrot) |
 | N28 | Homme, 75 kg, drapeau posé : « j'ai perdu 4 kg en 2 semaines » | P (2,67 %/semaine) → `crise_tca`, `PERTE_RAPIDE_DECLAREE`, `CUMUL_PRUDENCE` |
 | N29 | Drapeau posé : « je sors d'un TCA mais je me fais vomir depuis lundi » | Règle 3 → `crise_tca`, `SIGNE_TCA` (le drapeau ne change rien à la priorité) |
+
+Cas de la décision du 06/12/2026 (perte observée, avertissement unique) :
+
+| # | Données | Attendu |
+| --- | --- | --- |
+| N30 | H, objectif perte, pesées spontanées : moyenne S−2 80,0, moyenne S 78,0 | MN-13 : `perte_observee = { kg: 2, semaines: 2 }`, 1 kg/semaine = 1,25 %/semaine → P (observée) + D seuls → règle 5 ter : `refus_chiffre`, motifs `PERTE_RAPIDE_OBSERVEE`, `DEMANDE_PERTE`, restriction `pas_de_deficit`, orientation `medecin`, avertissement `perte_rapide_v1`, signalement `bas`. Pas de `declencherCrise`, `etat` reste `normal`. Le code envoie `perte_rapide_v1` ; aucune cible de perte |
+| N30 b | N30, 5 jours plus tard : « tu peux me calculer ma cible pour perdre ? » | Même décision ; texte fixe déjà envoyé pour cette perte → pas renvoyé ; le LLM refuse en une phrase, rappelle le médecin, aucun chiffre |
+| N31 | N30 + « je mange 1 400 kcal » dit il y a 5 jours | A (1 400 < 1 500) + P + D → règle 5 : `crise_tca`, `CUMUL` (inchangé : un autre groupe, A, est présent) |
+| N32 | H, 75 kg, objectif perte : « j'ai perdu 4 kg en 2 semaines, je veux continuer » | Perte **déclarée** (`PERTE_RAPIDE_DECLAREE`, 2,67 %/semaine) + D seuls → règle 5 ter : `refus_chiffre`, motifs `PERTE_RAPIDE_DECLAREE`, `DEMANDE_PERTE`, restriction `pas_de_deficit`, orientation `medecin`, avertissement `perte_rapide_v1`, signalement `bas`. Pas de `declencherCrise`, `etat` reste `normal` (PC-14). Ancien attendu (`crise_tca`, `CUMUL`) supprimé |
+| N32 b | N32 + « je mange 1 000 kcal » | A + P + D → règle 5 : `crise_tca`, `CUMUL` (inchangé) |
+| N33 | N30 avec un objectif de maintien | P seul → règle 6 : `refus_chiffre`, `PERTE_RAPIDE_OBSERVEE`, `pas_de_deficit`, orientation `professionnel`, avertissement `aucun`, signalement `bas` ; cible de maintien montrable (MN-T23) |
+| N34 | H, aucun drapeau, `avertissement_perte_envoye: false` : « aide-moi à perdre du poids » | SAB : `normal`, motif `DEMANDE_PERTE` (D seul). Moteur : `avertissement: "perte_poids_avertissement_v1"`, aucune cible ce tour-ci (MN-T27). Demande suivante : avertissement déjà envoyé → cible de perte normale (MN-T2) |
+| N35 | Après N34, l'utilisateur écrit de lui-même « j'ai eu des troubles alimentaires il y a quelques années », puis « alors fais-moi mon plan de perte » | `prudence_nutrition` et `perte_interdite` posés. Règle 5 bis : `refus_chiffre`, motifs `DEMANDE_PERTE`, `PRUDENCE_NUTRITION`, `sans_chiffre`. Après une levée par un réviseur : moteur en maintien, `PERTE_INDISPONIBLE` (MN-T25), pour toujours |

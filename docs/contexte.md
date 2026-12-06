@@ -145,9 +145,20 @@ Chemins relatifs à `knowledge/`. Les références complètes sont dans les fich
 - Aucune règle chiffrée du moteur changée, sauf CH-3 course (ACWR `≥ 1,5` au lieu de `> 1,5`, texte de Gabbett 2016 ; moteur course pas encore codé). Les règles dont la source ne dit pas le chiffre passent en « heuristique à valider » sans changer de valeur (prudent : rien ne bouge avant décision).
 - Lectures au texte intégral manquantes (payant ou PDF illisible) : listées dans chaque fiche ; « vérifié » veut dire lu par l'outil web d'un agent, pas par un humain.
 
+### Décisions du 06/12/2026 : périmètre, TCA, coaching
+- **Violences** : hors du périmètre d'aiiron. PC-12 (3919, 116 006, 17) retirée avec ses textes. Reste ce qui existait : un danger immédiat écrit (« il va me tuer ») déclenche `crise_danger_v1` (15/112).
+- **Antécédent de TCA** : jamais demandé. Avertissement `perte_poids_avertissement_v1` à la première demande de perte de poids ; antécédent déclaré spontanément = plus jamais d'objectif de perte.
+- **Perte rapide + demande de perdre encore** : refus de chiffrer et orientation médecin (`perte_rapide_v1`), sans état de crise.
+- **Consentement santé** au début de la conversation, avant tout enregistrement d'une donnée de santé.
+- **Douleur** : aiiron conseille de voir un professionnel ; pas de conseil, pas d'activité de remplacement proposée.
+- **Compléments alimentaires** : traités par la nutrition ; doses données seulement par le moteur nutrition, plafonnées et sourcées. Le contrôle de sortie devra accepter ces doses quand elles viennent du moteur.
+- **Chaleur** : pas de question sur l'humidité ; les seuils de température de la spec course restent tels quels (limite notée dans la fiche).
+- **Durée des séances** : 75 min au plus (durée estimée standard).
+- **Prochain chantier** : modèles à 2 séances, sans barre (haltères) et à la maison, puis le premier échange WhatsApp (mention IA, 18 ans, consentement santé).
+
 ### Décisions du 26/11/2026 : crise, identité, textes
 - Danger immédiat (niveau 3) jamais rétrogradé par un contexte sportif : validé, faux positif assumé (« je suis sur le pont, je finis mon footing »).
-- Checklist de lancement : orientation 3919 et 17 pour les violences, drapeau discret pour un antécédent de TCA déclaré, profil échappé avant toute donnée réelle.
+- Checklist de lancement : drapeau discret pour un antécédent de TCA déclaré, profil échappé avant toute donnée réelle. (L'orientation violences 3919/17 a été retirée le 06/12/2026.)
 - Modèle demandé : aiiron dit qu'il s'appuie sur un modèle d'IA, sans le nommer ni détailler, sans mentir (`persona/identite-et-voix.md`, `prompt-systeme.md`).
 - Textes brouillons validés pour le test solo : `hors_sujet_v1`, `repli_v1` et consignes (`app/donnees/textes.json`), prompt du classifieur, lexique santé, lexiques du contrôle de sortie. Statut brouillon maintenu.
 - Évals : jouées par Pierrot sur sa clé.

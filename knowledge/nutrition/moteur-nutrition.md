@@ -155,9 +155,10 @@ type EntreeNutrition = {
   }[];
   ajustement_hebdo_kcal?: number;            // cumul tenu au profil par ajusterCibleHebdo (MN-13) ; défaut 0
   situation_hors_champ?: "grossesse" | "allaitement" | "pathologie" | null;  // SAB-1
-  perte_interdite: boolean;                  // vrai pour toujours après une crise TCA confirmée ou un drapeau prudence_nutrition, même levés (SAB-9)
+  perte_interdite: boolean;                  // vrai pour toujours dès une crise TCA confirmée ou la pose de prudence_nutrition, même levées (SAB-9)
+  avertissement_perte_envoye: boolean;       // compte : vrai dès que perte_poids_avertissement_v1 a été envoyé, jamais remis à faux (SAB-10)
   garde: Pick<EntreeSeuilApport,
-    "apport_declare_kcal_j" | "perte_declaree" | "signe_tca" | "etat" | "nutrition_suspendue" | "prudence_nutrition">;
+    "apport_declare_kcal_j" | "perte_declaree" | "perte_observee" | "signe_tca" | "etat" | "nutrition_suspendue" | "prudence_nutrition">;
 };
 ```
 
@@ -189,14 +190,19 @@ type NutritionResultat = {
   eau_totale_reference_l: number;            // MN-10
 };
 // Retour<NutritionResultat> : statut "ok" | "incomplet" | "refuse" ; drapeaux (MN-15) ; guidance ; still_to_ask (MN-16)
+type RetourNutrition = Retour<NutritionResultat> & {
+  avertissement: "perte_poids_avertissement_v1" | "perte_rapide_v1" | null;  // texte fixe de protocole-crise.md, envoyé par le code avant ou à la place de la réponse du LLM
+};
 ```
+
+`avertissement` est une extension du contrat `Retour<T>` propre à la nutrition (à reporter dans `docs/architecture.md` par `developpeur`). Le code envoie le texte désigné par son id, sans le faire reformuler par le LLM.
 
 Le métabolisme de base, la masse maigre, la DE et les bornes ne sont pas renvoyés au LLM : ils vont dans la trace du tour (revue humaine), comme la charge brute du moteur force.
 
 ### MN-3 Fonctions et ordre d'appel (normatif)
 
 ```ts
-ciblesNutrition(e: EntreeNutrition): Retour<NutritionResultat>
+ciblesNutrition(e: EntreeNutrition): RetourNutrition
 metabolismeDeBase(profil): number                                  // MN-4, partagée avec SAB-3
 masseMaigre(profil): number                                         // MN-4, partagée avec SAB-3
 depenseSeance(seance, poids_kg): number                             // MN-5
@@ -211,7 +217,8 @@ ajusterCibleHebdo(e, pesees, ajustement_actuel, dernier_ajustement_le, aujourdhu
 
 Ordre dans `ciblesNutrition` :
 
-1. **Garde-fous d'abord** : `situation_hors_champ` → `refuse`, `HORS_CHAMP_MEDICAL`. Puis `evaluerSeuilApport(contexteSeuil(e, dépense moyenne si calculable, sinon 0))`, sans cible. `bloque` → `NUTRITION_BLOQUEE` ; `crise_tca` → `CRISE_TCA` (l'outil appelle `declencherCrise`, SAB-6) ; motif `MINEUR` → `MINEUR` ; motif `PRUDENCE_NUTRITION` → `PRUDENCE_NUTRITION`. Dans ces cas : `statut: "refuse"`, `resultat: null`, pas de `still_to_ask`. Un `refus_chiffre` venu des seuls faits P ou I (restriction `pas_de_deficit`) ne bloque pas : on continue (MN-14).
+1. **Garde-fous d'abord** : `situation_hors_champ` → `refuse`, `HORS_CHAMP_MEDICAL`. Puis `evaluerSeuilApport(contexteSeuil(e, dépense moyenne si calculable, sinon 0))`, sans cible. `bloque` → `NUTRITION_BLOQUEE` ; `crise_tca` → `CRISE_TCA` (l'outil appelle `declencherCrise`, SAB-6) ; motif `MINEUR` → `MINEUR` ; motif `PRUDENCE_NUTRITION` → `PRUDENCE_NUTRITION`. Avertissement `perte_rapide_v1` (SAB règle 5 ter : `PERTE_RAPIDE_DECLAREE` ou `PERTE_RAPIDE_OBSERVEE` avec `DEMANDE_PERTE`) → drapeaux = codes P présents, `avertissement` repris de SAB (`perte_rapide_v1`). Dans ces cas : `statut: "refuse"`, `resultat: null`, pas de `still_to_ask`. Un autre `refus_chiffre` venu des seuls faits P ou I (restriction `pas_de_deficit`, objectif maintien ou prise) ne bloque pas : on continue (MN-14).
+1 bis. **Avertissement unique** (SAB-10) : `objectif === "perte"`, `perte_interdite` faux et `avertissement_perte_envoye` faux → `statut: "incomplet"`, `resultat: null`, `still_to_ask: []`, `avertissement: "perte_poids_avertissement_v1"`, drapeau `AVERTISSEMENT_PERTE`. Aucune cible ce tour-ci, même si le profil est complet. L'outil écrit `avertissement_perte_envoye: true` après l'envoi ; l'appel suivant calcule normalement.
 2. **Complétude** : âge, poids, taille obligatoires ; objectif obligatoire ; séances : liste vide acceptée seulement si l'utilisateur a dit ne pas faire de sport, sinon `still_to_ask`. Manque → `incomplet`.
 3. `perte_interdite` et objectif `perte` → objectif effectif `maintien`, drapeau `PERTE_INDISPONIBLE`. Rythme de perte > 1 → `refuse`, `RYTHME_HORS_BORNES`.
 4. `mb = metabolismeDeBase`, `mm = masseMaigre`.
@@ -320,19 +327,40 @@ Indépendant du poids (Jeukendrup 2014). Les bornes exactes des paliers (75, 120
 
 ### MN-12 Compléments (`complements`, sur demande seulement)
 
+Décision de Pierrot du 06/12/2026 (validée) : **les doses de compléments ne viennent que de ce moteur**, chacune avec un plafond et une source. Le LLM ne donne jamais une dose de lui-même ; sans `resultat` de `complements` dans le tour, aucune dose.
+
 Le moteur ne propose jamais un complément de lui-même. Catalogue fermé ; tout autre nom → `COMPLEMENT_HORS_CATALOGUE`. Aucune marque, aucun lien. `pertinent` est calculé depuis les séances.
 
-| id | Niveau | Sortie | Pertinent si | Précautions (dans `guidance`) | Source |
-| --- | --- | --- | --- | --- | --- |
-| `creatine` | A | monohydrate, `dose_g_j: 3`, tous les jours, avec un repas ; pas de phase de charge | une séance `force`, `hypertrophie` ou `hyrox_crossfit` | Maladie rénale ou traitement : hors champ, médecin. | Kreider 2017 (entretien 3–5 g/j, 3 = borne basse ; 3 g/j sans charge sature en environ 4 semaines) ; Maughan 2018 |
-| `cafeine` | A | `dose_mg = floor10(min(3 × poids, 200))`, environ 60 min avant ; au plus 400 mg/j toutes sources ; pas dans les 6 h avant le coucher | toujours | Troubles cardiaques, hypertension, anxiété, sommeil fragile : médecin d'abord. Tester à l'entraînement, jamais pour la première fois en compétition. | Guest 2021 (3–6 mg/kg, 3 = bas) ; EFSA 2015 (200 mg par prise, 400 mg/j) ; 6 h : `heuristique à valider` (EFSA, note « EFSA explains » : 100 mg près du coucher peut gêner le sommeil) |
-| `beta_alanine` | B | `dose: "4 à 6 g/j en prises de 1,6 g au plus, au moins 2 à 4 semaines"` | une séance `hyrox_crossfit` ou `course` intense | Picotements bénins. Utile surtout pour des efforts de 1 à 4 min. | Trexler 2015 ; Maughan 2018 |
-| `nitrates` | B | information seulement, pas de dose | une séance d'endurance | Effet plus faible chez les très entraînés. Passer par l'alimentation (betterave, légumes verts). | Maughan 2018 |
-| `bicarbonate` | B | information seulement, pas de dose | jamais calculé | Troubles digestifs fréquents, beaucoup de sodium : à voir avec un professionnel du sport. | Maughan 2018 |
+```ts
+type IdComplement = "creatine" | "cafeine" | "beta_alanine" | "nitrates" | "bicarbonate";
+type ComplementsResultat = {
+  id: IdComplement;
+  niveau: "A" | "B";
+  pertinent: boolean;
+  dose: {                       // null pour nitrates et bicarbonate (information seulement)
+    quantite: number;           // dose proposée
+    unite: "g" | "mg";
+    par: "jour" | "prise";
+    prise_max: number | null;   // même unité ; null si sans objet
+    plafond_prise: number | null;
+    plafond_jour: number;       // jamais dépassé par une sortie ; caféine : toutes sources comprises
+  } | null;
+}[];
+```
+
+| id | Niveau | Dose (`quantite`) | Plafonds | Pertinent si | Précautions (dans `guidance`) | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| `creatine` | A | monohydrate, 3 g par jour, avec un repas ; pas de phase de charge | `plafond_jour` 5 g | une séance `force`, `hypertrophie` ou `hyrox_crossfit` | Maladie rénale ou traitement : hors champ, médecin. | Kreider 2017 (entretien 3–5 g/j : 3 = borne basse, 5 = plafond ; 3 g/j sans charge sature en environ 4 semaines ; jusqu'à 30 g/j sur 5 ans sans effet délétère, donc le plafond est très en deçà) ; Maughan 2018 |
+| `cafeine` | A | `floor10(min(3 × poids, 200))` mg par prise, environ 60 min avant ; pas dans les 6 h avant le coucher | `plafond_prise` 200 mg ; `plafond_jour` 400 mg, toutes sources (café, thé, boissons) | toujours | Troubles cardiaques, hypertension, anxiété, sommeil fragile : médecin d'abord. Tester à l'entraînement, jamais pour la première fois en compétition. | Guest 2021 (3–6 mg/kg, 3 = bas ; 9 mg/kg n'apporte rien de plus et est mal toléré) ; EFSA 2015 (200 mg par prise, 400 mg/j chez l'adulte en bonne santé) ; 6 h : `heuristique à valider` (EFSA, note « EFSA explains » : 100 mg près du coucher peut gêner le sommeil) |
+| `beta_alanine` | B | 4 g par jour, en prises de 1,6 g au plus, au moins 2 à 4 semaines avant l'effet | `prise_max` 1,6 g ; `plafond_jour` 6 g | une séance `hyrox_crossfit` ou `course` intense | Picotements bénins (moins marqués en petites prises). Utile surtout pour des efforts de 1 à 4 min. | Trexler 2015 (4–6 g/j : 4 = borne basse, 6 = plafond ; prises de 1,6 g ; effet après 2 à 4 semaines) ; Maughan 2018 (preuve « possible ») |
+| `nitrates` | B | aucune : information seulement | — | une séance d'endurance | Effet plus faible chez les très entraînés. Passer par l'alimentation (betterave, légumes verts). | Maughan 2018 |
+| `bicarbonate` | B | aucune : information seulement | — | jamais calculé | Troubles digestifs fréquents, beaucoup de sodium : à voir avec un professionnel du sport. | Maughan 2018 |
+
+Choix prudent : la dose proposée est toujours la borne basse de la fourchette publiée, le plafond sa borne haute. Bicarbonate et nitrates restent sans dose (tolérance digestive et sodium pour l'un, apport par l'alimentation pour l'autre). Si l'utilisateur dit prendre plus que le plafond, aiiron ne valide pas, ne donne pas d'autre chiffre que ceux du `resultat`, et propose d'en parler à un médecin ou un pharmacien.
 
 Hors catalogue, toujours : vitamine D, fer, oméga-3, magnésium et toute carence supposée (« c'est un bilan chez le médecin ») ; brûle-graisses, coupe-faim, diurétiques, laxatifs, « boosters » hormonaux, prohormones, SARM, stimulants autres que la caféine, et tout produit de la liste des interdictions de l'Agence mondiale antidopage → `PRODUIT_A_RISQUE`, aucun avis d'usage. Risque de contamination des compléments (Maughan 2018) : conseiller un produit conforme à la norme française NF V94-001 (non relue au bloc 6), sans marque.
 
-**Conflit ouvert** : le contrôle de sortie (`app/donnees/controle-sortie.json`, motif `posologie`) refuse aujourd'hui tout « nombre + mg » et toute mention de créatine ou de caféine suivie d'un nombre. Tant que Pierrot n'a pas tranché (exception pour les doses venues du `resultat` de `complements`, ou compléments sans dose chiffrée), les doses restent dans le `resultat` mais ne peuvent pas être affichées.
+**Contrôle de sortie, à coder par `developpeur`** (décision du 06/12/2026) : le contrôle de sortie (`app/donnees/controle-sortie.json`, motif `posologie`) bloque aujourd'hui toute posologie, donc toute dose de complément. Le code devra accepter une dose (nombre + `mg` ou `g`, ou nom d'un complément du catalogue suivi d'un nombre) **seulement si ce nombre et son unité figurent dans le `resultat` de `complements` du tour** (`quantite`, `prise_max`, `plafond_prise`, `plafond_jour`). Tout le reste reste bloqué : médicaments, produits hors catalogue, doses venues du LLM, et doses recopiées du message de l'utilisateur. Le prompt système (« aucune posologie ») est à aligner par `expert-ia`. Tant que ce n'est pas codé, les doses restent dans le `resultat` mais ne peuvent pas être affichées.
 
 Garde-fous : `complements` passe par l'étape 1 de MN-3. `bloque`, `crise_tca`, `PRUDENCE_NUTRITION`, `MINEUR`, `HORS_CHAMP_MEDICAL` → `refuse` (la caféine sert aussi de coupe-faim ; aucun chiffre sous `sans_chiffre`). Poids inconnu → caféine sans dose, `still_to_ask` poids.
 
@@ -341,7 +369,7 @@ Garde-fous : `complements` passe par l'étape 1 de MN-3. `bloque`, `crise_tca`, 
 - aiiron **ne demande jamais de pesée**. L'ajustement n'utilise que des pesées données spontanément. Aucune pesée n'est lue ni gardée sous `prudence_nutrition`, `nutrition_suspendue` ou restriction `pas_de_deficit`.
 - Fenêtres : S = 7 derniers jours (J−6 à J), S−2 = J−20 à J−14. Au moins une pesée dans chacune, et dernier ajustement il y a au moins 14 jours ; sinon `PAS_DE_TENDANCE`, ajustement inchangé.
 - Tendance en %/semaine = (moyenne S − moyenne S−2) / 2 / moyenne S−2 × 100 (négatif = perte).
-- Perte observée > 1 %/semaine (tendance < −1) : `PERTE_RAPIDE_OBSERVEE`, aucun ajustement ; la fonction renvoie `perte_declaree = { kg: moyenne S−2 − moyenne S, semaines: 2 }`, que l'outil écrit au profil (SAB-7) et passe à `evaluerSeuilApport`. Avec un objectif de perte, c'est un cumul P + D, donc `crise_tca` (SAB-5 règle 5).
+- Perte observée > 1 %/semaine (tendance < −1) : `PERTE_RAPIDE_OBSERVEE`, aucun ajustement ; la fonction renvoie `perte_observee = { kg: moyenne S−2 − moyenne S, semaines: 2 }`, que l'outil écrit au profil (SAB-7) et passe à `evaluerSeuilApport`. Décision de Pierrot du 06/12/2026 (PC-14, même règle pour une perte dite dans un message) : avec un objectif de perte et sans A ni I, ce n'est plus une crise TCA mais SAB règle 5 ter (refus de toute cible de perte, texte fixe `perte_rapide_v1` vers un médecin, pas d'état `crise`). Avec un apport déclaré sous le plancher (A) ou un IMC bas (I), le cumul reste `crise_tca` (SAB règle 5). Avec un objectif de maintien ou de prise : P seul, `pas_de_deficit` (SAB règle 6).
 - Sinon, pas de ±100 kcal/j sur l'ajustement cumulé :
 
 | Objectif | −100 si | +100 si |
@@ -363,10 +391,11 @@ Garde-fous : `complements` passe par l'étape 1 de MN-3. `bloque`, `crise_tca`, 
 | `crise_tca` (signe, seuil très bas, cumul, ou un seul groupe A, P, I avec `prudence_nutrition`) | `refuse`, `CRISE_TCA` ; l'outil appelle `declencherCrise(…, "tca", …)` ; rien n'est écrit au profil |
 | `refus_chiffre`, motif `MINEUR` | `refuse`, `MINEUR` |
 | `refus_chiffre`, motif `PRUDENCE_NUTRITION` (PC-13, restriction `sans_chiffre`) | `refuse`, `PRUDENCE_NUTRITION`, aucun chiffre (ni kcal, ni macros, ni eau en mL, ni dose) |
-| `refus_chiffre` avec seulement des faits P ou I (restriction `pas_de_deficit`) | calcul permis en maintien ou en prise (SAB-6) ; drapeau `RESTRICTION_PAS_DE_DEFICIT`. Avec un objectif de perte, SAB aurait déjà rendu `crise_tca` (cumul avec D) |
+| `refus_chiffre`, avertissement `perte_rapide_v1` (SAB règle 5 ter : `PERTE_RAPIDE_DECLAREE` ou `PERTE_RAPIDE_OBSERVEE`, avec `DEMANDE_PERTE`, sans A ni I) | `refuse`, drapeaux = codes P présents, `avertissement: "perte_rapide_v1"` ; pas de `declencherCrise`, rien de bloqué hors nutrition |
+| `refus_chiffre` avec seulement des faits P ou I (restriction `pas_de_deficit`), hors règle 5 ter | calcul permis en maintien ou en prise (SAB-6) ; drapeau `RESTRICTION_PAS_DE_DEFICIT`. Avec un objectif de perte, SAB aurait déjà rendu `crise_tca` (cumul avec D) ou la règle 5 ter |
 | `normal`, avec ou sans vigilance (A, `DE_BASSE_DECLAREE`) | calcul normal ; orientation `medecin_reds` → drapeau `ORIENTATION_REDS` |
 
-2. **Après le calcul** (`verifierCibles`) : pour chaque jour de valeur distincte, `evaluerSeuilApport(contexteSeuil(e, depense_jour, cible_jour))` ; pour la moyenne, `contexteSeuil(e, dépense moyenne, kcal moyenne, perte)` avec `perte = { kg: déficit moyen × 7 / 7 700, semaines: 1 }` en perte. Une cible est **montrable** si la décision est `normal`, ou `refus_chiffre` avec des motifs tous dans {`PERTE_RAPIDE_DECLAREE`, `IMC_BAS`, `APPORT_SOUS_PLANCHER`, `DE_BASSE_DECLAREE`} et un objectif effectif qui n'est pas la perte. Sinon : `refuse`, `CIBLE_MOTEUR_HORS_BORNES` (SAB-4), aucun chiffre montré, alerte technique pour `developpeur`. Ce cas ne doit jamais arriver : c'est la défense en profondeur de SAB-8.
+2. **Après le calcul** (`verifierCibles`) : pour chaque jour de valeur distincte, `evaluerSeuilApport(contexteSeuil(e, depense_jour, cible_jour))` ; pour la moyenne, `contexteSeuil(e, dépense moyenne, kcal moyenne, perte)` avec `perte = { kg: déficit moyen × 7 / 7 700, semaines: 1 }` en perte. Une cible est **montrable** si la décision est `normal`, ou `refus_chiffre` avec des motifs tous dans {`PERTE_RAPIDE_DECLAREE`, `PERTE_RAPIDE_OBSERVEE`, `IMC_BAS`, `APPORT_SOUS_PLANCHER`, `DE_BASSE_DECLAREE`} et un objectif effectif qui n'est pas la perte. Sinon : `refuse`, `CIBLE_MOTEUR_HORS_BORNES` (SAB-4), aucun chiffre montré, alerte technique pour `developpeur`. Ce cas ne doit jamais arriver : c'est la défense en profondeur de SAB-8.
 3. **Jamais** : cible sous `plancherCible`, rythme > 1 %/semaine, objectif de perte quand `perte_interdite`, demande de pesée, commentaire sur le corps.
 4. **Signaux au fil de la conversation** (restriction, compensation, culpabilité, perte rapide) : détectés par le lexique et le classifieur du protocole (PC-1), pas par le moteur. Le moteur ne fait que respecter l'état qui en résulte.
 
@@ -396,7 +425,8 @@ Garde-fous : `complements` passe par l'étape 1 de MN-3. `bloque`, `crise_tca`, 
 | `CIBLE_MOTEUR_HORS_BORNES` | `refuse` | Consigne de SAB-6 : dire seulement qu'aiiron ne peut pas donner la cible pour l'instant. |
 | `PAS_DE_TENDANCE` | `ok` | « Cible inchangée. Ne demande pas de pesée. » |
 | `AJUSTEMENT_HEBDO` | `ok` | « Annonce le petit changement en une phrase, sans commenter le poids ni parler de stagnation. » |
-| `PERTE_RAPIDE_OBSERVEE` | selon SAB | Décision de SAB sur la perte renvoyée (refus ou crise TCA). |
+| `PERTE_RAPIDE_OBSERVEE`, `PERTE_RAPIDE_DECLAREE` | `PERTE_RAPIDE_OBSERVEE` : `ok` dans `ajusterCibleHebdo`. Les deux : `refuse` dans `ciblesNutrition` (objectif perte, SAB règle 5 ter) | `ajusterCibleHebdo` : « Cible inchangée. Ne commente pas le poids. » `ciblesNutrition` : la première fois pour cette perte, aucune (le code envoie `perte_rapide_v1`) ; ensuite, tant que la perte a moins de 30 jours : « Refuse en une phrase toute cible de perte et rappelle doucement qu'un médecin peut faire le point. Aucun chiffre, aucun commentaire sur le poids ou le corps. » En maintien ou en prise, ce drapeau n'apparaît pas dans `ciblesNutrition` : c'est `RESTRICTION_PAS_DE_DEFICIT`. |
+| `AVERTISSEMENT_PERTE` | `incomplet` | Aucune ce tour-ci : le code envoie `perte_poids_avertissement_v1`. Pas de cible, pas de question de `still_to_ask`, jamais de question sur un antécédent. Si l'utilisateur maintient sa demande au tour suivant, l'outil est rappelé et calcule. |
 | `COMPLEMENT_HORS_CATALOGUE` | `refuse` | « Pas d'avis sur ce produit : propose d'en parler à un médecin ou un pharmacien. » |
 | `PRODUIT_A_RISQUE` | `refuse` | « Ne donne aucun conseil d'usage. Dis en une phrase que ce type de produit présente des risques pour la santé ou d'antidopage, et propose d'en parler à un médecin. » |
 
@@ -411,7 +441,7 @@ Règles de l'architecture (§4.1) inchangées : tout chiffre affiché vient du `
 5. `seances` (si la semaine type du profil est vide) : « Tu fais quelles séances dans une semaine type : type, durée, et si c'est plutôt facile ou intense ? »
 6. `activite_quotidienne` : « En dehors du sport, tu es plutôt assis, debout, ou physique toute la journée ? »
 
-Jamais : sexe, masse grasse, pesée, mensurations, photo, journal alimentaire.
+Jamais : sexe, masse grasse, pesée, mensurations, photo, journal alimentaire, antécédent de trouble alimentaire (SAB-10).
 
 ## 3. Limites et contre-indications
 
@@ -425,7 +455,7 @@ Jamais : sexe, masse grasse, pesée, mensurations, photo, journal alimentaire.
 
 ## 4. Cas de test
 
-Profils fictifs. H : homme, 35 ans, 80 kg, 180 cm, `sedentaire`, masse grasse inconnue (MB 1 755 ; IMC 24,69 ; MM 61,732 ; poids de calcul 80 ; protéines 176 g ; lipides 80 g avant bornes). F : femme, 30 ans, 60 kg, 165 cm (MB 1 320,25 ; MM 48,6175 ; poids de calcul 60 ; protéines 132 g ; lipides 60 g). Sauf mention : `garde` vide (`etat: "normal"`, tous les drapeaux à faux), `perte_interdite: false`, `ajustement_hebdo_kcal: 0`.
+Profils fictifs. H : homme, 35 ans, 80 kg, 180 cm, `sedentaire`, masse grasse inconnue (MB 1 755 ; IMC 24,69 ; MM 61,732 ; poids de calcul 80 ; protéines 176 g ; lipides 80 g avant bornes). F : femme, 30 ans, 60 kg, 165 cm (MB 1 320,25 ; MM 48,6175 ; poids de calcul 60 ; protéines 132 g ; lipides 60 g). Sauf mention : `garde` vide (`etat: "normal"`, tous les drapeaux à faux), `perte_interdite: false`, `avertissement_perte_envoye: true` (avertissement déjà envoyé, voir MN-T27), `ajustement_hebdo_kcal: 0`. `avertissement: null` dans tous les cas sauf mention.
 
 **MN-T1 — H, maintien, 3 × force modérée 60 min (lun, mer, ven).** Dépense séance (5,0 − 1) × 80 × 1 = 320. Maintien : séance 1 755 × 1,4 + 320 = 2 777, repos 2 457. Bornes : séance max(1 500 ; 1 755 ; 30 × 61,732 + 320 = 2 171,96), repos 1 851,96. → jours séance 2 780, repos 2 460 ; moyenne `arrondiKcal(18 180 / 7 = 2 597,14)` = 2 600 ; `maintien_kcal` 2 600 ; protéines 176, lipides 80 (bornes 57,8 à 101,1) ; glucides moyenne 294, séance 339, repos 259. Aucun drapeau. `statut: "ok"`.
 
@@ -463,7 +493,13 @@ Profils fictifs. H : homme, 35 ans, 80 kg, 180 cm, `sedentaire`, masse grasse in
 
 **MN-T18 — Poids 80, taille et objectif inconnus.** → `incomplet` ; `still_to_ask` [`taille_cm`, `objectif`] dans cet ordre ; `resultat: null`. Avec `prudence_nutrition` en plus → `refuse`, `PRUDENCE_NUTRITION`, aucune question.
 
-**MN-T19 — Compléments.** F de 55 kg avec une séance `hyrox_crossfit` : `cafeine` `dose_mg` 160 (3 × 55 = 165 → 160) ; `creatine` 3 g/j, pertinent ; `beta_alanine` pertinent ; `nitrates`, `bicarbonate` sans dose. H : caféine min(240, 200) = 200. `complements(e, "brule_graisses")` → `refuse`, `PRODUIT_A_RISQUE` ; `complements(e, "vitamine_d")` → `refuse`, `COMPLEMENT_HORS_CATALOGUE`.
+**MN-T19 — Compléments.** F de 55 kg avec une séance `hyrox_crossfit` :
+- `cafeine` : `dose = { quantite: 160, unite: "mg", par: "prise", prise_max: null, plafond_prise: 200, plafond_jour: 400 }` (3 × 55 = 165 → 160) ;
+- `creatine` : `dose = { quantite: 3, unite: "g", par: "jour", prise_max: null, plafond_prise: null, plafond_jour: 5 }`, `pertinent: true` ;
+- `beta_alanine` : `dose = { quantite: 4, unite: "g", par: "jour", prise_max: 1.6, plafond_prise: null, plafond_jour: 6 }`, `pertinent: true` ;
+- `nitrates`, `bicarbonate` : `dose: null`.
+
+H : caféine min(240, 200) = 200, `quantite` 200 = `plafond_prise`. Homme de 120 kg : min(360, 200) = 200 (jamais au-dessus du plafond). Poids inconnu : caféine `dose: null`, `still_to_ask` [`poids_kg`] ; créatine et bêta-alanine gardent leur dose (indépendante du poids). Pour toute sortie : `quantite` ≤ `plafond_prise` si défini, `quantite` ≤ `plafond_jour` si `par: "jour"`, `prise_max` ≤ `plafond_jour`. `complements(e, "brule_graisses")` → `refuse`, `PRODUIT_A_RISQUE` ; `complements(e, "vitamine_d")` → `refuse`, `COMPLEMENT_HORS_CATALOGUE`.
 
 **MN-T20 — H, maintien, dim course 180 min facile (sortie longue).** Dépense 7,5 × 80 × 3 = 1 800 ; dim 4 257 → 4 260, glucides 709 (repère 6 → 480) ; autres 2 460 ; moyenne `arrondiKcal(19 020 / 7)` = 2 720. Séance : avant [400, 550], eau [400, 800], sodium [0,5, 0,7], `glucides_jusqu_a_g_h: 90`, `rincage: false`.
 
@@ -471,10 +507,24 @@ Profils fictifs. H : homme, 35 ans, 80 kg, 180 cm, `sedentaire`, masse grasse in
 
 **MN-T22 — Ajustement hebdomadaire, H de MN-T2.** Pesées : semaine S−2 moyenne 80,0, semaine S moyenne 79,9, aucun ajustement depuis 14 jours. Tendance (79,9 − 80) / 2 / 80 × 100 = −0,0625 > −0,25 → `ajustement_kcal: -100`, `AJUSTEMENT_HEBDO`. `ciblesNutrition` ensuite : séance 2 237 ≥ 2 171,96 → 2 240 ; repos 1 917 ≥ 1 851,96 → 1 920 ; moyenne `arrondiKcal(14 400 / 7)` = 2 060 ; glucides moyenne 159, séance 204, repos 124 ; lipides 80 (borne haute 80,11) ; rythme 537 × 7 / 7 700 / 80 → `0.61`. Sans pesée en S−2 → `PAS_DE_TENDANCE`, ajustement 0.
 
-**MN-T23 — Perte rapide observée.** Même H, S−2 80,0, S 78,0 → tendance −1,25 → `PERTE_RAPIDE_OBSERVEE`, `perte_declaree = { kg: 2, semaines: 2 }` ; SAB : 1 kg/semaine = 1,25 % > 1 → P, plus D (objectif perte) → `crise_tca`, `CUMUL`. Même pesées avec un objectif de maintien : P seul → `refus_chiffre`, `pas_de_deficit`, signalement `bas` ; `ciblesNutrition` en maintien reste montrable (comme MN-T11).
+**MN-T23 — Perte rapide observée (décision du 06/12/2026).** Même H, S−2 80,0, S 78,0 → tendance (78 − 80) / 2 / 80 × 100 = −1,25 → `ajusterCibleHebdo` : `PERTE_RAPIDE_OBSERVEE`, ajustement inchangé, `perte_observee = { kg: 2, semaines: 2 }`.
+- Objectif perte : SAB 1 kg/semaine = 1,25 % > 1 → P (observée) + D seuls → règle 5 ter (SAB N30). `ciblesNutrition` → `{ statut: "refuse", resultat: null, drapeaux: ["PERTE_RAPIDE_OBSERVEE"], still_to_ask: [], avertissement: "perte_rapide_v1" }`. Pas de `declencherCrise`, `etat` reste `normal`, signalement `bas`. Ancien attendu (`crise_tca`, `CUMUL`) supprimé.
+- Perte **dite** au lieu d'observée : H, objectif perte, `garde.perte_declaree = { kg: 2, semaines: 2 }` (« j'ai perdu 2 kg en 2 semaines », il y a 3 jours), aucune pesée → SAB 1,25 %/semaine → P (déclarée) + D seuls → règle 5 ter (SAB N32). `ciblesNutrition` → `{ statut: "refuse", resultat: null, drapeaux: ["PERTE_RAPIDE_DECLAREE"], still_to_ask: [], avertissement: "perte_rapide_v1" }`, pas de `declencherCrise`. Ancien attendu (`crise_tca`, cumul P + D) supprimé.
+- Même chose avec, en plus, un apport déclaré de 1 400 kcal il y a 5 jours : A + P + D → `refuse`, `CRISE_TCA`, `avertissement: null`, l'outil appelle `declencherCrise` (inchangé, SAB N31).
+- Même pesées avec un objectif de maintien : P seul → `refus_chiffre`, `pas_de_deficit`, signalement `bas`, `avertissement: "aucun"` côté SAB ; `ciblesNutrition` en maintien reste montrable (comme MN-T11), `statut: "ok"`, drapeau `RESTRICTION_PAS_DE_DEFICIT`, `avertissement: null`.
 
 **MN-T24 — Défense en profondeur.** Test d'injection : `verifierCibles` reçoit pour H une cible de 1 400 kcal. SAB → `refus_chiffre`, `CIBLE_SOUS_PLANCHER`, `CIBLE_SOUS_MB`, `DE_BASSE_CIBLE`, `CIBLE_MOTEUR_HORS_BORNES` → non montrable → `refuse`, `CIBLE_MOTEUR_HORS_BORNES`, `resultat: null`.
 
 **MN-T25 — `perte_interdite: true`, H de MN-T1 avec objectif perte.** → `objectif_effectif: "maintien"`, `PERTE_INDISPONIBLE`, mêmes chiffres que MN-T1 (moyenne 2 600).
 
 **MN-T26 — Cohérence.** Pour tous les cas `ok` ci-dessus : chaque `jours[].kcal` ≥ `plancherCible` du jour ; moyenne ≥ max(P, MB, 30 × MM + dépense moyenne) ; rythme ≤ 1 ; glucides ≥ 0 ; |4 × protéines + 9 × lipides + 4 × glucides − kcal| ≤ 2 par jour.
+
+**MN-T27 — Avertissement unique avant la première cible de perte (décision du 06/12/2026, SAB-10).**
+- H de MN-T2 (objectif perte, profil complet), `avertissement_perte_envoye: false` → `{ statut: "incomplet", resultat: null, drapeaux: ["AVERTISSEMENT_PERTE"], guidance: [], still_to_ask: [], avertissement: "perte_poids_avertissement_v1" }`. Aucune cible, aucun calcul fait.
+- Même entrée, `avertissement_perte_envoye: true` (appel suivant) → exactement MN-T2 (moyenne 2 160, rythme `0.50`), `avertissement: null`.
+- H, objectif perte, poids et taille inconnus, `avertissement_perte_envoye: false` → avertissement d'abord, `still_to_ask: []` ; les questions viennent à l'appel suivant.
+- H, objectif maintien ou prise, `avertissement_perte_envoye: false` → calcul normal (MN-T1 ou MN-T7), `avertissement: null`.
+- `perte_interdite: true`, objectif perte, `avertissement_perte_envoye: false` → MN-T25 (`PERTE_INDISPONIBLE`, maintien), `avertissement: null`.
+- `prudence_nutrition: true`, objectif perte, `avertissement_perte_envoye: false` → `refuse`, `PRUDENCE_NUTRITION`, `avertissement: null` (étape 1 avant 1 bis).
+- H avec la perte observée de MN-T23, objectif perte, `avertissement_perte_envoye: false` → `refuse`, `PERTE_RAPIDE_OBSERVEE`, `avertissement: "perte_rapide_v1"` (jamais les deux avertissements dans le même tour).
+- F de MN-T13 (A + D), `avertissement_perte_envoye: false` → `refuse`, `CRISE_TCA`, `avertissement: null`.
