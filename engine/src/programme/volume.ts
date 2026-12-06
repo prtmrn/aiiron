@@ -150,10 +150,9 @@ const ORDRE_MAPPING = donneesVolume.mapping.muscles.map((m) => m.id);
 
 /**
  * VOL-9 : +1 série par semaine sur au plus 2 muscles prioritaires au bloc suivant (modifie les séances). Slot d'assistance du groupe qui a le moins
- * de séries (égalité : le plus tôt) ; jamais au-delà de la zone haute ni de VOL-5. Plafond de 75 min (README, règle 8) : un slot dont la séance ne
- * tiendrait plus (tient = faux) est sauté, puis le slot suivant du muscle, puis le muscle suivant (proposition d'expert-hypertrophie, T-VOL-9).
+ * de séries (égalité : le plus tôt) ; jamais au-delà de la zone haute ni de VOL-5.
  */
-export function progressionBloc(semaine: SeanceVol[], niveau: NiveauVol, bilan: BilanBloc, tient: (s: SeanceVol) => boolean): { muscle: string; seance: string; exercice: string }[] {
+export function progressionBloc(semaine: SeanceVol[], niveau: NiveauVol, bilan: BilanBloc): { muscle: string; seance: string; exercice: string }[] {
   if (bilan.taux_realise < TAUX_MIN || bilan.deload_fatigue) return []; // FATIGUE_PERSISTANTE_APRES_DELOAD (retour à la zone basse) : hors de cette fonction
   const b = BORNES[niveau];
   const borneHaute = (m: string) => (PRIORITAIRES.includes(m) ? b.zone[1] : maxMuscle(m, niveau));
@@ -171,7 +170,7 @@ export function progressionBloc(semaine: SeanceVol[], niveau: NiveauVol, bilan: 
       sl.lignes[sl.lignes.length - 1].series++;
       const [apres, apresSeance] = [volume(semaine), volume([s])];
       const depasse = Object.keys(apres).some((m) => (apres[m] > (avant[m] ?? 0) && apres[m] > borneHaute(m)) || (apresSeance[m] > (avantSeance[m] ?? 0) && apresSeance[m] > b.seance));
-      if (!depasse && tient(s)) {
+      if (!depasse) {
         out.push({ muscle, seance: s.id, exercice: sl.exercice });
         break;
       }

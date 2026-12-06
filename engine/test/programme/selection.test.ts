@@ -1,6 +1,6 @@
 // Cas T-M1 à T-M18 de knowledge/modeles/selection-et-adaptation.md (Exemples). Profils fictifs.
 import { describe, expect, it } from "vitest";
-import { adapter, dureeSeance, expliquer, jetonZone, programme, type CodeAdaptation, type SeanceAdaptee } from "../../src/programme";
+import { adapter, dureeSeance, jetonZone, programme, type SeanceAdaptee } from "../../src/programme";
 import { COMPLET, contraintes, M1, M2, M3, M4, M5, modele, modeles, protos, semaine } from "./commun";
 
 const forces = modeles.filter((m) => m.domaine === "force");
@@ -17,9 +17,9 @@ const duree = (id: string, seance: string) => {
 };
 
 describe("durées standard de la fiche (convention du README)", () => {
-  it("M1 A 4414, B 4040, C 4214 ; M2 J1 4060, J2 4450, J4 3864, J5 4082 ; M3 J1 4406, J2 4304, J3 4174, J5 4186, J6 4168 ; M4 A 4414, B 4432 ; M5 A 4252, B 4052, C 4390", () => {
+  it("M1 A 4414, B 4040, C 4214 ; M2 J1 4060, J2 4570, J4 3864, J5 4082 ; M3 J1 4406, J2 4304, J3 4174, J5 4186, J6 4168 ; M4 A 4414, B 4432 ; M5 A 4252, B 4052, C 4390", () => {
     expect(["A", "B", "C"].map((s) => duree(M1, s))).toEqual([4414, 4040, 4214]);
-    expect(["J1", "J2", "J4", "J5"].map((s) => duree(M2, s))).toEqual([4060, 4450, 3864, 4082]);
+    expect(["J1", "J2", "J4", "J5"].map((s) => duree(M2, s))).toEqual([4060, 4570, 3864, 4082]);
     expect(["J1", "J2", "J3", "J5", "J6"].map((s) => duree(M3, s))).toEqual([4406, 4304, 4174, 4186, 4168]);
     expect(["A", "B"].map((s) => duree(M4, s))).toEqual([4414, 4432]);
     expect(["A", "B", "C"].map((s) => duree(M5, s))).toEqual([4252, 4052, 4390]);
@@ -46,12 +46,12 @@ describe("T-M1 à T-M12 (cinq modèles force)", () => {
     expect(placement(r)).toEqual(["J1 lun", "J2 mar", "J4 jeu", "J5 ven"]);
   });
 
-  it("T-M3 objectif et créneau en trop : M3 15, M1 20, M4 30, M5 40, M2 10 (mer libre, J2 tient en 4450 s)", () => {
+  it("T-M3 objectif et créneau en trop : M3 15, M1 20, M4 30, M5 40, M2 11 (mer libre, J2 4570 > 4500 → version courte)", () => {
     const r = lancer(semaine(["lun", "mar", "mer", "jeu", "ven"], 75), contraintes("intermediaire", "force_generale"));
-    expect([M3, M1, M4, M5, M2].map((id) => note(r, id).note)).toEqual([15, 20, 30, 40, 10]);
+    expect([M3, M1, M4, M5, M2].map((id) => note(r, id).note)).toEqual([15, 20, 30, 40, 11]);
     expect(r.modele!.id).toBe(M2);
     expect(placement(r)).toEqual(["J1 lun", "J2 mar", "J4 jeu", "J5 ven"]);
-    expect(r.adaptations.filter((a) => a.points > 0).map((a) => [a.code, a.jour])).toEqual([["CRENEAU_LIBRE", "mer"]]);
+    expect(r.adaptations.filter((a) => a.points > 0).map((a) => [a.code, a.jour])).toEqual([["CRENEAU_LIBRE", "mer"], ["SEANCE_RACCOURCIE", "mar"]]);
   });
 
   it("T-M4 repli de niveau : M3 E4, M2 30 (J5 retirée), M1 25, M4 35, M5 60 ; plafond avancé 9, deload après 4 semaines", () => {
@@ -223,7 +223,7 @@ describe("T-M14 explication (cas T-M7)", () => {
   });
 });
 
-describe("T-M15 à T-M18 (modèles à deux séances, sans barre, plafond de 75 min)", () => {
+describe("T-M15 à T-M18 (modèles à deux séances, sans barre, séance allongée par l'adaptation)", () => {
   it("T-M15 deux créneaux : M4 0, M1 30, M5 65, M2 et M3 E4 ; A mar B ven, standard, aucune FREQUENCE_REDUITE", () => {
     const r = lancer(semaine(["mar", "ven"], 75), contraintes("intermediaire", "powerlifting"));
     expect([M2, M3].map((id) => note(r, id).elimine)).toEqual(["E4", "E4"]);
@@ -260,30 +260,21 @@ describe("T-M15 à T-M18 (modèles à deux séances, sans barre, plafond de 75 m
     expect([M1, M2, M3, M4, M5].map((id) => note(r, id).elimine)).toEqual(["E3", "E2", "E2", "E3", "E3"]); // M2, M3 : E2 avant E3
   });
 
-  it("T-M18 plafond de 75 min après adaptation : M3 11 (J2 plafonnée mar), M2 20, M1 25, M4 30, M5 55", () => {
+  it("T-M18 séance allongée par l'adaptation, dans un créneau de 90 min : M3 10 (J2 4584 s gardée standard), M2 20, M1 25, M4 30, M5 55", () => {
     const mat = COMPLET.filter((x) => x !== "barre_traction" && x !== "elastique");
     const sem = semaine(["lun", "mar", "mer", "jeu", "ven"], 90, mat);
     const c = contraintes("intermediaire", "powerlifting");
     const r = lancer(sem, c);
-    expect([M3, M2, M1, M4, M5].map((id) => note(r, id).note)).toEqual([11, 20, 25, 30, 55]);
+    expect([M3, M2, M1, M4, M5].map((id) => note(r, id).note)).toEqual([10, 20, 25, 30, 55]);
     expect(r.modele!.id).toBe(M3);
     expect(placement(r)).toEqual(["J1 lun", "J2 mar", "J3 mer", "J5 jeu", "J6 ven"]);
     const a = adapter(modele(M3), sem, c, protos);
     expect(a.adaptations.filter((x) => x.points > 0).map((x) => [x.code, x.seance ?? null, x.points])).toEqual([
       ["REMPLACE_MATERIEL", "J2", 5],
       ["REMPLACE_MATERIEL", "J2", 5],
-      ["SEANCE_PLAFONNEE", "J2", 1],
     ]);
-    expect(a.seances.map((s) => [s.id, s.version, dureeSeance(s, protos)])).toContainEqual(["J2", "courte", 4044]);
+    expect(a.seances.map((s) => [s.id, s.version, dureeSeance(s, protos)])).toContainEqual(["J2", "standard", 4584]);
     expect(r.explication!.startsWith(`${modele(M3).raison_choix} Sans `)).toBe(true);
-  });
-
-  it("phrase SEANCE_PLAFONNEE (S4), après SEANCE_RACCOURCIE dans la priorité", () => {
-    const m = modele(M3);
-    const p = (codes: CodeAdaptation[]) => expliquer(m, codes.map((code) => ({ code, points: 1, detail: "", jour: "mar" as const })));
-    expect(p(["SEANCE_PLAFONNEE"])).toBe(`${m.raison_choix} Le mardi, je resserre un peu la séance pour qu'elle garde une durée raisonnable, la montée en charge reste complète.`);
-    expect(p(["SEANCE_PLAFONNEE", "SEANCE_RACCOURCIE"])).toContain("je raccourcis");
-    expect(p(["SEANCE_PLAFONNEE", "CRENEAU_LIBRE"])).toContain("je resserre");
   });
 
   it("MATERIEL_SOUS_UTILISE : 20 points pour un modèle force sans barre quand la salle a barre, disques, rack et banc", () => {

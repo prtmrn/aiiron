@@ -35,7 +35,7 @@ describe("persistance JSON", () => {
     expect(relu.etat).toBe("crise");
     expect(relu.derniere_crise).toBe("2026-12-03T10:00:00.000Z");
     expect(relu.prescrit).toHaveLength(3);
-    expect(relu.prescrit[0]).toMatchObject({ modele_id: "force-3j-corps-entier", modele_version: expect.any(Number), version_moteur: "programme-2" });
+    expect(relu.prescrit[0]).toMatchObject({ modele_id: "force-3j-corps-entier", modele_version: expect.any(Number), version_moteur: "programme-3" });
     expect(relu.historique).toEqual([]);
     expect(readFileSync(f, "utf8")).not.toContain("message brut");
   });
