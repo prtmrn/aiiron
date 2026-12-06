@@ -102,7 +102,7 @@ Slot touché → première alternative de la liste qui : a son matériel, n'est 
 
 **A5 — Placement.** Créneaux retenus en ordre chronologique (lundi → dimanche). Les séances gardent l'ordre du modèle, de façon circulaire (A, B, C ; B, C, A ; C, A, B). On prend la rotation qui donne le moins de points A6 ; égalité → sans rotation.
 
-**A6 — Durée trop longue pour le créneau (P5) ou au-delà du plafond de 75 minutes.** Durée calculée par la convention du README (sélection, sans e1RM), puis à l'assemblage avec les paliers réels. Limite = min(durée du créneau ; 75 min) × 60 s (plafond : README, règle 8, choix produit de Pierrot du 06/12/2026). Les modèles respectent déjà le plafond en version standard, mais l'adaptation peut allonger une séance : une alternative d'A1 avec paliers remplace un exercice qui n'en avait pas (tractions au poids du corps → tirage à la poulie, + 280 s), ou une alternative à la barre remplace un exercice aux haltères ; à l'assemblage, les paliers réels d'un principal passent à l'échelle « Très lourd » quand la vague de RPE pousse I ≥ 0,90. On s'arrête dès que la durée ≤ limite :
+**A6 — Durée trop longue pour le créneau (P5).** Durée calculée par la convention du README (sélection, sans e1RM), puis à l'assemblage avec les paliers réels. La limite d'une séance est le créneau de l'utilisateur. On s'arrête dès que la durée ≤ durée du créneau × 60 s :
 
 | Étape | Action | Points |
 | --- | --- | --- |
@@ -112,11 +112,9 @@ Slot touché → première alternative de la liste qui : a son matériel, n'est 
 | 4 | Assistance, du dernier slot au premier : retirer le slot entier (séries et paliers) | 1 par série retirée |
 | 5 | Principaux, du dernier slot au premier : retirer une série à la fois (dernière ligne d'abord) jusqu'à 2 séries de travail par slot ; la première ligne (top set) n'est jamais retirée | 3 par série |
 | 6 | Retirer le dernier slot principal de la séance (séries, paliers, ECH-F5) s'il n'est pas le seul de la séance et que son mouvement est principal dans une autre séance | 10 |
-| 7 | Toujours plus long que le créneau : `CRENEAU_INSUFFISANT`, séance gardée en l'état ; aiiron propose un créneau plus long ou un modèle à plus de séances. Une séance qui tient dans le créneau mais dépasse encore 75 min est gardée sans point (cas impossible avec les modèles actuels : plancher ≤ 59 min) | 30 |
+| 7 | Toujours plus long que le créneau : `CRENEAU_INSUFFISANT`, séance gardée en l'état ; aiiron propose un créneau plus long ou un modèle à plus de séances | 30 |
 
-Code de l'adaptation : `SEANCE_RACCOURCIE` quand la limite est le créneau, `SEANCE_PLAFONNEE` quand c'est le plafond (créneau > 75 min). Mêmes étapes, mêmes points : le modèle a été abîmé de la même façon.
-
-Sources : version courte d'abord et paliers jamais réduits (skill `seance-complete`, décision du 24/11/2026) ; repos des principaux gardés (Schoenfeld 2016 : 3 min font mieux qu'1 min pour la force) ; repos de l'assistance réductibles (ACSM 2026 : pas de différence de force entre repos courts et longs dans les deux revues retenues ; Iversen 2021 : des repos courts donnent encore des gains de force, un peu plus faibles, et la revue conseille au moins 2 min aux pratiquants entraînés, d'où la réduction réservée à l'assistance) ; assistance coupée avant les mouvements principaux et plancher de 2 séries lourdes (ACSM 2026 ; Androulakis-Korakakis 2021 : de 3 à 6 séries lourdes par mouvement et par semaine suffisent à progresser chez des powerlifters). Ordre exact, seuil de 2 séries et points : heuristiques de coach à valider. Plafond de 75 min : choix produit, sans source.
+Sources : version courte d'abord et paliers jamais réduits (skill `seance-complete`, décision du 24/11/2026) ; repos des principaux gardés (Schoenfeld 2016 : 3 min font mieux qu'1 min pour la force) ; repos de l'assistance réductibles (ACSM 2026 : pas de différence de force entre repos courts et longs dans les deux revues retenues ; Iversen 2021 : des repos courts donnent encore des gains de force, un peu plus faibles, et la revue conseille au moins 2 min aux pratiquants entraînés, d'où la réduction réservée à l'assistance) ; assistance coupée avant les mouvements principaux et plancher de 2 séries lourdes (ACSM 2026 ; Androulakis-Korakakis 2021 : de 3 à 6 séries lourdes par mouvement et par semaine suffisent à progresser chez des powerlifters). Ordre exact, seuil de 2 séries et points : heuristiques de coach à valider.
 
 **A7 — Niveau.** `plafond_rpe` et `planifie_apres_semaines_de_charge` du niveau de l'utilisateur, même en repli (les modèles force ont les trois niveaux). Débutant : aucune hausse de charge en séance (`force-ajustement-rpe` R7). Pas d'e1RM : séance d'étalonnage, échelle de paliers « Lourd » (`force-paliers-montee-en-charge` R2.4).
 
@@ -134,7 +132,7 @@ Note = somme des points (plus bas = meilleur) :
 | Slot remplacé pour une restriction ou une exclusion | 10 |
 | Slot principal retiré (A1) | 20 |
 | Slot d'assistance retiré (A1) | 10 |
-| Ajustement au créneau ou au plafond (A6) | points du tableau A6 |
+| Ajustement au créneau (A6) | points du tableau A6 |
 | Matériel sous-utilisé (`MATERIEL_SOUS_UTILISE`) : modèle `force` sans `barre` dans `materiel_requis`, alors que le matériel d'A1 (commun aux créneaux utiles) contient `barre`, `disques`, `rack` et `banc` | 20 |
 
 Matériel sous-utilisé : à la barre, on charge plus lourd qu'aux haltères (1RM au couché environ 17 % plus bas aux haltères, Saeterbakken 2011) et les charges lourdes font davantage progresser le 1RM (Schoenfeld 2017). Quelqu'un qui a une barre garde donc un modèle à la barre, sauf si ce modèle est très abîmé par ailleurs. Valeur de 20 points : choix produit, sans source, à valider par Pierrot.
@@ -143,7 +141,7 @@ Tous les points comptent, même ceux d'une séance retirée ensuite. Égalité :
 
 ### S4 — Explication à l'utilisateur (une ou deux phrases)
 
-Gabarit : `{raison_choix du modèle}` + au plus une phrase pour l'adaptation la plus importante, dans cet ordre de priorité : restriction > séance retirée > créneau insuffisant > remplacement matériel > séance raccourcie > séance plafonnée > créneau libre. Les autres adaptations restent dans `adaptations` et ne sont dites que si on les demande.
+Gabarit : `{raison_choix du modèle}` + au plus une phrase pour l'adaptation la plus importante, dans cet ordre de priorité : restriction > séance retirée > créneau insuffisant > remplacement matériel > séance raccourcie > créneau libre. Les autres adaptations restent dans `adaptations` et ne sont dites que si on les demande.
 
 | Code | Phrase (complétée par le code, noms tirés de `exercices_utilises.nom` et `seances[].titre`) |
 | --- | --- |
@@ -153,7 +151,6 @@ Gabarit : `{raison_choix du modèle}` + au plus une phrase pour l'adaptation la 
 | `CRENEAU_INSUFFISANT` | « Le {jour}, même raccourcie, la séance déborde un peu : si tu peux, garde-toi quelques minutes de plus. » |
 | `REMPLACE_MATERIEL` | « Sans {matériel}, tu feras {alternative} à la place de {exercice}. » |
 | `SEANCE_RACCOURCIE` | « Le {jour}, je raccourcis l'échauffement et l'assistance pour tenir dans ton créneau, la montée en charge reste complète. » |
-| `SEANCE_PLAFONNEE` | « Le {jour}, je resserre un peu la séance pour qu'elle garde une durée raisonnable, la montée en charge reste complète. » |
 | `CRENEAU_LIBRE` | « Ton {jour} reste libre : une courte routine de mobilité suffit si tu as envie de bouger. » |
 | `CRENEAU_TROP_COURT` | « Le {jour} est trop court pour une séance de force complète, je te propose plutôt de la mobilité. » |
 | `REPLI_NIVEAU` | « Ce modèle vise un niveau proche du tien, j'ai réglé la progression pour toi. » |
@@ -179,20 +176,20 @@ Règles : aucun chiffre qui ne vienne pas du résultat de l'outil ; aucune étiq
 
 ## Exemples (cas de test)
 
-Matériel « complet » = `barre`, `disques`, `rack`, `banc`, `banc_inclinable`, `banc_lombaires`, `halteres`, `poulie`, `machines`, `presse`, `barre_traction`, `elastique`. Durées standard (s) par la convention du README : M1 `force-3j-corps-entier` A 4414, B 4040, C 4214 ; M2 `force-4j-haut-bas` J1 4060, J2 4450, J4 3864, J5 4082 ; M3 `force-5j-powerlifting` J1 4406, J2 4304, J3 4174, J5 4186, J6 4168 ; M4 `force-2j-corps-entier` A 4414, B 4432 ; M5 `force-3j-halteres` A 4252, B 4052, C 4390. Toutes ≤ 4500 s (plafond de 75 min). Plancher : M1, M2, M3 42 min ; M4 59 min (B) ; M5 40 min.
+Matériel « complet » = `barre`, `disques`, `rack`, `banc`, `banc_inclinable`, `banc_lombaires`, `halteres`, `poulie`, `machines`, `presse`, `barre_traction`, `elastique`. Durées standard (s) par la convention du README : M1 `force-3j-corps-entier` A 4414, B 4040, C 4214 ; M2 `force-4j-haut-bas` J1 4060, J2 4570, J4 3864, J5 4082 ; M3 `force-5j-powerlifting` J1 4406, J2 4304, J3 4174, J5 4186, J6 4168 ; M4 `force-2j-corps-entier` A 4414, B 4432 ; M5 `force-3j-halteres` A 4252, B 4052, C 4390. Plancher : M1, M2, M3 42 min ; M4 59 min (B) ; M5 40 min.
 
 Rappel de M4 et M5 : M4 `force_generale` et `powerlifting`, débutant et intermédiaire, 2 séances, matériel barre, disques, rack, banc. M5 `force_generale` seulement, débutant et intermédiaire, 3 séances, haltères et banc ; il prend 20 points de matériel sous-utilisé dès que la salle a barre, disques, rack et banc.
 
 **T-M1 — cas nominal débutant.** Débutant, `force_generale`, lun/mer/ven 75 min, salle complète. M2, M3 : E2. M4 : 10 (un créneau libre). M5 : 20 (matériel sous-utilisé). M1 : N = S = 3, toutes les séances ≤ 4500 s. **M1, note 0** ; A lun, B mer, C ven, version standard, aucune adaptation.
 
-**T-M2 — cas nominal intermédiaire.** Intermédiaire, `powerlifting`, lun/mar/jeu/ven 80 min, complet. M2 : 0 (J2 4450 ≤ 4800). M1 : 10 (un créneau libre). M3 : 30 (séance retirée). M4 : 20 (deux créneaux libres). M5 : 15 (objectif) + 20 (matériel) + 10 (créneau libre) = 45. **M2, note 0** ; J1 lun, J2 mar, J4 jeu, J5 ven.
+**T-M2 — cas nominal intermédiaire.** Intermédiaire, `powerlifting`, lun/mar/jeu/ven 80 min, complet. M2 : 0 (J2 4570 ≤ 4800). M1 : 10 (un créneau libre). M3 : 30 (séance retirée). M4 : 20 (deux créneaux libres). M5 : 15 (objectif) + 20 (matériel) + 10 (créneau libre) = 45. **M2, note 0** ; J1 lun, J2 mar, J4 jeu, J5 ven.
 
-**T-M3 — objectif et créneau en trop.** Intermédiaire, `force_generale`, lun à ven 75 min, complet. M3 : 15 (objectif). M1 : 20 (deux créneaux libres). M4 : 30 (trois créneaux libres). M5 : 20 + 20 = 40. M2 : un créneau libre (10) ; A4 garde lun, mar, jeu, ven (suite la plus longue de 2 jours, contre 3 pour les autres choix) ; J2 4450 ≤ 4500, aucun ajustement. **M2, note 10**. Adaptation : `CRENEAU_LIBRE` mer.
+**T-M3 — objectif et créneau en trop.** Intermédiaire, `force_generale`, lun à ven 75 min, complet. M3 : 15 (objectif). M1 : 20 (deux créneaux libres). M4 : 30 (trois créneaux libres). M5 : 20 + 20 = 40. M2 : un créneau libre (10) ; A4 garde lun, mar, jeu, ven (suite la plus longue de 2 jours, contre 3 pour les autres choix) ; J2 4570 > 4500 → étape 1 : 4030 (1 point). **M2, note 11**. Adaptations : `CRENEAU_LIBRE` mer, `SEANCE_RACCOURCIE` mar.
 
 **T-M4 — repli de niveau.** Avancé, `powerlifting`, lun/mer/ven 90 min, complet. M3 : E4 (3 < 5 − 1). M2 : A3 retire J5 (`uniques` J1 0, J2 1, J4 1, J5 0 ; mouvements de base J1 1, J5 0) → 30. M1 : repli 25. M4 : repli 25 + créneau libre 10 = 35. M5 : repli 25 + objectif 15 + matériel 20 = 60. **M1, note 25** ; plafond RPE avancé 9, deload après 4 semaines de charge. Adaptation : `REPLI_NIVEAU`.
 
 **T-M5 — créneaux courts.** Intermédiaire, `powerlifting`, lun/mar/jeu/ven 50 min (3000 s), complet.
-- M2 (N = S) : J1 4060 → 3520 (é.1) → 3250 (é.2 : roumain −180, leg curl −90) → é.3 : relevés 3→2 (3150), leg curl 3→2 (3050), roumain 3→2 (2966) : 5 points. J2 4450 → 3910 → 3790 (rowing −120) → é.3 rowing 4→2 (3606) → é.4 rowing retiré (3072) → é.5 militaire 3→2 (2868) : 1 + 1 + 4 + 3 = 9. J4 3864 → 3324 → é.2 rien → é.3 dead bug 3→2 (3224) → é.4 dead bug retiré (3024) → é.5 squat pause 3→2 (2828) : 1 + 3 + 3 = 7. J5 4082 → 3542 → 3212 (tractions −240, développé haltères −90) → é.3 oiseau 3→2 (3104), développé haltères 3→2 (3004), tractions 4→3 (2920) : 5. Total **26**.
+- M2 (N = S) : J1 4060 → 3520 (é.1) → 3250 (é.2 : roumain −180, leg curl −90) → é.3 : relevés 3→2 (3150), leg curl 3→2 (3050), roumain 3→2 (2966) : 5 points. J2 4570 → 4030 → 3790 (rowing −240) → é.3 rowing 4→2 (3606) → é.4 rowing retiré (3072) → é.5 militaire 3→2 (2868) : 1 + 1 + 4 + 3 = 9. J4 3864 → 3324 → é.2 rien → é.3 dead bug 3→2 (3224) → é.4 dead bug retiré (3024) → é.5 squat pause 3→2 (2828) : 1 + 3 + 3 = 7. J5 4082 → 3542 → 3212 (tractions −240, développé haltères −90) → é.3 oiseau 3→2 (3104), développé haltères 3→2 (3004), tractions 4→3 (2920) : 5. Total **26**.
 - M1 : 10 (créneau libre ; A4 garde lun, mar, jeu) + A 7 (3874 → 3694 → rowing 3→2 3602 → dead bug retiré 3402 → rowing retiré 2868) + B 7 (3500 → 3320 → tractions 3→2 3236 → dead bug retiré 3036 → tractions retirées 2868) + C 5 (3674 → 3494 → roumain 3→2 3410 → roumain retiré 2892) = 29.
 - M3 : ≥ 30 (J6 retirée). M4 : E4 (plancher 59 min > 50 : aucun créneau utile). M5 : ≥ 45 (objectif, matériel, créneau libre). **M2, note 26.**
 
@@ -236,4 +233,4 @@ Rappel de M4 et M5 : M4 `force_generale` et `powerlifting`, débutant et interm�
 
 **T-M17 — haltères sans banc.** Débutant, `force_generale`, lun/mer/ven 75 min, maison : `halteres`. M1, M4, M5 : E3 ; M2, M3 : E2. Statut `aucun_modele` ; aiiron dit que le banc manque, sans inventer de séance.
 
-**T-M18 — plafond de 75 minutes après adaptation.** Intermédiaire, `powerlifting`, lun à ven 90 min ; salle complète sans `barre_traction` ni `elastique`. M3 (N = S = 5) : J2 tractions `0652` → `0970` non → **`0198`** tirage à la poulie (5), relevés `0472` → `0276` dead bug (5) ; J2 passe de 4304 à 4584 s (paliers « Modéré » sans barre du tirage, + 280 s) > 4500 → A6 avec limite min(5400 ; 4500) = 4500 : é.1 version courte, 4044 s (1 point, `SEANCE_PLAFONNEE` mar). M3 = **11** ; J1 lun, J2 mar, J3 mer, J5 jeu, J6 ven. M2 : J1 relevés → dead bug (5), J5 tractions → `0198` (5, J5 4362 s ≤ 4500), créneau libre (10) = 20. M1 : deux créneaux libres (20) + tractions → `0198` (5, B 4320 s) = 25. M4 : trois créneaux libres = 30 (le dead bug n'a besoin d'aucun matériel, il reste). M5 : objectif 15, matériel 20, deux créneaux libres 20 = 55. **M3, note 11.** Message : `REMPLACE_MATERIEL` (priorité sur la séance plafonnée).
+**T-M18 — séance allongée par l'adaptation.** Intermédiaire, `powerlifting`, lun à ven 90 min ; salle complète sans `barre_traction` ni `elastique`. M3 (N = S = 5) : J2 tractions `0652` → `0970` non → **`0198`** tirage à la poulie (5), relevés `0472` → `0276` dead bug (5) ; J2 passe de 4304 à 4584 s (paliers « Modéré » sans barre du tirage, + 280 s) ≤ 5400 : aucun ajustement, version standard. M3 = **10** ; J1 lun, J2 mar, J3 mer, J5 jeu, J6 ven. M2 : J1 relevés → dead bug (5), J5 tractions → `0198` (5, J5 4362 s ≤ 5400), créneau libre (10) = 20. M1 : deux créneaux libres (20) + tractions → `0198` (5, B 4320 s) = 25. M4 : trois créneaux libres = 30 (le dead bug n'a besoin d'aucun matériel, il reste). M5 : objectif 15, matériel 20, deux créneaux libres 20 = 55. **M3, note 10.** Message : `REMPLACE_MATERIEL`.

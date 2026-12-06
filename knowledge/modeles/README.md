@@ -13,7 +13,6 @@ Format commun à `expert-force` et `expert-hypertrophie`. Version du format : 1 
 5. **Inspiration, jamais copie** : principes publics seulement (fréquence, surcharge progressive, autorégulation, deload). Aucune séance, aucun tableur de programme payant.
 6. **Sources** : au format du skill `fiche-connaissance` (titre, auteurs, annee, url).
 7. **Remise de contexte** (`remise_contexte`) : multiplicateur dans [0,80 ; 1,00], identique dans toutes les semaines pour un slot (`force-variantes-discounts`, R4). Une remise différente = un autre slot.
-8. **Plafond de 75 minutes** : toute séance standard a `duree_estimee_min` ≤ 75, calculée par la convention « Durée estimée » ci-dessous (donc `selection.duree_seance_min.max` ≤ 75). Un modèle qui dépasse est corrigé par son auteur dans le corps de séance (en force : assistance d'abord, mouvements principaux intacts) ; l'échauffement standard et les paliers ne sont jamais raccourcis pour tenir le plafond. Choix produit de Pierrot (06/12/2026), sans source scientifique. Le plafond vaut aussi après adaptation : voir `selection-et-adaptation.md`, A6.
 
 ## Structure
 
@@ -91,7 +90,7 @@ Format commun à `expert-force` et `expert-hypertrophie`. Version du format : 1 
 | `seances[].titre` | texte | **ajouté** : nom court de la séance, utilisé dans les phrases d'adaptation (« j'ai retiré la séance haut du corps B ») |
 | `seances[].jour_relatif` | 1 à 7 | espacement idéal ; strictement croissant |
 | `seances[].type_seance` | `force` \| `musculation` | choisit les protocoles et l'échelle de paliers |
-| `seances[].duree_estimee_min` | entier ≤ 75 | durée standard, convention ci-dessous ; plafond de la règle 8 |
+| `seances[].duree_estimee_min` | entier | durée standard, convention ci-dessous |
 | `seances[].echauffement`, `.mobilite`, `.retour_au_calme` | `{ ref }` | id de fiche : `echauffement-force`, `mobilite-force`, `retour-au-calme-force` (ou `-musculation`), avec ancre facultative (`mobilite-musculation#avant.full`). La version (standard ou courte) est choisie par l'adaptation, pas par le modèle |
 | `slots[].exercice` | id catalogue | `data/exercises/exercises.json` ou `exercices-aiiron.json` (`mq-…`) |
 | `slots[].id_moteur_force` | id ou `null` | identifiant de `engine/src/force/variantes.ts` ou mouvement de base (`squat`, `developpe_couche`, `souleve_de_terre`, `developpe_militaire`). `null` : pas d'e1RM dérivé, charge par séance d'étalonnage (`force-e1rm`, R8) |
@@ -203,4 +202,3 @@ Séries de travail de la **semaine 1, version standard**, comptées par `compter
 8. `duree_estimee_min`, `duree_seance_min` et `volume_hebdo_vise` égaux au recalcul par la convention et par `compterVolume`.
 9. La semaine de deload construite passe `validerDeload` sans violation.
 10. Chaque séance a ses trois `ref` vers des fiches existantes.
-11. Plafond (règle 8) : chaque `duree_estimee_min` recalculée par la convention ≤ 75, donc `selection.duree_seance_min.max` ≤ 75.

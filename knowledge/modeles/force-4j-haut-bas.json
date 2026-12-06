@@ -1,11 +1,11 @@
 {
   "id": "force-4j-haut-bas",
-  "version": 2,
+  "version": 1,
   "domaine": "force",
   "titre": "Force, haut et bas du corps, 4 séances",
   "statut": "brouillon",
   "auteur_agent": "expert-force",
-  "derniere_revue": "2026-12-06",
+  "derniere_revue": "2026-12-03",
   "niveau_preuve": "E",
   "sources": [
     { "titre": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews (Med Sci Sports Exerc 58(4):851-872)", "auteurs": "Currier BS, D'Souza AC, Fiatarone Singh MA et al.", "annee": 2026, "url": "https://doi.org/10.1249/MSS.0000000000003897" },
@@ -20,7 +20,7 @@
     "objectifs": ["force_generale", "powerlifting"],
     "niveaux": ["intermediaire", "avance"],
     "seances_par_semaine": 4,
-    "duree_seance_min": { "min": 42, "max": 75 },
+    "duree_seance_min": { "min": 42, "max": 77 },
     "materiel_requis": ["barre", "disques", "rack", "banc"],
     "lieux": ["salle", "maison"],
     "zones_sollicitees_fortement": ["genou", "hanche", "bas_du_dos", "epaule", "coude"]
@@ -72,14 +72,14 @@
       "titre": "Haut du corps, développé couché",
       "jour_relatif": 2,
       "type_seance": "force",
-      "duree_estimee_min": 75,
+      "duree_estimee_min": 77,
       "echauffement": { "ref": "echauffement-force" },
       "mobilite": { "ref": "mobilite-force" },
       "retour_au_calme": { "ref": "retour-au-calme-force" },
       "slots": [
         { "exercice": "0025", "id_moteur_force": "developpe_couche", "role": "principal", "lignes": [ { "series": 1, "reps": 3, "rpe": 8 }, { "series": 3, "reps": 5, "rpe": 7 } ], "remise_contexte": 1, "repos_s": 180, "alternatives": ["0289", "0662"] },
         { "exercice": "1457", "id_moteur_force": "developpe_militaire", "role": "principal", "lignes": [ { "series": 3, "reps": 6, "rpe": 7 } ], "remise_contexte": 0.94, "repos_s": 180, "alternatives": ["0091", "0426", "0405"] },
-        { "exercice": "0027", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 4, "reps": 8, "rpe": 7 } ], "remise_contexte": 1, "repos_s": 90, "alternatives": ["0327", "0861", "0499", "0293"] }
+        { "exercice": "0027", "id_moteur_force": null, "role": "assistance", "lignes": [ { "series": 4, "reps": 8, "rpe": 7 } ], "remise_contexte": 1, "repos_s": 120, "alternatives": ["0327", "0861", "0499", "0293"] }
       ]
     },
     {
